@@ -565,7 +565,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        控制是什么：每秒一千次的反馈循环
+        实时控制的本质：高频刚性反馈循环与时间尺度分层
       
     </span>
   </a>
@@ -576,7 +576,7 @@
   <a href="#pid" class="md-nav__link">
     <span class="md-ellipsis">
       
-        PID：最古老但仍最常用的控制器
+        PID 控制器：经典误差驱动与稳态边界
       
     </span>
   </a>
@@ -587,29 +587,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        阻抗控制：把机械臂当弹簧+阻尼器
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#vs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        力控 vs 位控
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#spline-dmp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        轨迹：从 spline 到 DMP
+        阻抗与导纳控制：环境交互与柔顺接触动力学
       
     </span>
   </a>
@@ -620,7 +598,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        抓取：把"那个东西拿起来"翻译成关节角
+        位置控制、力控制与混合力位控制
       
     </span>
   </a>
@@ -628,10 +606,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
+  <a href="#dmp" class="md-nav__link">
     <span class="md-ellipsis">
       
-        抓取的难在哪：第 4 章的开场题
+        轨迹生成：从多项式样条、DMP 到扩散动作轨迹
       
     </span>
   </a>
@@ -642,18 +620,46 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        移动机器人的控制：导航栈
+        抓取规划：几何闭合、力闭合与接触力学
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
+    <nav class="md-nav" aria-label="抓取规划：几何闭合、力闭合与接触力学">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        几个该有的直觉
+        末端执行器形态分类
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        抓取力学的核心判定：力闭合与形闭合
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开放场景抓取的物理瓶颈：从结构化分拣到非结构化物性泛化
       
     </span>
   </a>
@@ -661,10 +667,71 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#mpc" class="md-nav__link">
     <span class="md-ellipsis">
       
-        练习
+        移动底盘与足式控制：从轮式差速、导航栈到足式 MPC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="移动底盘与足式控制：从轮式差速、导航栈到足式 MPC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        移动底盘的运动学特性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#navigation-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        移动导航栈 (Navigation Stack)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zmp-mpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        足式动态平衡：ZMP 约束与模型预测控制 (MPC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核心认知与工程判据
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工程实践与思考
       
     </span>
   </a>
@@ -1389,7 +1456,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        控制是什么：每秒一千次的反馈循环
+        实时控制的本质：高频刚性反馈循环与时间尺度分层
       
     </span>
   </a>
@@ -1400,7 +1467,7 @@
   <a href="#pid" class="md-nav__link">
     <span class="md-ellipsis">
       
-        PID：最古老但仍最常用的控制器
+        PID 控制器：经典误差驱动与稳态边界
       
     </span>
   </a>
@@ -1411,29 +1478,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        阻抗控制：把机械臂当弹簧+阻尼器
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#vs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        力控 vs 位控
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#spline-dmp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        轨迹：从 spline 到 DMP
+        阻抗与导纳控制：环境交互与柔顺接触动力学
       
     </span>
   </a>
@@ -1444,7 +1489,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        抓取：把"那个东西拿起来"翻译成关节角
+        位置控制、力控制与混合力位控制
       
     </span>
   </a>
@@ -1452,10 +1497,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
+  <a href="#dmp" class="md-nav__link">
     <span class="md-ellipsis">
       
-        抓取的难在哪：第 4 章的开场题
+        轨迹生成：从多项式样条、DMP 到扩散动作轨迹
       
     </span>
   </a>
@@ -1466,18 +1511,46 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        移动机器人的控制：导航栈
+        抓取规划：几何闭合、力闭合与接触力学
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
+    <nav class="md-nav" aria-label="抓取规划：几何闭合、力闭合与接触力学">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        几个该有的直觉
+        末端执行器形态分类
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        抓取力学的核心判定：力闭合与形闭合
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开放场景抓取的物理瓶颈：从结构化分拣到非结构化物性泛化
       
     </span>
   </a>
@@ -1485,10 +1558,71 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#mpc" class="md-nav__link">
     <span class="md-ellipsis">
       
-        练习
+        移动底盘与足式控制：从轮式差速、导航栈到足式 MPC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="移动底盘与足式控制：从轮式差速、导航栈到足式 MPC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        移动底盘的运动学特性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#navigation-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        移动导航栈 (Navigation Stack)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zmp-mpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        足式动态平衡：ZMP 约束与模型预测控制 (MPC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        核心认知与工程判据
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工程实践与思考
       
     </span>
   </a>
@@ -1515,122 +1649,153 @@
   
 
 
-<h1 id="3">前置 3 · 让机器人动起来、抓住东西<a class="headerlink" href="#3" title="Permanent link">&para;</a></h1>
+<h1 id="3">前置 3 · 运动控制与抓取规划：从反馈闭环到物理接触<a class="headerlink" href="#3" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p>第三章是给从 ML 这一边过来的读者补控制和抓取基础。<strong>控制是机器人世界里最不像 ML 的那一块</strong>：它实时、连续、跟物理硬耦合，调起来跟训模型完全是两种节奏。先有体感再去读 VLA 那一线 paper 会顺很多。</p>
+<p>这章写给熟悉机器学习、想弄明白底层控制与物理接触直觉的读者。控制理论与统计学习的思路截然不同：这里没有离散的推理等待，只有硬实时、连续动力学反馈与严苛的物理接触约束。摸清反馈控制律与接触力学的脾气，后面读到视觉语言动作模型（VLA）与端到端具身策略时，许多底层的设计取舍才会真正立得住。</p>
 </blockquote>
 <hr />
-<h2 id="_1">控制是什么：每秒一千次的反馈循环<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>ML 人写一个推理脚本，输入 → 模型 → 输出，跑完就完。机器人控制不是这样。控制是<strong>一个永远在跑的循环</strong>：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>while 机器人开着:
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    读传感器 (编码器、IMU、力)
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    算误差 (实际 vs 期望)
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    根据误差出控制量 (电流、力矩)
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    打到电机
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    等下一周期 (typical 1ms)
+<h2 id="_1">实时控制的本质：高频刚性反馈循环与时间尺度分层<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>机器学习的标准流程讲究请求与响应：喂入输入张量，前向传播跑完吐出结果，计算流程就算结束了。机器人的底层控制全不是这回事，它本质上是一套永不停歇的高频确定性闭环：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">while</span> <span class="n">机器人处于使能状态</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">读取传感器状态</span> <span class="p">(</span><span class="n">编码器</span><span class="err">、</span><span class="n">IMU</span><span class="err">、</span><span class="n">力</span><span class="o">/</span><span class="n">力矩传感器</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">计算跟踪误差</span> <span class="p">(</span><span class="n">实际状态</span> <span class="n">vs</span> <span class="n">期望轨迹</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">根据控制律解算控制量</span> <span class="p">(</span><span class="n">关节力矩</span><span class="err">、</span><span class="n">电机电流</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">下发指令至底层驱动器</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">等待硬实时周期中断</span> <span class="p">(</span><span class="n">典型周期</span> <span class="mi">1</span> <span class="n">ms</span><span class="p">)</span>
 </code></pre></div>
-<p>这个循环跑得越快越稳，机器人的动态性能越好。工业级伺服一般 1kHz（每毫秒一次）。家用人形受限于电池和算力，关节级伺服 1-4kHz，更高层规划 100Hz，更上一层任务规划 1-10Hz。</p>
-<p><strong>频率分层是机器人控制的灵魂</strong>。低层快、高层慢，每一层只解自己时间尺度的问题。机器人的思维结构跟 LLM 完全反过来：LLM 一次思考几秒钟出一段话，机器人是一秒钟做一千次微小决策。</p>
-<p>ML 类比：<strong>实时控制循环 ≈ 一个永远不停的 forward pass，每个 forward 必须在 1ms 内完成，不允许 GC 卡顿，不允许 cache miss 大波动</strong>。这是为什么机器人控制至今几乎从不在 Python 里跑，全部 C++ 实时线程或更底层。</p>
+<p>控制循环的执行频率与时间抖动（jitter），直接决定了机械系统的动态性能与稳定边界。工业级伺服驱动里的电流环与力矩环，刷新频率通常落在 1 kHz 至 4 kHz；到了复杂的仿人双足系统上，整套系统更是呈现出清晰的时间尺度分层（Frequency Hierarchy）：</p>
+<ul>
+<li><strong>关节级伺服与电流环 (1–4 kHz)</strong>：交由底层 DSP、FPGA 或硬实时操作系统（如 Linux PREEMPT_RT、Xenomai）托管，直接闭环电机磁场定向控制（FOC）与高频力矩响应。</li>
+<li><strong>笛卡尔阻抗与全身动力学规划 (100–500 Hz)</strong>：解算逆运动学、重力补偿与接触力平衡，确保末端和躯干稳稳跟住期望轨迹。</li>
+<li><strong>高阶动作策略与 VLA 推理 (10–30 Hz)</strong>：接收多视角视觉输入与自然语言指令，输出连续的多步动作轨迹块（Action Chunks）。</li>
+<li><strong>长时程语义任务规划 (0.1–1 Hz)</strong>：借助大语言模型拆解任务逻辑，完成环境拓扑推理与子目标调度。</li>
+</ul>
+<p>频率分层是物理系统抵御不确定性的核心架构法则。底层控制拿毫秒级的极小计算延迟换取高频抗扰能力，上层策略花数百毫秒的计算预算换取全局语义理解。大语言模型跑一次前向传播，消耗数十毫秒甚至数秒并不致命；可机器人的底层控制回路必须在 1 毫秒内硬性跑完状态采样、矩阵求解与信号下发，容不得任何操作系统垃圾回收（GC）停顿或线程阻塞。正因如此，机器人的底层控制栈始终由 C++ 实时线程或嵌入式微码写就。</p>
 <hr />
-<h2 id="pid">PID：最古老但仍最常用的控制器<a class="headerlink" href="#pid" title="Permanent link">&para;</a></h2>
-<p>PID (Proportional-Integral-Derivative) 是控制论第一节课的内容，也是工业上 80% 的真实控制器还在用的形式。</p>
-<p>设你想让一个关节从当前角度 q 转到目标角度 q*，定义误差 <code>e = q* - q</code>。PID 给出控制量 u（送给电机的指令）：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>u = Kp * e + Ki * ∫e dt + Kd * de/dt
+<h2 id="pid">PID 控制器：经典误差驱动与稳态边界<a class="headerlink" href="#pid" title="Permanent link">&para;</a></h2>
+<p>比例-积分-微分（PID）控制器是经典控制理论的基石。即便在今天，工业界 80% 以上的物理执行器也依然靠它维持稳定运转。</p>
+<p>设受控关节当前角度为 $q(t)$，期望目标角度为 $q^<em>(t)$，定义瞬时跟踪误差为 $e(t) = q^</em>(t) - q(t)$。在连续时间下，PID 控制律表达为：</p>
+<p>$$u(t) = K_p e(t) + K_i \int_0^t e(\tau) \, d\tau + K_d \frac{d e(t)}{dt}$$</p>
+<p>其中 $u(t)$ 为输出给电机的控制指令（如期望电流或力矩）：</p>
+<ul>
+<li><strong>比例项 ($K_p$)</strong>：等效于虚拟弹簧刚度。误差拉得越开，施加的纠偏力矩就越大；但单靠比例控制在惯性系统中必然导致持续震荡，且在重力或恒定外力作用下存在固有的稳态静差。</li>
+<li><strong>积分项 ($K_i$)</strong>：自带对历史误差的累积记忆，专门用于消除由库仑摩擦、系统重力或负载变化引起的稳态偏差；然而积分项若缺少抗饱和（Anti-windup）保护，极易引发积分饱和并破坏系统稳定性。</li>
+<li><strong>微分项 ($K_d$)</strong>：根据误差变化率提供动态阻尼（Damping），预判未来趋势并抑制系统超调与动能震荡。</li>
+</ul>
+<p>在实际工业部署中，工程师常按工况裁剪这三项：机械臂关节位置控制多采用 PD 控制（配合前馈重力补偿以规避积分滞后），而在恒力打磨等接触力控制中，则倾向于采用 PI 控制来彻底消除稳态法向力误差。</p>
+<p>从统计学习视角审视：PID 本质上是由极少几个状态量（误差及其积分、微分）驱动的紧凑线性反馈策略。尽管深度神经网络理论上能够拟合任意连续函数，但在端到端轨迹生成中，单凭开环数据回归极难保证每一步输出都天然自带类似 PD 律的渐近收敛性与相角裕度。许多 VLA 模型在真实机械臂上运行时出现的“轨迹高频颤动”或“目标点附近犹豫不决”，物理根源往往正是策略网络未能内生学得高频微分阻尼与稳态收敛机制。</p>
+<hr />
+<h2 id="_2">阻抗与导纳控制：环境交互与柔顺接触动力学<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>当机械臂从自由空间运动进入物理接触状态（如桌面装配、开关柜门、擦拭台面），传统的刚性位置控制便会暴露出致命缺陷：一旦目标轨迹与环境几何产生微米级干涉，由于机械臂结构的高刚度，接触力会瞬间激增，导致关节电机堵转、减速箱齿轮崩裂或损坏被操作物体。</p>
+<p>阻抗控制（Impedance Control）通过动力学反馈，将机械臂末端与环境的交互行为在物理上等效为一个虚拟的“质量-弹簧-阻尼”系统：</p>
+<p>$$M_d (\ddot{x}^<em> - \ddot{x}) + D_d (\dot{x}^</em> - \dot{x}) + K_d (x^* - x) = F_{\text{ext}}$$</p>
+<p>在准静态接触或忽略高频加速度项的工况下，公式可简化为力与形变的经典关系：</p>
+<p>$$F_{\text{ext}} = K (x^* - x) - D \dot{x}$$</p>
+<ul>
+<li>$K$ 为虚拟刚度系数（Stiffness）：$K$ 值越大，末端抗外力变形能力越强，轨迹跟踪精度越高；$K$ 值越小，末端越柔顺，对未知障碍物的碰撞冲击越小。</li>
+<li>$D$ 为虚拟阻尼系数（Damping）：负责吸收接触动能，抑制碰撞瞬态的弹跳与高频振颤。</li>
+</ul>
+<p>在这套控制律下，机械臂表现出仿生肌肉般的顺应性：受到外力推挤时主动退让，外力撤销后平滑回弹。</p>
+<p>阻抗控制要跑得稳，底子全在高保真度的力觉感知硬件上。主流方案包括关节端集成的扭矩传感器（如 Franka Research 3、KUKA LBR iiwa）或腕部六维力/力矩传感器（F/T Sensor）。缺乏专用力传感器的低成本机械臂若仅依靠电机母线电流估算关节力矩，往往因谐波减速器非线性摩擦与迟滞效应产生 30% 至 50% 的测量误差，难以在微牛顿至数牛顿级别完成精细的柔顺装配。</p>
+<p>阻抗控制的对偶形式为导纳控制（Admittance Control）：它的逻辑刚好相反，硬件通过传感器测量外部接触力 $F_{\text{ext}}$，以此为输入解算虚拟动力学方程，反向输出位置或速度修正量供底层高刚度位置环跟踪。导纳控制常用于重负载、高惯量的传统工业机械臂精密装配场景。</p>
+<p>在具身大模型架构中，当前主流 VLA 策略通常输出笛卡尔空间期望位姿序列，下游经由 100–500 Hz 的笛卡尔阻抗控制器转化为各关节伺服电流。这套分层解耦机制确保了上层神经网络即使输出带噪轨迹，物理机械臂也不会因微小干涉而引发破坏性的刚性碰撞。</p>
+<hr />
+<h2 id="_3">位置控制、力控制与混合力位控制<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>规划机械臂的宏观任务时，手头要对付的目标大致分作两类：</p>
+<ul>
+<li><strong>位置控制 (Position Control)</strong>：把末端稳稳送到三维空间的指定位姿，在自由空间里搬运物件、悬空点胶或是沿固定轨迹巡航，全靠它来走位。</li>
+<li><strong>力控制 (Force Control)</strong>：让末端沿着特定法向压住物体，分毫不差地维持设定的接触力大小。给工件恒力抛光、打磨表面或是用探针触测，靠的都是这股受控的力道。</li>
+</ul>
+<p>真到了复杂的物理交互场景，单抓位置或单抓力都很难把事情办妥，这就必须引入<strong>混合力/位控制 (Hybrid Position/Force Control)</strong>。依照约束正交性原理（Mason Compliance Frame），整个操作空间在几何上恰好能拆解为两个互补的正交子空间：</p>
+<p>以桌面擦拭任务为例：
+- 在台面切向的 $X$ 轴与 $Y$ 轴方向上，末端处于自由运动子空间，采用<strong>位置控制</strong>精准走完清洁轨迹；
+- 垂直于台面的 $Z$ 轴方向则落入几何接触约束子空间，采用<strong>力控制</strong>恒定施加 10 N 的下压力，顺势化解台面平整度公差与机械臂安装倾角。</p>
+<p>阻抗与导纳控制则给出了另一种优美的解法，在位置控制（刚度 $K \to \infty$）与纯力控制（刚度 $K \to 0$）之间搭起天平，允许控制器在这两端之间连续权衡。</p>
+<p>这种控制特质，恰恰照出了当下具身数据底座的软肋：主流遥操作采集平台（如 ALOHA、Mobile ALOHA、UMI）记录的大多是人类操作员在笛卡尔空间里的位置运动学轨迹，很少能留下高保真度的多维接触力流数据。人在遥操作时，主要也是仗着视觉闭环在微调手部位置，并非直接掌控细微的力矩。那些需要高精度力控与接触敏感的任务，之所以单凭海量互联网视频或缺少力觉的遥操作数据怎么也泛化不开，物理瓶颈就在这里。</p>
+<hr />
+<h2 id="dmp">轨迹生成：从多项式样条、DMP 到扩散动作轨迹<a class="headerlink" href="#dmp" title="Permanent link">&para;</a></h2>
+<p>机械臂要从构型 A 平滑过渡到构型 B，首先得在连续时间轴上把这条可行的轨迹表征并生成出来。</p>
+<p><strong>直线线性插值 (Linear Interpolation)</strong>：在关节空间或笛卡尔空间里按固定步长拉出一条直线。这种做法最大的硬伤，在于起点与终点的加速度会发生瞬时跃变，生生砸出剧烈的机械冲击与结构振动。</p>
+<p><strong>多项式样条曲线 (Cubic / Quintic Splines &amp; B-Splines)</strong>：工业运动控制里的标准打法。借助五次多项式或高阶 B 样条，关节位置、角速度与角加速度能在整个时间域内保持连续可导（满足 $C^2$ 连续性），从几何上抹掉机械冲击。无论是 MoveIt 还是主流工业控制器，内部都嵌着成熟的高阶样条轨迹生成模块。</p>
+<p><strong>动态运动原语 (Dynamic Movement Primitives, DMP)</strong>：由 Stefan Schaal 等人奠基的非线性动力学轨迹表征框架。DMP 把复杂的运动拆解开来，一边是渐近稳定的规范吸引子系统（Canonical Attractor System），另一边是由局部基函数拟合的非线性强迫项（Forcing Term）。它的杀手锏在于只要单次人类示范轨迹就能完成参数拟合，还能靠缩放目标点与时间常数，顺畅泛化到不同的起止位姿，在很长一段时间里主导着模仿学习领域。</p>
+<p><strong>生成式动作轨迹分布 (Diffusion Policy &amp; Flow Matching)</strong>：以 Diffusion Policy、ACT 与 $\pi_0$ 为代表的新一代具身模型，甩开了显式动力学微分方程的形式约束，转而仰仗表达力更强的扩散模型与流匹配机制，直接在离散时间步上拟合多峰动作序列的分布。</p>
+<p>从多项式样条、DMP 一路走到扩散动作轨迹，轨迹表征的演化脉络透着清晰的工程范式转向：机器人学正告别过去精心手工构造的解析归纳偏置，大步迈向高容量数据驱动的分布建模。</p>
+<hr />
+<h2 id="_4">抓取规划：几何闭合、力闭合与接触力学<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>抓取（Grasping）是机械臂与环境物料建立稳定力学约束的第一步。第 4 章会全面剖析开放场景抓取的工程破局点，此处先要把核心的力学定义与几何约束立清楚。</p>
+<p><strong>抓取任务的形式化定义</strong>：
+- <strong>输入</strong>：场景的多模态感知数据（RGB 图像、深度点云或目标的三维包围盒）。
+- <strong>输出</strong>：末端夹爪在任务空间的目标位姿 $T \in SE(3)$，连同夹爪指间开度（Gripper Width）。</p>
+<h3 id="_5">末端执行器形态分类<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>平行双指夹爪 (Parallel-Jaw Gripper)</strong>：工业界与学术界最普及的形态，结构刚度高，运动学建模清晰，但在对付复杂曲面与非凸几何体时，手指能吃到的接触面积非常有限。</li>
+<li><strong>真空吸盘 (Suction Cup)</strong>：靠气压差吸附平整或微曲表面。在 Amazon 仓储机器人这类物流分拣一线，每天数以百万计的包裹流转全靠它提拉，只是它高度依赖物体表面的平整度与气密性。</li>
+<li><strong>多指拟人灵巧手 (Multi-Finger Dexterous Hand)</strong>：生着 3 至 5 根手指，配上多达 10 到 20 个主动自由度，抓取姿态极度灵活，也给手内重构（In-hand Manipulation）留足了空间。代价则是高昂的机械造价、娇贵的零件寿命，外加控制状态空间的急剧膨胀。</li>
+<li><strong>柔顺软体夹爪 (Soft Gripper)</strong>：采用硅胶气动网格或变刚度弹性体搭建，借由材料自身的形变自适应包裹生鲜浆果、禽蛋这类易碎物体，代价则是接触力精度与空间定位精度的折损。</li>
+</ul>
+<h3 id="_6">抓取力学的核心判定：力闭合与形闭合<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>       形闭合 (Form Closure)                   力闭合 (Force Closure)
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>      ┌──────────────────────┐               ┌──────────────────────┐
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>      │   几何死锁，无惧摩擦   │               │   摩擦锥覆盖外力空间  │
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>      │      [ 机械卡槽 ]     │               │   F_t &lt;= μ * F_n     │
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>      │        ┌────┐        │               │   ◄───[ 物体 ]───►   │
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>      │        │ 物 │        │               │    F_1       F_2     │
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>      │   ─────┴────┴─────   │               │   (依赖接触摩擦维持)  │
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>      └──────────────────────┘               └──────────────────────┘
 </code></pre></div>
 <ul>
-<li><strong>P (proportional)</strong>：误差越大，使劲越大。直观，但纯 P 控制会震荡。</li>
-<li><strong>I (integral)</strong>：累积过去的误差，消除稳态偏差（系统稳定后还差一点点的"那一点"）。</li>
-<li><strong>D (derivative)</strong>：根据误差变化率提前减速，抑制超调和震荡。</li>
+<li><strong>形闭合 (Form Closure)</strong>：纯粹依靠夹爪与物体的几何干涉，彻底锁死物体在笛卡尔空间里的全部 6 个运动自由度。形闭合完全不挑接触面的摩擦系数，就能彻底限制相对位移，就像双指自上方卡住带凹槽的把手那样。</li>
+<li><strong>力闭合 (Force Closure)</strong>：在有限的摩擦系数 $\mu$ 约束下，夹爪施加正向法向力，让各个接触点的库仑摩擦锥（Friction Cone）并集在力螺旋（Wrench）空间内足以抵消任意方向的外部扰动力与力矩。一只手从光滑表面捏起水杯，便是最典型的力闭合。</li>
 </ul>
-<p>调三个增益 (Kp, Ki, Kd) 是个手工活儿。Ziegler-Nichols 给了一套规则，但工业上多数靠工程师试。<strong>PID 调得好的人在工厂里仍然是抢手货</strong>。</p>
-<p>PD 是 PID 去掉 I。机械臂位置控制经常用 PD（电机摩擦小，I 不那么必要），力控经常用 PI（要消除稳态力误差）。</p>
-<p>ML 类比：<strong>PID ≈ 一个手工调过的、状态量是误差和误差累积的、单步执行的控制策略</strong>。一个神经网络当然可以学到它的行为，但学一个 PD 一致性 = 一段轨迹永远稳定收敛 = 这件事是非平凡的。<strong>很多 VLA 跑出来的轨迹之所以"有点抖"、"在终点附近犹豫"，本质上是它没学到 PID 那种简洁的反馈律</strong>。</p>
+<p><strong>对向抓取 (Antipodal Grasp)</strong> 是力闭合在平行双指夹爪上的经典几何特例：两处接触点的连线必须落入彼此接触法向的摩擦锥内部，且该连线要尽可能穿过物体重心。这一简化直接把高维抓取搜索空间利落地降维为对接触法向点对的采样与评估。</p>
+<p>现代数据驱动抓取算法（如 Dex-Net、GG-CNN、6-DoF GraspNet）的核心逻辑，正是训练深度神经网络从点云或表面法向量分布中，快速回归出高概率达成力闭合的候选对向位姿。</p>
 <hr />
-<h2 id="_2">阻抗控制：把机械臂当弹簧+阻尼器<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>阻抗控制 (impedance control) 是机器人和环境接触时用的核心控制律。</p>
-<p>直觉是这样：你不想让机械臂"硬"，因为硬的机械臂撞到东西会损坏物体或者关节。你想让它"软"，像一根带阻尼的弹簧。给定期望位置 x*、当前位置 x、当前速度 v，阻抗控制把机械臂的动力学整成：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>F = K * (x* - x) - D * v
-</code></pre></div>
+<h2 id="_7">开放场景抓取的物理瓶颈：从结构化分拣到非结构化物性泛化<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>工厂流水线上的料箱分拣（Bin Picking），靠着确定的工件 CAD 模型与结构光相机，早就稳稳做进了工程实战。可一旦换到家庭或开放服务场景，通用的自主抓取立马撞上几堵硬墙：</p>
+<p><strong>物体几何与物性分布的长尾性</strong>。工业料箱里的工件有着确定不移的几何形状与材料刚度；家庭环境里则是另一番天地：外卖包装袋、折叠织物、盛着半杯水的玻璃杯与新鲜果蔬，弹性模量、表面摩擦和阻尼特性千差万别，抓取策略根本无法继续依仗静态刚体假设。</p>
+<p><strong>复杂接触动力学的不可微分性</strong>。在动力学仿真中，刚体碰撞与摩擦切换牵涉到互补性条件（LCP）与接触流形的突变。盛水容器的重心晃动、蓬松织物的非线性形变，加上软包装受力后的微小滑移，全都超出了经典刚体动力学求解器能够精准表达的范围。</p>
+<p><strong>任务语义对抓取姿态的功能性约束 (Task-Conditioned Affordance)</strong>。在非结构化场景里，单单维持力闭合远远不够：抓取水果刀必须握持刀柄而非刃口，端起热咖啡杯必须捏紧侧耳免遭烫伤，拿取装满液体的量筒更得一路保持竖直。抓取当下的位姿，必须与接下来的操作意图产生深度的因果绑定。</p>
+<p><strong>接触瞬态触觉反馈的缺失</strong>。光靠多视角相机的纯视觉感知，夹爪完全闭合的那一瞬间必然会遭遇视线遮挡。机器人无法直接摸清被夹物体的实时接触形变、法向载荷分布与微滑移先兆，手上力道稍欠一点容易滑脱掉落，捏得稍重一点又会直接夹碎易损物体。</p>
+<hr />
+<h2 id="mpc">移动底盘与足式控制：从轮式差速、导航栈到足式 MPC<a class="headerlink" href="#mpc" title="Permanent link">&para;</a></h2>
+<p>当操作任务离开固定的台面、扩展到大范围移动空间，底盘本身的运动学约束与平衡控制，便成了系统必须接纳的新变量。</p>
+<h3 id="_8">移动底盘的运动学特性<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <ul>
-<li>K 是刚度（弹簧硬度）。K 大 = 抗外力强、跟踪准，K 小 = 软、安全。</li>
-<li>D 是阻尼系数。D 大 = 不容易震荡，D 小 = 响应快。</li>
+<li><strong>差速驱动底盘 (Differential Drive)</strong>：左右两组驱动轮各自独立控制转速，属于典型的二维非完整约束（Non-holonomic）系统。车体无法直接朝侧面横移，转向结构却很简捷，机械寿命也长。</li>
+<li><strong>麦克纳姆全向轮 (Mecanum)</strong>：轮毂边缘排布着一圈倾斜滚子，靠四个车轮的差动配合，底盘在平面上能以零转弯半径完成任意平移与原地旋转。遇到粗糙路面或过坎越障，车身震动剧烈，小滚子磨损也快。</li>
+<li><strong>阿克曼转向底盘 (Ackermann Steering)</strong>：模仿汽车前轮转向的机械结构，高速行驶时平稳扎实，只是拐弯受最小转弯半径限制，无法原地回转。</li>
 </ul>
-<p>这个公式让末端表现得像一个二阶机械系统：弹簧拉它去 x<em>，阻尼防止它震荡。</em><em>外力推它，它会让一让，松开手它弹回来</em>*。</p>
-<p>阻抗控制要工作，硬件上必须<strong>真的能感受到力</strong>。要么有 link-side 关节力矩传感器（KUKA LBR iiwa, Franka Panda），要么有末端 F/T sensor。<strong>没有这些传感器的机器人做"impedance control"基本上是装的</strong>：靠电机电流反推力矩，误差 30-50%，碰人时反应慢半拍。</p>
-<p>阻抗的对偶叫 admittance control（导纳控制），公式反过来：测力，输出位置/速度。两者哪个用看场景，KUKA 这种 link-torque 平台天然适合阻抗，工业插销装配机器人天然适合导纳。</p>
-<p>VLA 跟阻抗控制的关系：<strong>当前 VLA 的输出层都是位置或末端位姿，下游接一个 impedance controller 把它变成实际电机指令</strong>。这一层是绝大多数 VLA paper 不写但每家公司都在用的真东西。</p>
-<hr />
-<h2 id="vs">力控 vs 位控<a class="headerlink" href="#vs" title="Permanent link">&para;</a></h2>
-<p>控制目标只有两类：</p>
-<p><strong>位控 (position control)</strong>：让关节或末端去到指定位置。工业搬运、精确装配、画线这类任务。
-<strong>力控 (force control)</strong>：让关节或末端施加指定力。打磨、抛光、按压这类任务。</p>
-<p>混合的叫 <strong>hybrid position/force control</strong>：在某些方向位控，某些方向力控。比如擦桌子：垂直方向力控（保证压力），水平方向位控（沿轨迹走）。</p>
-<p>阻抗/导纳控制是位控和力控之间的连续插值。K 无穷大就是纯位控，K = 0 就是纯力控。</p>
-<p>跟 VLA 的接口问题：<strong>当前 VLA 几乎全部输出位置类指令</strong>，原因是 teleop 数据收的也是位置。要训一个直接输出力的 VLA 在数据上很难凑齐：人类操作员遥控时也是按位置思考，不是按力。这是触觉/力觉数据稀缺这件事的另一面。</p>
-<hr />
-<h2 id="spline-dmp">轨迹：从 spline 到 DMP<a class="headerlink" href="#spline-dmp" title="Permanent link">&para;</a></h2>
-<p>机器人怎么表示"从 A 走到 B 的一条具体路径"？</p>
-<p><strong>直线插值</strong>。最朴素：在关节空间或笛卡尔空间从起点到终点匀速插值。简单，但加速度不连续，机器人会"顿一下"。</p>
-<p><strong>多项式 / spline</strong>。三次或五次多项式让位置、速度、加速度都连续。是工业机械臂最常用的轨迹表示。MoveIt 和大部分商用控制器内部都在用这个。</p>
-<p><strong>B-spline / NURBS</strong>。控制点 + 基函数，平滑性好，常见于 CNC 加工和 3D 打印。</p>
-<p><strong>Dynamic Movement Primitives (DMP)</strong>。Stefan Schaal 那一派 2002 年开始推的：一个轨迹由一个吸引子动力系统加一个学得到的 forcing term 组成。优点是能从一次示范学一段轨迹然后泛化到不同起点和终点。这是 imitation learning 的早期主流，2010 年代被 deep learning 那一波部分取代。</p>
-<p><strong>神经网络轨迹</strong>。Diffusion Policy、π0 这一波直接让网络生成一段连续动作。本质是把"轨迹应该长什么样"完全交给数据驱动。</p>
-<p>ML 类比：<strong>轨迹 ≈ 一个时间序列的输出</strong>。spline / DMP 是手工设计的归纳偏置，神经网络轨迹是数据驱动。这个谱跟 NLP 里"模板生成 → seq2seq → 大语言模型"的演进是一样的。</p>
-<hr />
-<h2 id="_3">抓取：把"那个东西拿起来"翻译成关节角<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>抓取是机器人 manipulation 这一行的祖传难题。第 4 章会用整章解构它的现状，这里只立基本词汇。</p>
-<p><strong>抓取问题的输入</strong>：场景中一个目标物体（可能是给定的，可能要 detection 找出来）。
-<strong>抓取问题的输出</strong>：一组关节命令，让夹爪在合适的姿态、合适的位置闭合，把物体带起来。</p>
-<p>中间需要确定的几样东西：</p>
-<p><strong>抓取位姿 (grasp pose)</strong>。夹爪在什么姿态下闭合。最常用的表示是 6-DoF：(x, y, z, roll, pitch, yaw)，告诉你夹爪中心的位置和朝向。两指夹爪还要再加一个夹爪开度 (gripper width)。</p>
-<p><strong>抓取类型</strong>。</p>
+<h3 id="navigation-stack">移动导航栈 (Navigation Stack)<a class="headerlink" href="#navigation-stack" title="Permanent link">&para;</a></h3>
+<p>像 ROS2 Nav2 这类工业级导航系统，靠着严密的分层架构，把底盘从起点稳妥送到目的地：
+- <strong>全局路径规划器 (Global Planner)</strong>：在静态拓扑地图或占据栅格地图上，用 $A^<em>$ 或 Dijkstra 算法解算一条避开所有障碍的最优折线。
+- </em><em>局部轨迹规划器 (Local Planner)</em><em>：运行 TEB（Timed Elastic Band）或 MPPI（Model Predictive Path Integral）这类算法，时刻对照动态代价地图（Costmap），高频算出符合底盘动力学限制的速度指令 $(v, \omega)$。
+- </em><em>状态恢复行为树 (Recovery Behaviors)</em>*：一旦底盘陷入死锁或局部极值，行为树便主动介入，调用原地自转扫描或倒车逻辑帮它脱困。</p>
+<h3 id="zmp-mpc">足式动态平衡：ZMP 约束与模型预测控制 (MPC)<a class="headerlink" href="#zmp-mpc" title="Permanent link">&para;</a></h3>
+<p>四足与双足机器人摆脱了轮式底盘连续支撑面的几何束缚，控制难度也跟着陡然跃升。足端与地面的接触不再连续，为了防止在断续接触中翻倒，系统必须严格服从<strong>零力矩点理论 (Zero Moment Point, ZMP)</strong>：地面反作用力的合力对水平轴净力矩为零的那个点，必须时刻被锁在动态足底支撑多边形（Support Polygon）内部。</p>
+<p>到了动态行走与高动态奔跑的场景下，波士顿动力、ETH ANYmal 与 MIT Cheetah 这些经典足式平台，把整套控制算法压在两块基石上：<strong>凸优化模型预测控制 (Convex MPC)</strong> 与全身动力学控制 (Whole-Body Control, WBC)。</p>
 <ul>
-<li><strong>平行夹 (parallel-jaw / two-finger)</strong>。最常见。两个平行的指头从两侧合拢。受限于物体形状。</li>
-<li><strong>吸盘 (suction)</strong>。靠真空吸住一个平面。Amazon 仓库里几百万件每天靠吸盘搬。要求物体表面够光滑、够气密。</li>
-<li><strong>多指 (multi-finger)</strong>。3-5 指。能做复杂的握持，但贵、易坏、控制难。第 4、11 章详谈。</li>
-<li><strong>软夹爪 (soft gripper)</strong>。硅胶气动，能抓鸡蛋、草莓。代价是力的精度低。</li>
+<li><strong>滚动时域优化 (Receding Horizon Optimization)</strong>：控制器以 50–200 Hz 的频率运转，每次都紧扣当前的质心与足端状态，推演未来 200–1000 ms 的动力学演化轨迹，当场解出关于地面反作用力与接触时序的最优二次规划（QP）问题。</li>
+<li><strong>即时下发与循环迭代</strong>：在优化算出的多步控制量里，系统只取第一步指令下发给执行器，等下一个时钟周期收到新的机身状态，立刻推翻旧解、重新规划。</li>
 </ul>
-<p><strong>抓取规划的核心定理：force closure 和 form closure</strong>。</p>
-<ul>
-<li><strong>力闭合 (force closure)</strong>：在足够的摩擦下，夹爪能抵抗物体上任何方向的外力。等价说法：摩擦锥的并集覆盖整个力空间。一只手抓水杯就是这种。</li>
-<li><strong>形闭合 (form closure)</strong>：靠夹爪几何就锁住物体，不依赖摩擦。两指夹爪夹一根带把手的螺丝刀，从把手上方夹住把手，就是形闭合。</li>
-</ul>
-<p>工业上大多数 grasp planner 算的就是"找一对接触点，让两指夹爪在这对点上闭合时是 force closure"。这是 Dex-Net、GG-CNN、6-DoF GraspNet 这一系工作的数学骨架。</p>
-<p><strong>Antipodal grasp</strong> 是 force closure 在两指夹爪上的简化形式：两指连线穿过物体重心，每只指头的接触法线指向对方，闭合时摩擦锥能抵消所有外力。这个简化让搜索空间从无限维降到几个参数。</p>
+<p>这种思路与现代具身策略里的<strong>动作块（Action Chunking）</strong>机制在数学模型上完全同构：策略模型一次性给出多步预测轨迹，系统却只执行前 $K$ 步动作便再次重规划，靠高频修正换取抗扰动能力，在鲁棒性与动作的前瞻性之间搭起动态平衡。</p>
 <hr />
-<h2 id="4">抓取的难在哪：第 4 章的开场题<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
-<p><strong>bin picking 大致解了，家庭抓取没解</strong>。这件事第 4 章会展开论证。这里先给四条直觉：</p>
-<p><strong>第一，物体多样性</strong>。仓库 SKU 有限，家里物体无限。一个外卖塑料袋、一个用过的口罩、一只装了两口酒的红酒杯，每一件的力学行为都跟训练集里相差很远。</p>
-<p><strong>第二，接触动力学</strong>。bin picking 多数是刚体，刚体接触有干净的数学模型。家里一半物体不是刚体：水会晃出来，薯片袋会被捏破，巧克力会化在手指上。这些都不是 grasp planner 能在 force closure 公式里写进去的。</p>
-<p><strong>第三，姿态约束</strong>。bin picking 怎么抓都行，下一步是丢进盒子。家里很多物体有"必须这样抓"的方向：刀握刀柄、热咖啡握把手、刚出锅的鸡腿不抓断骨那一头。这些是 task-conditioned grasping 的范畴，远超 force closure。</p>
-<p><strong>第四，触觉信号缺失</strong>。视觉只能看到表面，告诉你不了"这一袋东西多重"、"这个豆腐多软"、"我刚才抓的时候是不是已经在滑了"。第 4 章会展开为什么触觉是最关键也最缺数据的一层。</p>
-<p>ML 类比：<strong>抓取像一个 multi-modal、long-tail、physics-grounded 的预测任务</strong>。它的难度不在"模型不够大"，是物理世界本身的分布外比互联网图文严重得多。</p>
+<h2 id="_9">核心认知与工程判据<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>机器人底层控制是硬实时高频闭环</strong>。底层关节伺服工作在 1 kHz 至 4 kHz 的稳态频率，而高阶 VLA 策略的推理窗口通常只有 10 Hz 至 30 Hz。时间尺度上的分层，把动力学扰动与语义决策彻底隔开。</li>
+<li><strong>PID 与前馈控制依然是执行机构的最后一道确定性防线</strong>。端到端神经网络如果没有底层的高频阻尼兜底和误差收敛保证，一进到真实的物理交互环境，立刻就会暴露出轨迹抖动与稳态漂移。</li>
+<li><strong>阻抗与导纳控制是安全接触交互的数学基石</strong>。要想做出真正高保真的柔顺交互，系统必须拿到来自关节力矩传感器或末端六维力传感器的真实读数；如果只靠电机电流去反推力矩，在轻载荷工况下的精度根本经不起推敲。</li>
+<li><strong>抓取规划必须由几何力闭合迈向任务语义导向</strong>。在料箱里抓取标准刚体零件早已不再是难题，可一旦步入开放场景，柔软物体的形变、视线受阻时的盲区，还有指尖微滑移的触觉感知，处处都是卡死抓取成功率的硬瓶颈。</li>
+<li><strong>滚动时域优化（MPC）与动作分块（Action Chunking）具有内在统一性</strong>。物理世界充满随机扰动，开环的长序列预测跑着跑着必然会漂走发散。唯有高频重规划前瞻轨迹，才是守住动态稳定性的根本法则。</li>
+</ol>
 <hr />
-<h2 id="_4">移动机器人的控制：导航栈<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<p>机器人会走路或会走轮子时，控制问题升一维。</p>
-<p><strong>轮式底盘</strong>。控制相对简单。差速底盘（左右两轮独立驱动）的运动学是个二维非完整约束系统（不能横移）。麦克纳姆轮 (Mecanum) 加四轮特殊滚子可以原地横移和旋转，全方向移动，但效率低、磨损快。阿克曼底盘（汽车那种）转弯半径有最小限制。</p>
-<p><strong>腿式机器人</strong>。控制阶跃式难起来。每一步要做：摆动腿规划、支撑腿力分配、躯干姿态控制、ZMP 约束（保证重心在支撑面里）、足底接触相位切换。30 年的研究让这件事在四足上接近"产品化"（Boston Dynamics Spot、ANYmal、Unitree Go2 都到了"插电就能用"），但双足仍然是研究前沿。Honda ASIMO、Boston Dynamics Atlas、Tesla Optimus 这一线推了几十年，到 2025 年才有几款双足能在不平地形上稳定走 30 分钟以上。</p>
-<p><strong>导航栈 (navigation stack)</strong>。让机器人从 A 走到 B 这件事在工业上有标准化的实现。ROS Nav2 是事实标准，里面包括：global planner（全局路径规划，A* / Dijkstra）、local planner（局部规划，DWB / TEB / MPPI）、costmap（代价地图叠加静态和动态障碍）、recovery behaviors（卡住时的恢复策略）。第 5 章会详谈。</p>
-<p><strong>MPC (Model Predictive Control)</strong>。这一波在双足和四足里很热。MPC 的思路是：在每个控制周期内，根据当前状态预测未来一小段时间内系统的演化，求解一个最优控制问题，执行第一步，下个周期再来一次。在腿式机器人上 MPC 算的频率通常 50-200Hz，每一步规划 200-1000ms 的未来。Boston Dynamics、ETH ANYmal、MIT Cheetah 那条线都重度依赖 MPC。</p>
-<p>ML 类比：<strong>MPC 跟 receding horizon 是同一个心智模型</strong>。VLA 输出 action chunk + 只执行前几步 + 重新预测，这件事直接借了 MPC 的思想。</p>
+<h2 id="_10">工程实践与思考<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>PID 稳态与动态响应实验</strong>。在物理仿真环境或 1-DoF 摆杆控制器上，亲手调节 $K_p$、$K_i$ 与 $K_d$ 增益。故意调大 $K_p$ 与 $K_i$ 来触发系统的超调与积分饱和震荡，随后调大 $K_d$，观察微分阻尼吸收动能的过程，建立对各增益物理意义的直觉。</li>
+<li><strong>研读工业协作机械臂阻抗控制架构</strong>。查阅 Franka Research 3 (Panda) 的官方技术手册中关于笛卡尔阻抗控制（Cartesian Impedance Control）与零空间投影（Null-space Projection）的推导章节，对比关节端扭矩传感器在重力补偿与碰撞检测中的实际响应延迟。</li>
+<li><strong>解构高动态足式机器人的控制边界</strong>。分析 Boston Dynamics Atlas 与 ANYbotics ANYmal 的高动态跑酷与野外越障日志，理解凸优化 MPC 与全身动力学控制（WBC）如何在毫秒级时间内分配足端法向反力，体会经典控制理论在高动态物理平衡中的严密性。</li>
+<li><strong>对比 Universal Robots UR5e 与 Franka Research 3 的选型参数</strong>。整理两款主流机械臂在有效负载（Payload）、重复定位精度（Repeatability）、力控传感模式（电流推算 vs 关节扭矩传感器）与通信接口刷新率上的差异，评估它们在精密柔顺装配与大模型遥操作部署中的工程适配性。</li>
+</ol>
 <hr />
-<h2 id="_5">几个该有的直觉<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<p>把这一章压成几句 takeaway：</p>
-<ul>
-<li><strong>机器人控制是个永不停止的实时反馈循环</strong>。1kHz 是工业级关节伺服的常见频率，30Hz 是 VLA 当前甜点。频率高低决定能做什么任务。</li>
-<li><strong>PID/PD 是工业上至今 80% 的控制律</strong>。VLA 的精细度在很多任务上还学不到 PID 那种简洁。</li>
-<li><strong>阻抗控制让机器人变软</strong>。但要工作必须有真力传感器。</li>
-<li><strong>抓取是 multi-modal long-tail 物理任务</strong>。bin picking 解了，家庭没解。</li>
-<li><strong>MPC ↔ receding horizon ↔ action chunk</strong> 是一回事的不同时代说法。</li>
-<li><strong>腿式机器人控制比轮式难一阶</strong>。双足比四足再难一阶。这件事跟 DoF 多无关，跟支撑面约束有关。</li>
-</ul>
-<hr />
-<h2 id="_6">练习<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
-<p><strong>找一个 PID 在线模拟器</strong>（网上很多 Java applet 风格的），手动调 Kp、Ki、Kd 让一个一阶系统稳定收敛到目标值。<strong>亲手把 D 调过头让系统震荡起来</strong>，亲手把 I 调过头让系统超调，对这三个增益的物理意义建立体感。比读完 Åström 那本书再去调实机省半年。</p>
-<p><strong>读 Franka Emika Panda 的 user manual</strong> 里关于 Cartesian impedance 的章节。Panda 是这一档机器人里 impedance control 实现得最干净的，他们的 manual 也写得最清楚。<strong>读一份真实工业机器人的 manual，比读十篇 paper 让你对控制的工程现实更接近</strong>。</p>
-<p><strong>找一段 Boston Dynamics Atlas 跑酷的视频</strong>（2023-2024 年那几段）。看一遍，再看一遍它每次起跳前躯干和腿的协调。然后想一件事：<strong>这里面 99% 的算法是经典控制 + MPC</strong>，没有 LLM、没有 diffusion、没有 VLA。具身这一行最炫的视觉效果至今多数还来自经典栈，不要被 demo 视频里"机器人很聪明"的印象骗到。</p>
-<p><strong>比较 Universal Robots UR5e 和 Franka Panda</strong> 的 spec sheet。两台都是协作机械臂，但定位不同。把 payload、reach、repeatability、compliance type、价格列出来看。<strong>这件事比"哪个跑得快"更影响公司选型决定</strong>。</p>
 <p>下一章：<a href="../01-end-to-end/">第 1 章 端到端与分层</a></p>
 
 
