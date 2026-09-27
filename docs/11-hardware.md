@@ -44,7 +44,7 @@ Optimus Gen 2 身上大约挂着 28 DoF，Figure 02 超过 30 个，1X NEO 与 G
 
 **QDD（quasi-direct drive）**。选用低减速比（6-10）的高极对数 BLDC 电机，主要仰仗电机本体的高扭矩密度，而非重型减速器来发力。MIT Cheetah 奠定了这一流派的技术基石，Unitree A1/G1、宇树自研的 M107 伺服模块与 4090Pro 都属于这一档。它的长处在于 backdrivability 极好（外力可以直接推得动机械腿）、动态响应迅猛且采购便宜；短板则是在低速重载大扭矩工况下线圈发热严重，根本胜任不了高精度机械装配。
 
-**对应到形态**：四足机器狗几乎清一色采用 QDD（要高速摆腿踏步，还要靠强 backdriveable 吸收跌落冲击防摔伤）；工业机械臂则几乎被谐波或摆线垄断（死磕 0.1mm 级别的重复定位精度）；至于双足人形，大多走折中路线，腿部挂上高动态响应的 QDD，上肢操作臂则混搭精细的谐波或行星减速器。Optimus、Figure 与 Digit 无一例外都属于这种 hybrid 混合形态。
+**对应到形态**：四足机器狗几乎清一色采用 QDD（要高速摆腿踏步，还要靠强 backdriveable 吸收跌落冲击防摔伤）；工业机械臂则几乎被谐波或摆线垄断（力求达到 0.1mm 级别的严苛重复定位精度）；至于双足人形，大多走折中路线，腿部挂上高动态响应的 QDD，上肢操作臂则混搭精细的谐波或行星减速器。Optimus、Figure 与 Digit 无一例外都属于这种 hybrid 混合形态。
 
 记准一句话：buy backdrivability with torque density, buy precision with backdrivability。想要三者通吃，造价只能呈指数级飙升。
 
