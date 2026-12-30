@@ -18,19 +18,19 @@
 
 ---
 
-先把经典导航栈交代清楚，不为讲历史，只因后文处处得拿它作对照。这套系统自底向上环环相扣：视觉或激光先做几何定位，融合模块稳住位姿，位姿落成地图表示，顶上的规划栈再按图寻路并控制底盘。
+先把经典导航栈交代清楚，不为讲历史，只因后文处处得拿它作对照。这套系统自底向上环环相扣：视觉或激光先做几何定位，融合模块稳住位姿，结合位姿把观测写入地图，顶上的规划栈再按图寻路并控制底盘。
 
 底层的几何定位分视觉和激光两路演进。在**视觉 SLAM** 这一线，萨拉戈萨大学的 ORB-SLAM 系列（ORB-SLAM、ORB-SLAM2、ORB-SLAM3）在 2015 到 2020 年间，把 monocular（单目）、stereo（双目）、RGB-D（带深度的 RGB）与 inertial（带 IMU）全部打通。它的骨架很清晰：提取 ORB 特征，用 bag-of-words（以视觉词的出现频次表示图像）识别重访地点，完成回环闭合，再挂上 g2o（一个图优化求解库）做 graph optimization。这套体系至今仍是学术界常用的 baseline，也有 AR 头显厂商拿它改出自己的跟踪方案。同一时期，LSD-SLAM 和 DSO 走了 direct method（不挑特征点，直接用像素亮度对齐）的路子，前者给出半稠密深度，后者只用稀疏的点，好处是角点很少的地方也能用上像素梯度。
 
 面对光照与纹理变化，**LIDAR SLAM** 比纯视觉稳健得多，在工业部署场景中几乎是默认选择。Google 的 Cartographer（Hess 等，2016）让 2D LIDAR 能以 5 cm 的分辨率实时建图并做回环。3D 领域则沿着 LOAM 那一支演进，LIO-SAM（Shan 等，2020）把 LIDAR 与 IMU 紧耦合进因子图；再往后又有 FAST-LIO2、Point-LIO 这类更看重速度的版本，2021 年 Hilti 挑战赛成绩最好的一队，用的就是 FAST-LIO2 的变体。再进一步把各路传感器所长拼起来，就到了多源融合：IMU 提供短时间内的高频姿态估计，轮式里程计（wheel odometry）估计底盘在地面上的位移，GPS / RTK 提供户外全局位置参考，LIDAR 与视觉则用于回环检测。底下的 EKF、UKF 或 factor graph 负责把这些信号融合到一起。Maybeck 那本 *Stochastic Models, Estimation, and Control* 是这一行的经典教材，不过在工程现场，ROS 里那个现成的 robot_localization 软件包往往就够用了。
 
-位姿稳住后，观测才能落成地图表示。诞生于 1985 年的 **occupancy grid**（Moravec & Elfes，1985）至今仍是最常见的栅格地图，ROS 里的 costmap_2d 把静态层、障碍层和膨胀层一层层叠起来，让规划器拿到一张可以直接跑 A*/Dijkstra 寻路的地图；在 3D 空间里，OctoMap 多年来一直是常用的选择，近几年 NeRF 与 Gaussian Splatting 这条技术线才开始进来充当 dense 表示。地图之上便是规划栈：ROS1 时代的事实标准是 MoveBase，到了 ROS2 则被全面重写为 Nav2（Macenski 等，2020 年起），新架构把 behavior tree 放在顶层做调度，底层灵活接入各色 planner（NavFn、SmacPlanner）与 controller（DWB、TEB、MPPI）。走到 2026 年，用 ROS2 的轮式平台大多还是选 Nav2，也还看不到哪个 foundation model 成了它的通行替代品。下文介绍新方法时，可以对照这套导航栈，看哪些模块被替换了，哪些功能是后来加上的。
+地图有多种表示。诞生于 1985 年的 **occupancy grid**（Moravec & Elfes，1985）至今仍是最常见的栅格地图，ROS 里的 costmap_2d 把静态层、障碍层和膨胀层一层层叠起来，让规划器拿到一张可以直接跑 A*/Dijkstra 寻路的地图；在 3D 空间里，OctoMap 多年来一直是常用的选择，近几年 NeRF 与 Gaussian Splatting 这条技术线才开始进来充当 dense 表示。地图之上便是规划栈：ROS1 时代的事实标准是 MoveBase，到了 ROS2 则被全面重写为 Nav2（Macenski 等，2020 年起），新架构把 behavior tree 放在顶层做调度，底层灵活接入各色 planner（NavFn、SmacPlanner）与 controller（DWB、TEB、MPPI）。走到 2026 年，用 ROS2 的轮式平台大多还是选 Nav2，也还看不到哪个 foundation model 成了它的通行替代品。下文介绍新方法时，可以对照这套导航栈，看哪些模块被替换了，哪些功能是后来加上的。
 
 ---
 
 对照这套经典栈，近几年的新进展主要落在三处：前端升级图像特征，地图上方叠起语义查询层，稠密层引入三维高斯渲染。前端的变化来自 Foundation 视觉特征。Meta 开源的 **DINOv2**（Oquab 等，Meta，2023）与后续演进，在大规模无标注图像上用 self-supervised 方式训练 ViT，模型公开，可以直接取它的 patch feature 来用。这类 feature 对光照、视角与风格的变化比较稳健，语义信息也比 ResNet 那一代丰富。最直接的影响体现在视觉 place recognition 上：原先习惯用 NetVLAD 那一套，AnyLoc（Keetha 等，2023）发现，拿 DINOv2 的 patch feature 配上 GeM 或 VLAD 聚合，不必再为这个任务训练，平均成绩就能超过 NetVLAD。不过大片白墙本身没有多少可辨的特征，换用 DINOv2 也容易认错。另一边，做局部匹配的 SuperPoint + SuperGlue（Sarlin 等，2020）那一派同样在进化，LightGlue（2023）比 SuperGlue 更快也更准。
 
-图文对齐模型成熟后，催生了过去三年的 **Open-vocabulary semantic mapping**，主要研究如何用自然语言查询地图上的物体和位置。早期做法把特征直接写进空间：CLIP-Fields（Shafiullah 等，2022）把 CLIP feature 存进一个隐式神经场，让系统能用自然语言查询场景里的位置，输入“sink”这个词，出来的就是场景里水池所在的 3D 位置；OpenScene（Peng 等，CVPR 2023）则把每个 3D 点的 feature 跟 CLIP 文本 embedding 逐一对齐，在 ScanNet 上做 zero-shot 3D 分割。ConceptGraphs（Gu 等，2024）迈得更远，把场景拆成 object node，每个 node 带上视觉语言 feature 和文本描述，再让 LLM 在这张 graph 上回答 query，像“找一个能装下我这只杯子的容器”这种问题，它能在 graph 上推算出来。
+过去三年里，**Open-vocabulary semantic mapping** 主要研究如何用自然语言查询地图上的物体和位置。早期做法把特征直接写进空间：CLIP-Fields（Shafiullah 等，2022）把 CLIP feature 存进一个隐式神经场，让系统能用自然语言查询场景里的位置，输入“sink”这个词，出来的就是场景里水池所在的 3D 位置；OpenScene（Peng 等，CVPR 2023）则把每个 3D 点的 feature 跟 CLIP 文本 embedding 逐一对齐，在 ScanNet 上做 zero-shot 3D 分割。ConceptGraphs（Gu 等，2024）迈得更远，把场景拆成 object node，每个 node 带上视觉语言 feature 和文本描述，再让 LLM 在这张 graph 上回答 query，像“找一个能装下我这只杯子的容器”这种问题，它能在 graph 上推算出来。
 
 往真机执行上走，OK-Robot（Liu 等，Meta + NYU，2024）把开放词汇检测、体素语义地图和 AnyGrasp 组合到 Stretch 机器人上，在陌生家庭里做取放，成功率 58.5%，说明“open-vocab 语义地图”在真实家庭里已经能用，但离可靠还有距离。扩展到大空间时，HOV-SG（Werby 等，2024）把分层场景图带了进来，自上而下分出楼层、房间与物体三层，规划器可以在不同层做粗细不一的 query。若想直接对接二维规划器，还有 **VLMaps**（Huang 等，2023），用 LSeg 给每个像素算出落在 CLIP 空间里的 feature，再 project 到 2D top-down 地图上，让人在与 occupancy grid 同样的栅格里就能直接查“沙发在哪”，结构直接，容易接到现成的规划器上。需要看清的是，这些工作没有哪一个真正替换了 SLAM。它们都要先从别处拿到相机位姿和深度，再往上叠一层语义，位姿的来源可以是 RTAB-Map，可以是手机，也可以是激光 SLAM。几何定位仍是构建语义地图的前提。
 
@@ -38,9 +38,9 @@
 
 ---
 
-前面都是先建图再查询，VLN 这一支则是另一回事，让策略直接看画面按指令走。**Vision-Language Navigation** 的 setup 是：人给一句自然语言指令（“走出这个房间，往左拐，进第二个有钢琴的房间”），机器人要按这句话从 A 走到 B。这个 task 在学术上对应着 R2R（Anderson 等，2018）、REVERIE（Qi 等，2020）、RxR（Ku 等，2020）、VLN-CE（Krantz 等，连续动作版，2020）这几个 benchmark。跑 VLN 主要靠三个环境与数据集：Habitat（Savva 等，Facebook AI，2019 起到现在 Habitat 3.0）让 agent 在 photorealistic 的 3D 重建场景里运行；底层场景大多取自扫了 90 个真实建筑的 Matterport3D（Chang 等，2017），绝大多数 VLN benchmark 都建在它上面；再就是包含 1500+ 室内场景 RGB-D 扫描、重心更偏向 3D understanding 的 ScanNet（Dai 等，2017）。学术界从 2018 年起就在做 VLN，真机实验 2020 年起才零星出现，2024 年以后多了起来，离商用部署还有距离。症结之一在于仿真器里的图像跟真实 RGB 有差距，对只在仿真里训练的策略影响尤其大。
+VLN 这一支则是另一回事，让策略直接看画面按指令走。**Vision-Language Navigation** 的 setup 是：人给一句自然语言指令（“走出这个房间，往左拐，进第二个有钢琴的房间”），机器人要按这句话从 A 走到 B。这个 task 在学术上对应着 R2R（Anderson 等，2018）、REVERIE（Qi 等，2020）、RxR（Ku 等，2020）、VLN-CE（Krantz 等，连续动作版，2020）这几个 benchmark。跑 VLN 主要靠三个环境与数据集：Habitat（Savva 等，Facebook AI，2019 起到现在 Habitat 3.0）让 agent 在 photorealistic 的 3D 重建场景里运行；Matterport3D（Chang 等，2017）扫描了 90 个真实建筑，是绝大多数 VLN benchmark 的底层数据；再就是包含 1500+ 室内场景 RGB-D 扫描、重心更偏向 3D understanding 的 ScanNet（Dai 等，2017）。学术界从 2018 年起就在做 VLN，真机实验 2020 年起才零星出现，2024 年以后多了起来，离商用部署还有距离。症结之一在于仿真器里的图像跟真实 RGB 有差距，对只在仿真里训练的策略影响尤其大。
 
-真机部署这一路的转折点绕开了仿真，来自 Sergey Levine 团队在伯克利用真机数据做出的 GNM、ViNT 与 **NoMaD** 系列。GNM（General Navigation Model，Shah 等，2022）在 6 种机器人、约 60 小时的数据上训练 goal-conditioned policy，输入当前图像与目标图像，输出 action；ViNT（Visual Navigation Transformer，2023）把 backbone 换成 transformer，做到了基于 image-goal 的 zero-shot 跨平台泛化；NoMaD（Goal Masked Diffusion Policies，2023）又用 diffusion policy 把 exploration 与 goal-reaching 两个过程收进同一个网络里。这类方案不需要度量地图（metric map，即用实际距离和坐标表示空间的地图）。给它一张目标图像，它就对着当前画面一步步走过去。要走长距离时，再配一张由图像节点组成的拓扑图：不用的是度量地图，并非地图本身。
+真机部署这一路的转折点，来自 Sergey Levine 团队在伯克利做出的 GNM、ViNT 与 **NoMaD** 系列。GNM（General Navigation Model，Shah 等，2022）在 6 种机器人、约 60 小时的数据上训练 goal-conditioned policy，输入当前图像与目标图像，输出 action；ViNT（Visual Navigation Transformer，2023）把 backbone 换成 transformer，做到了基于 image-goal 的 zero-shot 跨平台泛化；NoMaD（Goal Masked Diffusion Policies，2023）又用 diffusion policy 把 exploration 与 goal-reaching 两个过程收进同一个网络里。这类方案不需要度量地图（metric map，即用实际距离和坐标表示空间的地图）。给它一张目标图像，它就对着当前画面一步步走过去。要走长距离时，再配一张由图像节点组成的拓扑图：不用的是度量地图，并非地图本身。
 
 这里需要辨清界限：GNM、ViNT 和 NoMaD 算不上 VLN，它们接收的是图像目标而非语言目标。用图像作目标有个好处：画面省去了语言里的歧义，机器人不必去猜“那个红色的椅子”到底指哪一把。真想把语言指令接进来，就得在外面再叠一层 VLM，把句子拆成一串路标或子目标。这条路线 2022 年就有了真机工作，比如 **LM-Nav** 用语言模型抽取地标，再用 CLIP 在拓扑图里找到对应的图像。
 
@@ -62,7 +62,7 @@
 
 到了家用场景，情况刚好同户外反了过来：纯视觉能应付大部分情况，剩下的麻烦集中在低光、重复走廊和玻璃墙上。家庭环境的大部分区域属于强纹理、近距离、光照可控且动态干扰少，纯视觉技术栈能够跑得相当平稳。做家用人形机器人的 1X 和 Figure，公开的传感器配置都以相机为主：Figure 03 的公告没有提到 LIDAR；1X NEO 用一对立体鱼眼相机跑 SLAM，生成三维占据栅格。
 
-但纯视觉方案在三个特定的家庭子场景里始终绕不过去。晚上灯关掉之后，RGB 摄像头在只有几 lux 的环境里噪声很重，DINOv2 那套特征也帮不上多少忙，面对这种环境，要么加上红外补光，要么加装一颗低成本 LIDAR，要么干脆提醒用户夜间不要让机器人巡逻。遇上公寓楼里两条近乎相同的过道这类重复走廊和重复墙面，纯视觉的**地点识别**（place recognition）又容易陷入混淆，这时要么用 WiFi RSSI（接收信号强度）或 UWB anchor（超宽带定位基站）辅助定位，要么加一颗 LIDAR 靠空间几何结构来打破歧义。更棘手的是大块玻璃墙，摄像头直接穿透玻璃拍到后方的物体，算法便误以为道路通畅；这类场景 LIDAR 同样会失效，因为 905 nm 激光会直接穿透许多家用玻璃，ToF 相机用的也是近红外光，补不上这个缺口，比较稳妥的工程解法是在底盘前端加装超声波传感器，再配一条碰撞条，在近距离划出物理禁区。
+但纯视觉方案在三个特定的家庭子场景里始终绕不过去。晚上灯关掉之后，RGB 摄像头在只有几 lux 的环境里噪声很重，DINOv2 那套特征也帮不上多少忙，面对这种环境，要么加上红外补光，要么加装一颗低成本 LIDAR，要么干脆提醒用户夜间不要让机器人巡逻。遇上公寓楼里两条近乎相同的过道这类重复走廊和重复墙面，纯视觉的**地点识别**（place recognition）又容易陷入混淆，这时要么用 WiFi RSSI（接收信号强度）或 UWB anchor（超宽带定位基站）辅助定位，要么加一颗 LIDAR 靠空间几何结构来打破歧义。遇到大块玻璃墙，摄像头直接穿透玻璃拍到后方的物体，算法便误以为道路通畅；这类场景 LIDAR 同样会失效，因为 905 nm 激光会直接穿透许多家用玻璃，ToF 相机用的也是近红外光，补不上这个缺口，比较稳妥的工程解法是在底盘前端加装超声波传感器，再配一条碰撞条，在近距离划出物理禁区。
 
 所以在家庭环境里，硬件上至少要保留一颗超声波传感器或低线数 LIDAR 作为**兜底**。一颗 RPLIDAR A1 再配上几颗超声波，零售价一百多美元，低光和玻璃这几处就不再全靠相机。软件上还有一个成本很低的补充办法：WiFi RSSI 指纹定位。Google 从 2011 年起就在手机的室内定位里用到 WiFi 信号。住户和邻居家里的路由器通常不常挪动，在某处扫到的 BSSID 列表连同信号强弱，就可以当作“在哪个房间”的粗略指纹。做家用机器人时，不妨把这层信息放在视觉栈底下充当先验（prior）。它给不出厘米级的精度，但在视觉特征认错地方时，可以提示“机器人当下更可能在客厅而非卧室”，全局重定位也就不必搜遍整套房子。
 
@@ -78,7 +78,7 @@
 
 ---
 
-前面默认环境大体静态，真到现场，路上的行人和动态障碍物、到站后的操作衔接是另外两道难题。围绕 **Social navigation** 的探索，从 Trautman 与 Krause 在 2010 年提出 IGP（interacting Gaussian processes，把行人与机器人的互相避让一起预测）算起，已经做了十多年。近些年的 benchmark 有 CrowdNav（Chen 等，2019）与 SocNavBench（2021），数据集有 SCAND（2022），SACSoN（2023）除了数据，还给出了一套训练方法。NoMaD 的训练数据里也并入了 SACSoN 的数据，其中有行人密集的环境。
+在现场，路上的行人和动态障碍物、到站后的操作衔接是另外两道难题。围绕 **Social navigation** 的探索，从 Trautman 与 Krause 在 2010 年提出 IGP（interacting Gaussian processes，把行人与机器人的互相避让一起预测）算起，已经做了十多年。近些年的 benchmark 有 CrowdNav（Chen 等，2019）与 SocNavBench（2021），数据集有 SCAND（2022），SACSoN（2023）除了数据，还给出了一套训练方法。NoMaD 的训练数据里也并入了 SACSoN 的数据，其中有行人密集的环境。
 
 走到 2026 年，这依旧是一个未解的 open problem，症结出在三处。行人的行为意图是高度多模态的（要径直走过、要停下脚步、要主动让道，还是要走来搭话），机器人猜错意图的代价极不对称：碰擦到行人的代价，远比多绕两米远严重得多；文化背景还会带来差异，Joosse 等 2014 年在中国、美国和阿根廷做过一次在线问卷，中国的受访者比美国的受访者更能接受机器人靠近，单靠一地采来的社交数据集，很难保证跨地区、跨场景泛化；评估指标也始终难以达成共识，究竟何为“自然”几乎无法定量，规划轨迹究竟是否得体，往往只能凭 demo 视频的观感评判，难靠数字指标。因此在工业落地上，稳妥的策略是选择**保守**，比如检测到 5 米内有人就降速，距离缩短到 2 米内停下让路，僵持几秒依然受阻便播放语音提示。这些数字只是示例，真正的减速区和停止区，要按车速、制动距离和适用的安全标准来算。这套逻辑谈不上优雅，但行为可预测。这个难题短期内大概不会被 VLM 端到端一次性解决，更可能要靠足够大的真实社交数据集配合行为克隆，逐步落地。
 
@@ -88,7 +88,7 @@
 
 再看要求更严的户外与工业现场，成熟系统如何安置大模型与传统底座，正好拿来对照。Boston Dynamics Spot 的算法和源码不公开，但导航的接口与文档是公开的：机身四周五对双目相机负责近处避障，也供定位取特征，LIDAR 是可选的载荷，**GraphNav** 用路点和边组成地图，管地点之间的 topological route。这套 GraphNav 跟前面讲过的拓扑地图思路一致，它的技术文档里没有提到任何 LLM。至于语义那一块，则是叠在上层的产品：Orbit 里的 AIVI-Learning 负责看懂巡检画面，2026 年 4 月起接入了 Gemini 模型。
 
-门槛更高的自动驾驶，展示了大模型进入主干后的形态。Waymo 那套系统不在本书的讨论范围之内，但拿来对照仍有启发：它至今仍事先测绘高精地图，行车时拿实时传感器数据与地图匹配来定位，感知靠激光、相机和毫米波雷达融合。变化发生在主干上：按 Waymo 2025 年 12 月的说明，车上的 Driver 以及训练用的 Simulator 和 Critic，都由同一个 **Waymo Foundation Model** 驱动，车端另有一层独立的校验，检查生成式模型给出的轨迹。摆出这两个例子，是要说明一件事：大模型可以进到上层，甚至进到主干，但在工业界要求最严的场合，底下依然保留着地图、几何定位和独立的安全校验。家用机器人有理由尝试得更激进一些，毕竟速度低，对硬件成本也更敏感；到了户外或是自动驾驶，这几样东西就很难轻易拿掉。
+Waymo 那套系统不在本书的讨论范围之内，但拿来对照仍有启发：它至今仍事先测绘高精地图，行车时拿实时传感器数据与地图匹配来定位，感知靠激光、相机和毫米波雷达融合。变化发生在主干上：按 Waymo 2025 年 12 月的说明，车上的 Driver 以及训练用的 Simulator 和 Critic，都由同一个 **Waymo Foundation Model** 驱动，车端另有一层独立的校验，检查生成式模型给出的轨迹。摆出这两个例子，是要说明一件事：大模型可以进到上层，甚至进到主干，但在工业界要求最严的场合，底下依然保留着地图、几何定位和独立的安全校验。家用机器人有理由尝试得更激进一些，毕竟速度低，对硬件成本也更敏感；到了户外或是自动驾驶，这几样东西就很难轻易拿掉。
 
 农业与野外巡检同样是一面镜子。这些跑在田里的农机，各家的传感器配法并不相同：Naio 的 Oz 靠 GNSS RTK 导航，John Deere 的自主拖拉机用 GPS 引导、靠双目相机发现障碍，Carbon Robotics 的自动驾驶套件则把相机、毫米波雷达和 LIDAR 融合起来。RTK 在开阔田野里能直接给出厘米级的绝对定位，而且误差不随行驶距离累积。可一旦进入树荫、温室或是楼宇夹缝，RTK 信号会变差甚至中断，系统要能平顺地切回 LIDAR 或视觉定位。多源融合下的 **health monitoring** 机制，也就是判断此刻哪一路信号还可信、该在什么时候切换，在工程上往往不比 SLAM 算法本身容易，只是刚入行时不容易看到这一点。
 
