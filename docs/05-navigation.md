@@ -4,15 +4,15 @@
 
 ---
 
-先看一个典型的仓储盘点 setup。一台轮式底盘上的软硬件配置相当标准：车身前后各挂一颗 RealSense D455，顶上一颗竖直方向带 16 条扫描线的 Velodyne 16 线激光雷达，IMU（六轴：加速度 + 陀螺仪）选了 Bosch BMI088；算法上走 Cartographer 跑 2D LIDAR SLAM，再由 ROS2 时代的导航栈 Nav2 来做局部规划。
+先设想一个典型的仓储盘点 setup。一台轮式底盘上的软硬件配置相当标准：车身前后各挂一颗 RealSense D455，顶上一颗竖直方向带 16 条扫描线的 Velodyne 16 线激光雷达，IMU（六轴：加速度 + 陀螺仪）选了 Bosch BMI088；算法上走 Cartographer 跑 2D LIDAR SLAM，再由 ROS2 时代的导航栈 Nav2 来做局部规划。
 
 它在主货架区里走得稳稳当当。可一拐到货架尽头，停在那片用作打包区缓冲的金属反光支架前面，姿态估计就抖了起来。LIDAR 在那面金属上遭遇了回波多重反射，激光打出去再收回来，像平白走了一段不存在的距离。Cartographer 内部的 scan match score（当前帧能不能跟地图对齐的得分）开始报黄。视觉那边 ORB 特征点（一种角点检测 + 描述子）在反光金属上漂得更厉害，每帧抓到的角点跟上一帧根本不在一处。IMU 先跟着漏漂了大概十秒，姿态就直接拐到了墙里。
 
-机器人当时接到的任务是去某个货位扫描箱子。在它错乱的内部坐标里，那个货位如今落在了墙体后面。它毫不犹豫地冲着墙走，撞上之后，costmap（代价地图：每格标走过去的代价）才把那一格涂成红色。重规划，绕开，再撞；一连撞了三次之后，全局重定位终于 trigger，总算把姿态拉了回来，前后生生丢了 40 秒。
+机器人当时接到的任务是去某个货位扫描箱子。在它错乱的内部坐标里，那个货位如今落在了墙体后面。全局路径朝着墙规划过去，局部的 costmap（代价地图：每格标走过去的代价）却照样看得见近处的墙。于是它走到墙前停住，重新规划，再停住，来回反复，直到全局重定位触发，才把姿态拉了回来。
 
 到了 2026 年，这样的场景每天依然在工厂、仓库和医院里发生几千次。这并不是因为没人懂 SLAM，而是现实环境里总有 5% 的角落会让 SLAM 的假设当场崩掉。这一章要讲的，就是新一波 foundation 视觉特征与 VLN（视觉语言导航：照人话走）打算怎么去收拾这 5% 的残局，至于它们同样处理不了的另外几个 5%，到头来还得交还给经典老栈。
 
-另一个对照同样常见。一台跑着纯视觉栈的家庭服务机器人，被部署在一栋老式公寓楼里。它在客厅里表现得近乎完美，问题偏偏出在连通客厅与卧室的那条走廊上：整条走廊长 4 米，两侧全无修饰的白墙，脚下的地板纹理整齐划一。导航栈跑的是基于 DINOv2 patch feature（每个图像小块的视觉向量）的 retrieval 定位（拿当前帧去库里找最像的，认为我就在那）。走到走廊正中间，它的 retrieval top-1 居然命中了训练数据里另一户人家的同款走廊，那张图像完全不属于这栋公寓。机器人却信心十足地照着那张图里的语境往前开，迎头撞上了一处训练数据里那户人家有、这户人家根本没有的门把手。
+再设想另一个对照。一台跑着纯视觉栈的家庭服务机器人，被部署在一栋老式公寓楼里。它在客厅里表现得近乎完美，问题偏偏出在连通客厅与卧室的那条走廊上：整条走廊长 4 米，两侧全无修饰的白墙，脚下的地板纹理整齐划一。导航栈跑的是基于 DINOv2 patch feature（每个图像小块的视觉向量）的 retrieval 定位（拿当前帧去库里找最像的，认为我就在那）。走到走廊正中间，它的 retrieval top-1 命中了自己图像库里另一条相似的走廊，于是把当前位置认成了公寓的另一头，照着错误的位置继续规划，越走越偏。
 
 这件事在工程上被称作 hallucination，术语借自 LLM。“foundation 视觉特征在低纹理重复结构里会幻觉”成了 2024 - 2025 年家用机器人公司学到的最贵一课，几乎家家都掏过真金白银交这笔学费。
 
@@ -36,14 +36,14 @@
 
 新东西到底是什么。
 
-**Foundation 视觉特征**。Meta 开源的 DINOv2（Oquab 等，Meta，2023）与后续演进，把 ViT 在大规模无标注图像上通过 self-supervised 训练得到的 patch feature 彻底公开。这类 feature 天生抗造，耐得住光照、视角与风格的变化，语义信息密度更是比 ResNet 那一代高出一个数量级。最直接的影响体现在两个地方：原先做视觉 place recognition 习惯用 NetVLAD 那一套，现在直接拿 DINOv2 patch feature 算个平均池化就能胜出；原先视觉里程计在低纹理白墙面前失效，如今 DINOv2 patch 面对白墙照样能顺利 match。另一边，SuperPoint + SuperGlue（Sarlin 等，2020）那一派同样在进化，LightGlue（2023）更是把推理速度直接拉到了实时水平。
+**Foundation 视觉特征**。Meta 开源的 DINOv2（Oquab 等，Meta，2023）与后续演进，把 ViT 在大规模无标注图像上通过 self-supervised 训练得到的 patch feature 彻底公开。这类 feature 天生抗造，耐得住光照、视角与风格的变化，语义信息也比 ResNet 那一代丰富。最直接的影响体现在两个地方：原先做视觉 place recognition 习惯用 NetVLAD 那一套，现在直接拿 DINOv2 patch feature 算个平均池化就能胜出；在弱纹理的地方，DINOv2 特征也比 ORB 更稳，不过遇到大片白墙仍会失效。另一边，SuperPoint + SuperGlue（Sarlin 等，2020）那一派同样在进化，LightGlue（2023）更是把推理速度直接拉到了实时水平。
 
 **Open-vocabulary semantic mapping**。这是过去三年里最热的一条线。
 
 - **CLIP-Fields**（Shafiullah、Pinto，2022）把 CLIP feature 烧进一个隐式神经场，让系统能用自然语言查询场景里的位置。输入“sink”这个词，出来的就是场景里水池所在的 3D 位置。
 - **OpenScene**（Peng 等，CVPR 2023）把每个 3D 点的 feature 跟 CLIP 文本 embedding 逐一对齐，在 ScanNet 上做 zero-shot 3D 分割。
 - **ConceptGraphs**（Gu 等，2024）迈得更远，把场景拆成 object node，每个 node 带上 CLIP feature 和文本描述，拓扑 graph 上直接跑 LLM query。像“找一个能装下我这只杯子的容器”这种问题，它能在 graph 上推算出来。
-- **OK-Robot**（Liu 等，Meta + NYU，2024）把 ConceptGraphs 那一套接到了一台真机上，跑通了 pick-and-place 操作。这是第一个让人觉得“open-vocab 语义地图”在家里真的能用的工作。
+- **OK-Robot**（Liu 等，Meta + NYU，2024）把开放词汇检测、体素语义地图和 AnyGrasp 组合到 Stretch 机器人上，在陌生家庭里做取放，成功率 58.5%。它说明“open-vocab 语义地图”在真实家庭里已经能用，但离可靠还有距离。
 - **HOV-SG**（Werby 等，2024）把分层场景图带了进来，自上而下分出区域、房间与物体三层，规划器可以在不同层做粗细不一的 query。
 
 这一线里要点名的另一个是 **VLMaps**（Huang 等，2023）。这个工作把 CLIP feature 直接 project 到 2D top-down 地图上，让人在与 occupancy grid 同样的栅格里，就能直接查“沙发在哪”。它的工程直接，部署简单，到 2025 年很多公司内部地图都长成了这个样子。
@@ -68,13 +68,13 @@ Vision-Language Navigation 的 setup 是：人给一句自然语言指令（“�
 
 真机部署这一路的转折点，来自 Sergey Levine 团队在伯克利做出的 **GNM → ViNT → NoMaD** 系列：
 
-- **GNM**（General Navigation Model，Shah 等，2022）。在多个机器人平台、多个场景采集的 6000+ 小时数据上训练 goal-conditioned policy，输入当前图像与目标图像，输出 action。
+- **GNM**（General Navigation Model，Shah 等，2022）。在 6 种机器人、约 60 小时的数据上训练 goal-conditioned policy，输入当前图像与目标图像，输出 action。
 - **ViNT**（Visual Navigation Transformer，2023）。把 backbone 换成 transformer，做到了基于 image-goal 的 zero-shot 跨平台泛化。
 - **NoMaD**（Navigation with goal-Masked Diffusion，2024）。用 diffusion policy 把 exploration 与 goal-reaching 两个过程收进同一个网络里。
 
-这一路方案的核心卖点，在于不需要度量地图（metric map）。给它一张目标图像，它就对着当前画面一步步走过去。网络内部维持着一种隐式拓扑，但绝不显式建图。
+这一路方案的核心卖点，在于不需要度量地图（metric map）。给它一张目标图像，它就对着当前画面一步步走过去。要走长距离时，再配一张由图像节点组成的拓扑图：不用的是度量地图，不是地图本身。
 
-这里需要辨清界限：GNM、ViNT 和 NoMaD 并不是 **VLN**。它们接收的是图像目标而非语言目标。Levine 团队在这件事上格外坦率，他们认为图像目标比文本目标更稳健，因为画面直接抹平了语言里的歧义，省得机器人去猜“那个红色的椅子”到底指哪一把。真想把语言指令接进来，就得在外面再叠一层 VLM，把句子拆解翻译成阶段性的 sub-goal 图像；而这条路线（CoW、LM-Nav 这一线），直到 2025 年才开始出现像样的工作。
+这里需要辨清界限：GNM、ViNT 和 NoMaD 并不是 **VLN**。它们接收的是图像目标而非语言目标。用图像作目标有个好处：画面省去了语言里的歧义，机器人不必去猜“那个红色的椅子”到底指哪一把。真想把语言指令接进来，就得在外面再叠一层 VLM，把句子拆成一串路标或子目标。这条路线 2022 年就有了真机工作，比如 LM-Nav 用语言模型抽取地标，再用 CLIP 在拓扑图里找到对应的图像。
 
 说到 VLN 的 sim2real 迁移，还有笔账需要算清楚。像 R2R 或 VLN-CE 这样的基准测试，在 Habitat 仿真器里跑出的成功率（SR，success rate）能到 60-70%，账面听起来很漂亮。可一旦拉到真机上，两年前能做到 20% 就算拔尖，眼下最好的工作也不过 40%。两边的差距并非模型不够强，而是 Habitat 渲染出的视觉特征与真实摄像头采到的 RGB 在色彩分布、模糊度和运动伪影上差得太远；在仿真里训练出来的策略，视觉那一端基本全要重训。这件事第 7 章会讲具体的解法。
 
@@ -132,7 +132,7 @@ Vision-Language Navigation 的 setup 是：人给一句自然语言指令（“�
 
 行人和动态障碍物，是导航领域另一个长期悬而未决的硬骨头。
 
-围绕 **Social navigation** 的探索，从 Trautman 在 2010 年代初提出 IGP 起就一直在做。近些年涌现的 benchmark 包括 CrowdNav（Chen 等，2019）、SocialNav-SF（2022）与 SACSoN（2023）。发展到 NoMaD 这一脉，也开始在采集的数据集里主动加入行人。
+围绕 **Social navigation** 的探索，从 Trautman 在 2010 年代初提出 IGP 起就一直在做。近些年的 benchmark 有 CrowdNav（Chen 等，2019）与 SocNavBench（2021），数据集有 SCAND（2022），SACSoN（2023）则给出了一套训练方法。发展到 NoMaD 这一脉，也开始在采集的数据集里主动加入行人。
 
 走到 2026 年，这依旧是一个未解的 open problem。症结出在三个地方：
 

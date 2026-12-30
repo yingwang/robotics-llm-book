@@ -130,7 +130,7 @@ VLA 模型与运动学的深层关联，第 3 章会展开详述。策略可以�
 
 **ROS (Robot Operating System)**：并非传统意义上的操作系统，而是一套分布式消息传递与进程调度中间件。感知提取、轨迹规划与底层控制分别运行在独立的节点进程中，靠主题（Topic，发布/订阅机制）与服务（Service，同步 RPC 请求）维系松耦合的异步通信。ROS1 已经全面停更，基于 DDS（Data Distribution Service）保障实时通信的 ROS2 (如 Humble, Iron, Jazzy 发行版) 成了如今工业与学术界的事实标准。
 
-**URDF (Unified Robot Description Format)**：基于 XML 语法的结构描述文件，精确规范了机器人的连杆几何外形（Mesh）、关节连接拓扑、运动限位、质量分布、惯性张量与碰撞检测包围盒。物理仿真引擎、运动规划求解器与 3D 可视化套件，无一例外都以 URDF 为统一的数据入口。
+**URDF (Unified Robot Description Format)**：基于 XML 语法的结构描述文件，精确规范了机器人的连杆几何外形（Mesh）、关节连接拓扑、运动限位、质量分布、惯性张量与碰撞检测包围盒。物理仿真引擎、运动规划求解器与 3D 可视化套件，多数都能导入 URDF，不过各家仿真器另有原生格式，比如 MuJoCo 的 MJCF、Gazebo 的 SDF 和 Isaac Sim 的 USD。
 
 **MoveIt**：机器人操作系统中最成熟的运动规划框架，把逆运动学解算、连续碰撞检测与时间参数化轨迹平滑算法整合在了一起。
 

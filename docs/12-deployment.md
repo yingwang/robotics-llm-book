@@ -168,7 +168,7 @@ Demo 是演给外人看的，台上亮一个 task success rate 就够了；真�
 
 **找一段最近的人形机器人 demo video**（Figure、1X、Apptronik、Sanctuary、Agility 任选）。对照这一章讲过的指标重新看一遍：你能从画面里推测出它的 intervention rate 吗？画面剪辑里有没有提示远程协助留下的痕迹（语音延迟、镜头切回、外部控制台）？看完之后，再去读这家公司同一时期的官方 blog 或访谈，拿你的推测和官方说法比对一番。
 
-**挑一家做 service robot 已经盈利或接近盈利的公司**（Locus Robotics、Symbotic、Diligent Robotics、Boston Dynamics 的 Spot 业务），找找它的 RaaS 合同模板或 case study。把它的 SLA 条款抄下来，逐条去问：具身大模型时代的人形公司能不能照搬这一条？为什么不能？
+**挑一家已经有上百台付费部署的公司**（比如 Locus Robotics，或 Boston Dynamics 的 Spot 业务），找找它的 RaaS 合同模板或 case study。把它的 SLA 条款抄下来，逐条去问：具身大模型时代的人形公司能不能照搬这一条？为什么不能？
 
 **画一张你自己产品的“99% 路线图”**。假设手头产品的 task success 现在是 90%。从 90% 到 99% 这九个百分点，你打算怎么往上爬？每挣一个百分点的增量，靠的是数据、分层、远程介入，还是靠缩小 scope？写完之后给自己估算一个总成本和总时间。如果这个数字让你觉得不舒服，说明你的 roadmap 还不诚实。
 
