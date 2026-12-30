@@ -22,6 +22,12 @@
 
 数自由度要把身体和手分开。不算手，Optimus Gen 2 大约有 28 DoF，1X NEO 是 31 个，G1 基础款 23 个，H1 则是 19 个；算上手，NEO 每只手有 22 个，全身合计 75 个。每增加一个 DoF，背后就必须塞入一整套伺服电机、减速器（把电机的高转速转化为低转速大扭矩）、编码器、电流环 driver、电气布线、散热通道、动力学辨识与安全限位机构。
 
+把这一章要谈的部件装进一台整机，关系大致如下图：电池给计算机和驱动器供电；计算机经通信总线把指令发给各个关节的驱动器，驱动器推动电机，再经减速器带动关节；编码器、相机、力与触觉传感器把读数送回来。急停不走这条路，它接在独立的安全控制器上，直接让驱动器进入安全停机，细节见第 10 章。
+
+![整机硬件的组成与连接](figures/11-hardware-1.svg)
+
+图 11-1　整机硬件的组成与连接
+
 成本首先落在执行器上。按摩根士丹利对 Optimus Gen 2 的估算，执行器约占整机 BOM 的一半，粗略摊到 28 个关节上，每个用中国供应链约 800 美元，不用则要约 2000 美元。比起账单，控制更让人头疼：雅可比矩阵求逆与 whole-body 控制的计算量按 O(n²)-O(n³) 增长，好在 n 不过几十，还算得动；真正难的是接触切换、动力学参数辨识和整机调试，关节越多，误差来源越多。teleop 采集示教数据时，难点也不在自由度的个数：ALOHA 让一个人同时操作 14 个自由度的双臂，照样能穿扎带、装电池。一旦加上手指和全身，人与机器人的动作难以一一对应，轨迹质量就会下降。
 
 能耗同样水涨船高。用电池容量除以标称续航粗算，G1 的平均功耗约为 210W，NEO 也在 210W 上下，体型更大、负载更重的双足还要更高。这部分电里有不少用来抵抗重力、维持平衡：腿上的关节要一直出力，机器人才站得住，而轮子停下来几乎不耗电。这部分能量并不产生客户看得见的价值。
@@ -187,6 +193,18 @@
 
 ---
 
+## 案例：Mobile ALOHA 的物料清单
+
+Mobile ALOHA 是斯坦福大学 2024 年 1 月公开的双臂移动平台，要解决的问题是让一个人推着机器人在屋里走，两只手同时操作双臂，采集做饭、开柜门这类家务的示教数据。作者公开了装配教程，里面有逐项标价的物料清单，总价 31757.86 美元。
+
+大头是四条机械臂：两条 ViperX 300 干活，两条 WidowX 250 给人握着操纵，共 19359.80 美元，约占六成。AgileX Tracer 差速底盘 6999.95 美元，笔记本电脑 2399 美元，电池 699 美元，其余是铝型材、摄像头和线缆。论文的规格表写着，整机重 75 kg，电池可用 12 小时，后一项没有写明工况。14 kg 的电池放在底部，兼作防倾倒的配重。
+
+省下来的钱，在别处付了代价。规格表里每条臂只能拿 750 g，精度为 5 到 8 mm；底盘带载时能过 10 mm 高的障碍和 8 度的坡，上不了楼梯。作者自己列出的不足有两条：连同操作架占地 90 cm × 135 cm，有些过道走不过去；两条臂的高度固定，低处的柜子、烤箱和洗碗机不容易够到。自主运行时松开 4 颗螺丝，就可以拆掉操作架和两条主臂，长度缩到 84 cm。
+
+放回这一章的账里看，它不用腿和灵巧手，三万多美元就能走动、能用双臂干活，但钱仍有六成花在带关节的手臂上，而且这个价格买到的是采集数据的研究平台，不是能搬重物、可以交付客户的产品。
+
+---
+
 ## 练习
 
 **找一台你最熟悉的双足人形**（Optimus Gen 2、Figure 02、NEO、G1、Digit 任选一台），按照这一章给出的成本结构估算它的 BOM。骨架 + 关节驱动器 + 灵巧手 + 计算 + 电池 + 传感器各占多少？算出来的数字跟厂家公开报价对得上吗？对不上的部分到底是因为厂家在贴补亏损，还是你自己估错了？
@@ -209,5 +227,7 @@
 8. Gemini Robotics Team, Abeyruwan S, Ainslie J, 等. Gemini Robotics: Bringing AI into the Physical World. arXiv:2503.20020, 2025. https://arxiv.org/abs/2503.20020
 9. Hurst J W. The Robot I Didn’t Expect to Build. IEEE Spectrum, 2026. https://spectrum.ieee.org/agility-robotics-digit-5-redesign
 10. Ackerman E. Humanoid Robots Take a Step Back From Legs. IEEE Spectrum, 2026. https://spectrum.ieee.org/wheeled-humanoid-robot
+11. Fu Z, Zhao T Z, Finn C. Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation. arXiv:2401.02117, 2024. https://arxiv.org/abs/2401.02117
+12. Fu Z, Zhao T, Finn C. Mobile ALOHA Tutorial. https://docs.google.com/document/d/1_3yhWjodSNNYlpxkRCPIlvIAaQ76Nqk2wsqhnEVM6Dc
 
 下一章：[第 12 章 部署](12-deployment.md)

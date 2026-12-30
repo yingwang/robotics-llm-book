@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="862" viewBox="0 0 720 862" role="img">
+  <title>五类数据来源与三个训练阶段</title>
+  <rect width="720" height="862" fill="white" />
+  <g>
+    <rect x="24" y="24" width="672" height="282" fill="#F1F1F1" />
+    <rect x="414" y="464" width="282" height="374" fill="#F1F1F1" />
+  </g>
+  <g>
+    <rect x="86.0" y="68.0" width="252" height="84" rx="42.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="382.0" y="68.0" width="252" height="84" rx="42.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="86.0" y="202.0" width="252" height="84" rx="42.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="382.0" y="202.0" width="252" height="84" rx="42.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="175.0" y="340.0" width="370" height="84" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M186.0 353.0 V411.0" stroke="#006663" stroke-width="4" />
+    <rect x="54.0" y="536.0" width="228" height="124" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M65.0 549.0 V647.0" stroke="#006663" stroke-width="4" />
+    <rect x="54.0" y="730.0" width="228" height="82" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M65.0 743.0 V799.0" stroke="#006663" stroke-width="4" />
+    <rect x="432.0" y="510.0" width="246" height="80" rx="40.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="432.0" y="606.0" width="246" height="80" rx="40.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="432.0" y="731.0" width="246" height="80" rx="40.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+  </g>
+  <g>
+    <polyline points="86.0,110.0 52,110 52,382 166.0,382.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M175.0 382.0 l-10.0 -4.8 l-0.0 9.6 Z" fill="#000000" />
+    <polyline points="634.0,110.0 668,110 668,382 554.0,382.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M545.0 382.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#000000" />
+    <polyline points="212.0,286.0 212.0,331.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M212.0 340.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="508.0,286.0 508.0,331.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M508.0 340.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="360.0,424.0 360,478 168,478 168.0,527.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M168.0 536.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="432.0,550.0 291.0,550.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M282.0 550.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#000000" />
+    <polyline points="432.0,646.0 291.0,646.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M282.0 646.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#000000" />
+    <polyline points="168.0,660.0 168.0,721.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M168.0 730.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="432.0,771.0 291.0,771.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M282.0 771.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#000000" />
+  </g>
+  <g font-family="'Source Han Sans SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
+    <text x="108.0" y="50.95" font-size="17" font-weight="700" fill="#000000">离自己的机器人远</text>
+    <text x="498.0" y="490.95" font-size="17" font-weight="700" fill="#000000">离自己的机器人近</text>
+    <text x="212" y="104.45" font-size="17" font-weight="700" fill="#000000">Internet 视频</text>
+    <text x="212" y="127.1" font-size="16" font-weight="400" fill="#353535">量极大，无动作标签</text>
+    <text x="508" y="104.45" font-size="17" font-weight="700" fill="#000000">视频示范</text>
+    <text x="508" y="127.1" font-size="16" font-weight="400" fill="#353535">多半缺动作标签</text>
+    <text x="212" y="238.45" font-size="17" font-weight="700" fill="#000000">合成数据</text>
+    <text x="212" y="261.1" font-size="16" font-weight="400" fill="#353535">单条成本很低</text>
+    <text x="508" y="238.45" font-size="17" font-weight="700" fill="#000000">Open X 与 DROID</text>
+    <text x="508" y="261.1" font-size="16" font-weight="400" fill="#353535">别家的机器人数据</text>
+    <text x="360" y="376.45" font-size="17" font-weight="700" fill="#000000">预训练阶段</text>
+    <text x="360" y="399.1" font-size="16" font-weight="400" fill="#353535">通用的视觉与动作分布</text>
+    <text x="168" y="603.95" font-size="17" font-weight="700" fill="#000000">主训练阶段</text>
+    <text x="168" y="776.95" font-size="17" font-weight="700" fill="#000000">fine-tune 阶段</text>
+    <text x="555" y="544.45" font-size="17" font-weight="700" fill="#000000">Play 数据</text>
+    <text x="555" y="567.1" font-size="16" font-weight="400" fill="#353535">较便宜，标签弱</text>
+    <text x="555" y="640.45" font-size="17" font-weight="700" fill="#000000">自有硬件的 teleop</text>
+    <text x="555" y="663.1" font-size="16" font-weight="400" fill="#353535">开销贵，动作对齐</text>
+    <text x="555" y="765.45" font-size="17" font-weight="700" fill="#000000">当前任务的 teleop</text>
+    <text x="555" y="788.1" font-size="16" font-weight="400" fill="#353535">开销贵，紧扣任务</text>
+    <text x="357" y="531.25" font-size="15" font-weight="400" fill="#353535">10% 到 20%</text>
+    <text x="357" y="627.25" font-size="15" font-weight="400" fill="#353535">60% 以上</text>
+    <text x="357" y="752.25" font-size="15" font-weight="400" fill="#353535">接近 100%</text>
+  </g>
+</svg>

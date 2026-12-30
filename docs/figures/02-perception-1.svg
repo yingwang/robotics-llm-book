@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="544" viewBox="0 0 720 544" role="img">
+  <title>从 RGB-D 帧到抓取位姿和滑槽决策</title>
+  <rect width="720" height="544" fill="white" />
+  <g>
+    <rect x="84.0" y="24.0" width="218" height="56" rx="28.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="61.0" y="131.0" width="264" height="80" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M72.0 144.0 V198.0" stroke="#006663" stroke-width="4" />
+    <rect x="421.0" y="143.0" width="218" height="56" rx="28.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="61.0" y="289.0" width="264" height="80" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="398.0" y="289.0" width="264" height="80" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M409.0 302.0 V356.0" stroke="#006663" stroke-width="4" />
+    <path d="M193 420.0 L304.0 470 193 520.0 82.0 470 Z" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+  </g>
+  <g>
+    <polyline points="193.0,80.0 193.0,122.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M193.0 131.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="325.0,171.0 412.0,171.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M421.0 171.0 l-10.0 -4.8 l-0.0 9.6 Z" fill="#000000" />
+    <polyline points="193.0,211.0 193.0,280.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M193.0 289.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="193.0,369.0 193.0,411.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M193.0 420.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="325.0,329.0 389.0,329.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M398.0 329.0 l-10.0 -4.8 l-0.0 9.6 Z" fill="#000000" />
+    <polyline points="530.0,369.0 530,470 313.0,470.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M304.0 470.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#000000" />
+  </g>
+  <g font-family="'Source Han Sans SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
+    <text x="193" y="57.95" font-size="17" font-weight="700" fill="#000000">RGB-D 帧</text>
+    <text x="193" y="165.45" font-size="17" font-weight="700" fill="#000000">YOLOv8</text>
+    <text x="193" y="188.1" font-size="16" font-weight="400" fill="#353535">二维框</text>
+    <text x="530" y="176.95" font-size="17" font-weight="700" fill="#000000">抓取位姿</text>
+    <text x="193" y="323.45" font-size="17" font-weight="700" fill="#000000">条码解码器</text>
+    <text x="193" y="346.1" font-size="16" font-weight="400" fill="#353535">加经典 OCR</text>
+    <text x="530" y="323.45" font-size="17" font-weight="700" fill="#000000">多模态大模型</text>
+    <text x="530" y="346.1" font-size="16" font-weight="400" fill="#353535">以秒计</text>
+    <text x="193" y="475.95" font-size="17" font-weight="700" fill="#000000">滑槽决策</text>
+    <text x="373" y="153.25" font-size="15" font-weight="400" fill="#353535">框加深度</text>
+    <text x="238" y="255.25" font-size="15" font-weight="400" fill="#353535">框内图像</text>
+    <text x="222" y="399.25" font-size="15" font-weight="400" fill="#353535">读到</text>
+    <text x="361" y="311.25" font-size="15" font-weight="400" fill="#353535">读不到</text>
+  </g>
+</svg>

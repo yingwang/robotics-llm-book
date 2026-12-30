@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="866" viewBox="0 0 720 866" role="img">
+  <title>一次抓取的流程与失手的地方</title>
+  <rect width="720" height="866" fill="white" />
+  <g>
+    <rect x="92.0" y="26.0" width="232" height="60" rx="30.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="90.0" y="121.0" width="236" height="76" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="90.0" y="246.0" width="236" height="54" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="90.0" y="348.0" width="236" height="76" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <path d="M208 456.0 L360.0 508 208 560.0 56.0 508 Z" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M208 592.0 L342.0 660 208 728.0 74.0 660 Z" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <rect x="90.0" y="772.0" width="236" height="70" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="442.0" y="121.0" width="186" height="76" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="442.0" y="478.0" width="186" height="60" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="467.0" y="624.0" width="186" height="72" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+  </g>
+  <g>
+    <polyline points="208.0,86.0 208.0,112.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M208.0 121.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="208.0,197.0 208.0,237.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M208.0 246.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="208.0,300.0 208.0,337.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M208.0 348.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="208.0,424.0 208.0,447.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M208.0 456.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="208.0,560.0 208.0,583.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M208.0 592.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="208.0,728.0 208.0,763.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M208.0 772.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="326.0,159.0 433.0,159.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M442.0 159.0 l-10.0 -4.8 l-0.0 9.6 Z" fill="#353535" />
+    <polyline points="326.0,386.0 535,386 535.0,469.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M535.0 478.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#353535" />
+    <polyline points="360.0,508.0 433.0,508.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M442.0 508.0 l-10.0 -4.8 l-0.0 9.6 Z" fill="#353535" />
+    <polyline points="628.0,508.0 678,508 678,56 333.0,56.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M324.0 56.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#353535" />
+    <polyline points="302.5882352941176,640.0 458.0,640.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M467.0 640.0 l-10.0 -4.8 l-0.0 9.6 Z" fill="#353535" />
+    <polyline points="467.0,680.0 311.5882352941176,680.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M302.5882352941176 680.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#000000" />
+  </g>
+  <g font-family="'Source Han Sans SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
+    <text x="208" y="61.95" font-size="17" font-weight="700" fill="#000000">深度图或点云</text>
+    <text x="208" y="153.45" font-size="17" font-weight="700" fill="#000000">抓取规划</text>
+    <text x="208" y="176.1" font-size="16" font-weight="400" fill="#353535">选一个最稳的位姿</text>
+    <text x="208" y="278.95" font-size="17" font-weight="700" fill="#000000">motion planner</text>
+    <text x="208" y="380.45" font-size="17" font-weight="700" fill="#000000">接近物体</text>
+    <text x="208" y="403.1" font-size="16" font-weight="400" fill="#353535">闭合夹爪</text>
+    <text x="208" y="513.95" font-size="17" font-weight="700" fill="#000000">物体在手里吗</text>
+    <text x="208" y="654.45" font-size="17" font-weight="700" fill="#000000">在滑吗</text>
+    <text x="208" y="677.1" font-size="16" font-weight="400" fill="#353535">捏变形了吗</text>
+    <text x="208" y="801.45" font-size="17" font-weight="700" fill="#000000">提起</text>
+    <text x="208" y="824.1" font-size="16" font-weight="400" fill="#353535">交给下一步</text>
+    <text x="535" y="153.45" font-size="17" font-weight="700" fill="#000000">要找的解</text>
+    <text x="535" y="176.1" font-size="16" font-weight="400" fill="#353535">不在搜索空间里</text>
+    <text x="535" y="513.95" font-size="17" font-weight="700" fill="#000000">重试</text>
+    <text x="560" y="665.95" font-size="17" font-weight="700" fill="#000000">调节握力</text>
+    <text x="252" y="227.25" font-size="15" font-weight="400" fill="#353535">抓取位姿</text>
+    <text x="252" y="329.25" font-size="15" font-weight="400" fill="#353535">手臂轨迹</text>
+    <text x="230" y="584.25" font-size="15" font-weight="400" fill="#353535">在</text>
+    <text x="248" y="752.25" font-size="15" font-weight="400" fill="#353535">都没有</text>
+    <text x="384" y="141.25" font-size="15" font-weight="400" fill="#353535">毛巾、塑料袋</text>
+    <text x="431" y="368.25" font-size="15" font-weight="400" fill="#353535">碰到把手被绊</text>
+    <text x="401" y="490.25" font-size="15" font-weight="400" fill="#353535">不在</text>
+    <text x="404" y="621.25" font-size="15" font-weight="400" fill="#353535">滑了或变形了</text>
+  </g>
+</svg>

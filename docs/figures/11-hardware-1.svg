@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="840" viewBox="0 0 720 840" role="img">
+  <title>整机硬件的组成与连接</title>
+  <rect width="720" height="840" fill="white" />
+  <g>
+    <rect x="232" y="325" width="464" height="491" fill="#F1F1F1" />
+  </g>
+  <g>
+    <path d="M36.0 38.0 H154.0 l10 10 V104.0 l-10 10 H36.0 l-10 -10 V48.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+    <path d="M260.0 38.0 H450.0 l10 10 V104.0 l-10 10 H260.0 l-10 -10 V48.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+    <path d="M537.0 38.0 H683.0 l10 10 V104.0 l-10 10 H537.0 l-10 -10 V48.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+    <path d="M260.0 213.0 H450.0 l10 10 V267.0 l-10 10 H260.0 l-10 -10 V223.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+    <path d="M41.0 526.0 H205.0 l10 10 V570.0 l-10 10 H41.0 l-10 -10 V536.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+    <path d="M41.0 650.0 H205.0 l10 10 V704.0 l-10 10 H41.0 l-10 -10 V660.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+    <path d="M283.0 417.0 H427.0 l10 10 V483.0 l-10 10 H283.0 l-10 -10 V427.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+    <path d="M283.0 550.0 H427.0 l10 10 V600.0 l-10 10 H283.0 l-10 -10 V560.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+    <path d="M283.0 652.0 H427.0 l10 10 V702.0 l-10 10 H283.0 l-10 -10 V662.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+    <path d="M479.0 652.0 H631.0 l10 10 V702.0 l-10 10 H479.0 l-10 -10 V662.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+  </g>
+  <g>
+    <polyline points="164.0,76.0 241.0,76.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M250.0 76.0 l-10.0 -4.8 l-0.0 9.6 Z" fill="#353535" />
+    <polyline points="95.0,114.0 95,455 264.0,455.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M273.0 455.0 l-10.0 -4.8 l-0.0 9.6 Z" fill="#353535" />
+    <polyline points="309.0,114.0 309.0,202.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M309.0 213.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="401.0,213.0 401.0,123.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M401.0 114.0 l-4.8 10.0 l9.6 0.0 Z" fill="#000000" />
+    <polyline points="527.0,76.0 469.0,76.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M460.0 76.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#000000" />
+    <polyline points="355.0,277.0 355.0,406.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M355.0 417.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="355.0,493.0 355.0,539.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M355.0 550.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="355.0,610.0 355.0,643.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M355.0 652.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="355.0,712.0 355,769 555,769 555.0,721.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M555.0 712.0 l-4.8 10.0 l9.6 0.0 Z" fill="#000000" />
+    <polyline points="641.0,682.0 671,682 671,245 469.0,245.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M460.0 245.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#000000" />
+    <polyline points="123.0,580.0 123.0,639.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M123.0 650.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="215.0,682.0 246,682 246,478 262.0,478.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M273.0 478.0 l-12.0 -5.76 l-0.0 11.52 Z" fill="#006663" />
+  </g>
+  <g font-family="'Source Han Sans SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
+    <text x="448.0" y="351.95" font-size="17" font-weight="700" fill="#000000">每个关节一套</text>
+    <text x="95" y="81.95" font-size="17" font-weight="700" fill="#000000">电池</text>
+    <text x="355" y="70.45" font-size="17" font-weight="700" fill="#000000">机载计算机</text>
+    <text x="355" y="93.1" font-size="16" font-weight="400" fill="#353535">策略与控制</text>
+    <text x="610" y="70.45" font-size="17" font-weight="700" fill="#000000">相机、力与</text>
+    <text x="610" y="93.1" font-size="16" font-weight="400" fill="#353535">触觉传感器</text>
+    <text x="355" y="250.95" font-size="17" font-weight="700" fill="#000000">通信总线</text>
+    <text x="123" y="558.95" font-size="17" font-weight="700" fill="#000000">急停按钮</text>
+    <text x="123" y="687.95" font-size="17" font-weight="700" fill="#000000">独立安全控制器</text>
+    <text x="355" y="449.45" font-size="17" font-weight="700" fill="#000000">驱动器</text>
+    <text x="355" y="472.1" font-size="16" font-weight="400" fill="#353535">电流环</text>
+    <text x="355" y="585.95" font-size="17" font-weight="700" fill="#000000">电机</text>
+    <text x="355" y="687.95" font-size="17" font-weight="700" fill="#000000">减速器</text>
+    <text x="555" y="687.95" font-size="17" font-weight="700" fill="#000000">编码器</text>
+    <text x="207" y="58.25" font-size="15" font-weight="400" fill="#353535">供电</text>
+    <text x="125" y="293.25" font-size="15" font-weight="400" fill="#353535">供电</text>
+    <text x="276" y="182.25" font-size="15" font-weight="400" fill="#353535">指令</text>
+    <text x="434" y="182.25" font-size="15" font-weight="400" fill="#353535">读数</text>
+    <text x="493" y="58.25" font-size="15" font-weight="400" fill="#353535">读数</text>
+    <text x="386" y="526.25" font-size="15" font-weight="400" fill="#353535">电流</text>
+    <text x="490" y="751.25" font-size="15" font-weight="400" fill="#353535">关节转动</text>
+    <text x="639" y="573.25" font-size="15" font-weight="400" fill="#353535">读数</text>
+    <text x="198" y="505.25" font-size="15" font-weight="400" fill="#353535">安全停机</text>
+  </g>
+</svg>

@@ -10,13 +10,9 @@
 
 分层分得太干净，代价也摆在眼前：固定的中间表征成了**信息瓶颈**。抓取规划器拿到手里的，仅仅是降维后的三维外接框与位姿矩阵，物体的许多物理特性都丢掉了：材质的软硬顺应、表面是否结霜、摩擦系数高低、质量分布是否均匀，手指捏下去又会发生怎样的结构形变。这些关键的物理线索在感知阶段就被压缩过滤掉了，流到后面的规划环节再也找不回来。于是经典控制栈能把刚性金属工件搬得很准，碰上柔软的毛巾、揉变形的塑料袋，或是盛满液体的杯盏，就要吃力得多。
 
-```mermaid
-flowchart LR
-  CAM[相机/LIDAR] --> P[感知层<br/>detection<br/>segmentation<br/>6-DoF pose]
-  P -->|bbox / pose| PL[规划层<br/>grasp planner<br/>motion planner]
-  PL -->|joint trajectory| C[控制层<br/>PD / impedance<br/>力控]
-  C --> M[电机]
-```
+![经典机器人控制栈中的信息流](figures/01-end-to-end-1.svg)
+
+图 1-1　经典机器人控制栈中的信息流
 
 多模态大模型与具身表征学习走上台前，动摇的不单是某一个具体功能模块，更是状态表示的底层构建逻辑：中间表征不再指望人工定义的显式几何参数，而是交由网络在训练中隐式地联合优化与自适应对齐。
 
@@ -68,16 +64,9 @@ flowchart LR
 
 快慢分层如今很常见，但各层切在哪里、是学出来的还是手写的，各家分歧很大。与上面的划法最接近的是 Physical Intelligence 的 Hi Robot，高层的视觉语言模型给出“拿起杯子”这样的短指令，低层的 VLA 负责执行。Figure 的 Helix 也分快慢两层，慢层交给快层的却是连续的隐向量，不是子任务清单；到了 Helix 02，最底层以 1kHz 运行的也是学出来的网络。1X 的 Redwood 则由一个约 5Hz 的端到端模型同时预测手臂、手、行走与骨盆的指令。
 
-```mermaid
-flowchart TB
-  U[语言指令<br/>'整理厨房台面'] --> L[LLM Planner<br/>分解因果与子任务时序]
-  L -->|子任务 1<br/>短时程局部策略| V[VLA Skill Executor<br/>RT-2 / π0 / Helix]
-  L -->|子任务 2| V
-  L -->|子任务 N| V
-  V -->|动作控制量| S[经典安全与阻抗控制层<br/>力矩硬限幅 / 笛卡尔顺应 / 碰撞截断]
-  S --> M[电机执行器]
-  V -.->|执行进度 / 异常阻断反馈| L
-```
+![从语言指令到电机执行的分层控制](figures/01-end-to-end-2.svg)
+
+图 1-2　从语言指令到电机执行的分层控制
 
 ---
 
@@ -104,6 +93,18 @@ flowchart TB
 
 ---
 
+## 案例：Helix 的快慢两套网络
+
+2025 年 2 月，Figure 公布了 Helix，要让人形机器人听一句话就拿起没见过的家用小件，并且用学出来的网络同时控制手腕、手指、躯干和头，动作共 35 维。难处在于，视觉语言模型通用却不够快，机器人的视觉运动策略够快却不通用。Figure 的办法是把两者做成两套网络，各按各的节奏运行。以下数字都出自 Figure 自己的文章。
+
+慢的一套叫 S2，是 70 亿参数的开放权重视觉语言模型，以 7 到 9Hz 读图像与指令，把理解压成一个隐向量。快的一套叫 S1，是 8000 万参数的 Transformer，拿最近一次的隐向量，配上当下的图像与机器人状态，以 200Hz 输出动作。两套网络在机载的两块 GPU 上异步运行，S1 手里的隐向量因此总比眼前的画面旧一些，训练时便按部署时的延迟，在两边的输入之间加上同样的时间差。训练数据是约 500 小时的遥操作，来自多台机器人与多名操作员，配套的指令由另一个视觉语言模型看过录像后补写。
+
+Figure 展示了两台机器人用同一份权重合作收好没见过的杂货，也说在系统测试中抓起了数千件新物品，训练里用过的物品都不参加评测。但文章没有交代一共试了多少次、成功率是多少，也没有列出失败的情形，外人无从判断它有多可靠。
+
+对本章的问题来说，Helix 说明端到端与分层可以并存：训练时梯度从 S1 一路传回 S2，运行时却分成快慢两层；代价是层间传递的隐向量不像包围盒或抓取位姿那样能直接检查，出了错较难判断该归哪一层。
+
+---
+
 ## 练习
 
 1. **研读 RT-2 原始文献中的失效分析**：跳过前面的架构描述，直接看附录 G 列出的失效案例：没见过的物体动力学、按指定部位抓取、演示里没有的新动作、精细动作与多层推理。辨清每一类究竟出在机器人数据的覆盖不足，还是模型的推理能力。
@@ -122,5 +123,6 @@ flowchart TB
 8. Karl Pertsch, Kyle Stachowicz, Brian Ichter 等. FAST: Efficient Action Tokenization for Vision-Language-Action Models. arXiv:2501.09747, 2025. https://arxiv.org/abs/2501.09747
 9. Lucy Xiaoyang Shi, Brian Ichter, Michael Equi 等. Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models. arXiv:2502.19417, 2025. https://arxiv.org/abs/2502.19417
 10. Physical Intelligence, Ali Amin, Raichelle Aniceto 等. π*0.6: a VLA That Learns From Experience. arXiv:2511.14759, 2025. https://arxiv.org/abs/2511.14759
+11. Figure. Helix: A Vision-Language-Action Model for Generalist Humanoid Control. 2025. https://www.figure.ai/news/helix
 
 下一章：[第 2 章 感知](02-perception.md)

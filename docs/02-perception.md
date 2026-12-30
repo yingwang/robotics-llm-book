@@ -10,15 +10,9 @@
 
 这是 2024 之后模块化机器人感知栈的一种常见形状：经典感知做主干，VLM 处理尾部，谁也没能替代谁。看清这件事，是读懂这一章的核心判断。
 
-```mermaid
-flowchart LR
-  IMG[RGB-D 帧] --> Y[YOLOv8<br/>二维框]
-  Y -->|框加深度| G[抓取位姿]
-  Y -->|框内图像| O[条码解码器<br/>加经典 OCR]
-  O -->|读到| OUT[滑槽决策]
-  O -->|读不到| V[多模态大模型<br/>以秒计]
-  V --> OUT
-```
+![抓取位姿与滑槽的确定过程](figures/02-perception-1.svg)
+
+图 2-1　抓取位姿与滑槽的确定过程
 
 ---
 
@@ -94,6 +88,12 @@ flowchart LR
 
 具体选哪一种，取决于下游任务究竟对哪一路信号最敏感。但有一条原则大体通用：先做 per-modality 归一化，然后再做融合。
 
+把前面几节的部件按这条原则接起来，下图是一种接法：检测、分割与深度先合力求出物体位姿，再同触觉、本体感觉各自归一化，最后才融合成动作。
+
+![各路感知信号在动作之前的汇合](figures/02-perception-2.svg)
+
+图 2-2　各路感知信号在动作之前的汇合
+
 ---
 
 接下来正面回答这一章最实操的问题：把 VLM 当作感知模块，背后到底要付出怎样的代价。
@@ -141,6 +141,18 @@ flowchart LR
 
 ---
 
+## 案例：Amazon 的 Robin 怎样从失手中学习
+
+Robin 是 Amazon 仓库里的分拣机械臂，要从传送带上杂乱的一堆包裹中一次取出一件，放到移动机器人上。它的末端有八个吸盘，每次用几个要临时决定：按 Amazon 的说法，用多了可能带起旁边的包裹，用少了又可能掉件。
+
+动手之前，感知系统先用分割网络把画面拆成一件件包裹，并给出类别与置信度。遇到置信度低的画面，例如看得出是包裹，却拿不准是哪一种，系统会自动送去人工标注，再并入训练集，关键部分每周自动重训两次。Amazon 的文章也写到出错的样子：2021 年 10 月的模型漏掉了两件黑色包裹和一件被遮挡的包裹。文章还举例说，工程师回看时可能发现机器人把两件看成一件、一起抓了起来，或者因为深度信号噪声大，一件也没抓到。其应用科学高级经理在 2022 年称，半年里感知系统抓不了的包裹减少了一半，感知错误降到原来的十分之一，但文章没有给出基数。
+
+分割对了，也不等于抓得起来。Amazon 的团队在 2023 年的论文里另外训练了一个模型，用 39 万多次真实抓取的成败记录，学着预测每个候选抓法的成功率，机器人按预测从高到低排序，执行第一个通得过碰撞与可达检查的。论文报告的机队对照中，原先按遮挡次序和高度排序的人工规则抓了约 116 万次，成功率 92.28%；改用学出来的排序，也抓了约 116 万次，成功率 93.73%，仍有约 6% 失败。
+
+对本章能不能信感知的问题，这个案例给的是一种用法：置信度拿来挑出该补标的画面，抓不抓得起来则当成另一个问题，用真实抓取的成败去学；即便如此，失败也只是变少，没有消失。
+
+---
+
 ## 练习
 
 把 SAM 的论文（Kirillov 等，2023）找出来再读一遍，但这回专门看讨论部分写局限（Limitations）的那一段。看看 Meta 自己究竟列出了几类失败模式，而这几类缺陷在你见过的机器人演示里有没有露过破绽。假如有，当时的系统又是用什么手段把问题绕过去的。
@@ -163,5 +175,7 @@ flowchart LR
 8. Kevin Black, Noah Brown, Danny Driess 等. π0: A Vision-Language-Action Flow Model for General Robot Control. arXiv:2410.24164, 2024. https://arxiv.org/abs/2410.24164
 9. Nazia Tasnim, Keanu Nichols, Yuting Yan 等. Seeing Isn't Orienting: A Cognitively Informed Hierarchical Benchmark for Object Orientation in MLLMs. arXiv:2505.21649, 2025. https://arxiv.org/abs/2505.21649
 10. Chuan Guo, Geoff Pleiss, Yu Sun 等. On Calibration of Modern Neural Networks. arXiv:1706.04599, 2017. https://arxiv.org/abs/1706.04599
+11. Alan S. Brown. “Robin deals with a world where things are changing all around it”. Amazon Science, 2022. https://www.amazon.science/latest-news/robin-deals-with-a-world-where-things-are-changing-all-around-it
+12. Shuai Li, Azarakhsh Keipour, Kevin Jamieson 等. Demonstrating Large-Scale Package Manipulation via Learned Metrics of Pick Success. arXiv:2305.10272, 2023. https://arxiv.org/abs/2305.10272
 
 下一章：[第 3 章 动作](03-action.md)

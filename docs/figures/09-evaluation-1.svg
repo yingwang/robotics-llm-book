@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="936" viewBox="0 0 720 936" role="img">
+  <title>一次真机评估从问题到决定</title>
+  <rect width="720" height="936" fill="white" />
+  <g>
+    <rect x="121.0" y="25.0" width="318" height="74" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="121.0" y="122.0" width="318" height="74" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="121.0" y="219.0" width="318" height="74" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="121.0" y="316.0" width="318" height="74" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="121.0" y="413.0" width="318" height="74" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="114.0" y="548.0" width="218" height="76" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="438.0" y="548.0" width="218" height="76" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="114.0" y="689.0" width="218" height="76" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="114.0" y="836.0" width="218" height="68" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="438.0" y="836.0" width="218" height="68" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+  </g>
+  <g>
+    <polyline points="280.0,99.0 280.0,113.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M280.0 122.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="280.0,196.0 280.0,210.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M280.0 219.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="280.0,293.0 280.0,307.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M280.0 316.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="280.0,390.0 280.0,404.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M280.0 413.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="223.0,487.0 223.0,539.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M223.0 548.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="439.0,450.0 547,450 547.0,539.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M547.0 548.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="223.0,624.0 223.0,680.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M223.0 689.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="223.0,765.0 223.0,827.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M223.0 836.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="114.0,727.0 38,727 38,353 112.0,353.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M121.0 353.0 l-10.0 -4.8 l-0.0 9.6 Z" fill="#353535" />
+    <polyline points="547.0,624.0 547.0,827.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M547.0 836.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+  </g>
+  <g font-family="'Source Han Sans SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
+    <text x="280" y="56.45" font-size="17" font-weight="700" fill="#000000">提出问题</text>
+    <text x="280" y="79.1" font-size="16" font-weight="400" fill="#353535">新 policy 比旧的好吗</text>
+    <text x="280" y="153.45" font-size="17" font-weight="700" fill="#000000">定义 5-10 个任务</text>
+    <text x="280" y="176.1" font-size="16" font-weight="400" fill="#353535">训练分布、轻 OOD、重 OOD</text>
+    <text x="280" y="250.45" font-size="17" font-weight="700" fill="#000000">定下试验次数</text>
+    <text x="280" y="273.1" font-size="16" font-weight="400" fill="#353535">每个任务 100-200 次</text>
+    <text x="280" y="347.45" font-size="17" font-weight="700" fill="#000000">隐去 policy 的名字</text>
+    <text x="280" y="370.1" font-size="16" font-weight="400" fill="#353535">同一场景先后跑</text>
+    <text x="280" y="444.45" font-size="17" font-weight="700" fill="#000000">真机 trial</text>
+    <text x="280" y="467.1" font-size="16" font-weight="400" fill="#353535">每次跑完 reset</text>
+    <text x="223" y="580.45" font-size="17" font-weight="700" fill="#000000">成功率与 N</text>
+    <text x="223" y="603.1" font-size="16" font-weight="400" fill="#353535">Wilson 95% CI</text>
+    <text x="547" y="580.45" font-size="17" font-weight="700" fill="#000000">失败分类</text>
+    <text x="547" y="603.1" font-size="16" font-weight="400" fill="#353535">六种 failure mode</text>
+    <text x="223" y="721.45" font-size="17" font-weight="700" fill="#000000">两者的差别</text>
+    <text x="223" y="744.1" font-size="16" font-weight="400" fill="#353535">分得开吗</text>
+    <text x="223" y="875.95" font-size="17" font-weight="700" fill="#000000">决定用哪个 policy</text>
+    <text x="547" y="875.95" font-size="17" font-weight="700" fill="#000000">决定下一步投入方向</text>
+    <text x="269" y="523.25" font-size="15" font-weight="400" fill="#353535">成败记录</text>
+    <text x="547" y="430.25" font-size="15" font-weight="400" fill="#353535">失败的 trial</text>
+    <text x="260" y="806.25" font-size="15" font-weight="400" fill="#353535">分得开</text>
+    <text x="129" y="665.25" font-size="15" font-weight="400" fill="#353535">分不开，按序贯检验续跑</text>
+  </g>
+</svg>

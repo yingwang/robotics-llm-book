@@ -24,13 +24,9 @@ lab 到家的差距不只是模型本身的问题，而是分布外、网络抖�
 
 在不少创始人的设想中，这是一条笔直的线性曲线：lab 数据多了 → pilot 部署一点 → 客户付钱。这种想法是错的。摆在面前的，是三段斜率完全不同的曲线。下图里的百分比与时长是经验估计，没有公开统计可以对照；成功率指的是同一场地、同一组固定任务上的完成率。
 
-```mermaid
-flowchart LR
-  L["Lab<br/>0% → 90%<br/>3-12 个月<br/>斜率最陡"] -->|进客户场地| P["Pilot<br/>90% → 95%<br/>6-12 个月/家<br/>斜率突然变平"]
-  P -->|签合同收钱| C["Paid customer<br/>95% → 99%+<br/>1-3 年<br/>追低方差和 SLA"]
-  C --> S[规模化]
-  P -.->|烧完没爬上来| DEAD((不少公司<br/>停在这一步))
-```
+![从实验室到规模化部署的三个阶段](figures/12-deployment-1.svg)
+
+图 12-1　从实验室到规模化部署的三个阶段
 
 **lab 阶段**的斜率最陡。从零做到 90% 的 task success，靠端到端 + teleop 数据 + sim 兜底，一年之内拿下来是做得到的。2024 到 2025 年，OpenVLA、π0、GR00T N1 相继放出权重，又把这一段的门槛压低了一截，简单的任务几个月就可能交出一个 milestone。
 
@@ -60,7 +56,7 @@ flowchart LR
 
 **Agility Robotics Digit at GXO**（2024 起）。Digit 在 GXO 的 Spanx 仓库搬运 tote，算得上眼下最接近真正商用的人形 pilot。到 2025 年 11 月，它在这个仓库搬过的 tote 超过 10 万个。它采用 RaaS 模式，双方没有公布实付价格。投资回报则要看 GXO 自己的说法：首席执行官 Patrick Kelleher 在 2026 年 8 月的二季度财报会上说，公司已经做过 45 个人形试点，还没有取得投资回报，大约还要两年。Digit 在仓库里能跑起来，靠的是预先建好的地图、明确分配的流程与用围挡隔开的工位。别拿“人形已经在仓库工作”当成通用具身已成的证据，它只是在一个高度受控的子集上运转。
 
-**Figure 02 at BMW**（2024 起）。Figure 02 在 BMW Spartanburg 工厂做的是把 sheet metal 零件放进夹具。2024 年 8 月 BMW 公布试验结果时，口径很克制：厂里眼下没有 Figure 的机器人，也没有引入的时间表。到 2025 年 11 月，Figure 宣布 Figure 02 已在运行中的产线上按工作日排班，累计 1250 多小时，装载零件 9 万多件，参与了 3 万多辆 X3 的生产，随后退役；2026 年 6 月，Figure 03 又到这家工厂演示排序任务。这些数字都出自 Figure 一方。它还公布了考核目标，每班放置成功率高于 99%、人工介入为零，却没有写实际做到了多少。“上了产线”和“在产线上担责任”是两回事，差别就在这几个数上。
+**Figure 02 at BMW**（2024 起）。Figure 02 在 BMW Spartanburg 工厂做的是把 sheet metal 零件放进夹具，2025 年 11 月随整代机器退役；2026 年 6 月，Figure 03 又到这家工厂演示排序任务。公布出来的数字都出自 Figure 一方，做到了什么、又有哪些没有写，留到本章末尾的案例里细看。
 
 **1X NEO**（2025 年 10 月开放预订）。NEO Beta 在 2024 年 8 月亮相，是面向家庭环境的原型；2025 年 10 月 NEO 开放预订，计划 2026 年先在美国交付，到这一年年底还没有看到客户公开收货的消息。1X 自己讲得很坦白：CEO Bernt Børnich 2025 年 3 月对 TechCrunch 说，进家庭要靠远程操作员来起步；产品页也写着，遇到不会的任务，主人可以预约一位 1X 的专家来引导。这是聪明的部署策略：拿真实家庭当数据采集源，同时用远程的人工保障服务质量。
 
@@ -76,7 +72,7 @@ flowchart LR
 
 Demo 是演给外人看的，台上亮一个 task success rate 就够了；真到了 pilot 部署阶段，工程团队自己得看另一套账。
 
-**Intervention rate**：每小时究竟需要人工接管几次。它的倒数是平均介入间隔，也就是两次接管之间机器能自己干多久。如果只能看一个指标，应当看它。至于降到多少才算能用，还没有公开的统一门槛，前面 Figure 给 BMW 项目定的目标是每班零介入，可以当作工厂一侧的参照；家里没有值守的工程师，要求只会更高。
+**Intervention rate**：每小时究竟需要人工接管几次。它的倒数是平均介入间隔，也就是两次接管之间机器能自己干多久。如果只能看一个指标，应当看它。至于降到多少才算能用，还没有公开的统一门槛，Figure 给 BMW 项目定的目标是每班零介入（见本章末尾的案例），可以当作工厂一侧的参照；家里没有值守的工程师，要求只会更高。
 
 **MTBF (Mean Time Between Failures)**。这里的 failure 指需要停机修理的故障：关节过热损坏、线缆断裂、控制器死机。机械臂卡住、wifi 断开后没能自动连回去，这类由人恢复一下就能接着跑的意外，计入上面的介入率。两个数要分开记。
 
@@ -164,6 +160,18 @@ Demo 是演给外人看的，台上亮一个 task success rate 就够了；真�
 
 ---
 
+## 案例：Figure 02 在宝马 Spartanburg 工厂的 11 个月
+
+这件活是给焊接工位上料：从料架或料箱里取出钣金零件，每轮三块，放进焊接夹具，再由六轴工业机器人焊接。零件要在 2 秒左右放到位，误差不超过 5 mm。2024 年 8 月，BMW 公布了几周试验的结果，口径很克制：厂里眼下没有 Figure 的机器人，也没有引入的时间表。
+
+后来的情况出自 Figure 2025 年 11 月的总结。Figure 02 造出来之后 6 个月内进厂测试，10 个月内在运行中的产线上全面部署，周一到周五每天一班 10 小时。前后 11 个月，累计运行 1250 多小时，装载零件 9 万多件，参与了 3 万多辆 X3 的生产，随后退役。
+
+总结里也写了要求：一轮 84 秒，其中上料 37 秒；每班放置成功率高于 99%；每班人工介入为零。这三项都是目标，实际做到多少没有写。拿两个累计数粗算，平均每小时装 72 件，约合 150 秒一轮，比要求的 84 秒慢；不过 1250 小时里有没有算进等料的时间，报告也没有说明。硬件上最常出故障的是前臂，那里空间紧、散热难，还要塞进三个自由度，Figure 03 为此重做了腕部电子，去掉了分线板和活动线缆。故障出过几次，同样没有公布。
+
+“上了产线”和“在产线上担责任”是两回事，差别就在没有公布的介入率、成功率和故障次数上，客户签合同时要问的也正是这几个数。
+
+---
+
 ## 练习
 
 **找一段最近的人形机器人 demo video**（Figure、1X、Apptronik、Sanctuary、Agility 任选）。对照这一章讲过的指标重新看一遍：你能从画面里推测出它的 intervention rate 吗？画面剪辑里有没有提示远程协助留下的痕迹（语音延迟、镜头切回、外部控制台）？看完之后，再去读这家公司同一时期的官方 blog 或访谈，拿你的推测和官方说法比对一番。
@@ -187,6 +195,7 @@ Demo 是演给外人看的，台上亮一个 task success rate 就够了；真�
 7. Figure. F.02 Contributed to the Production of 30,000 Cars at BMW. 2025. <https://www.figure.ai/news/production-at-bmw>
 8. Agility Robotics. Agility's Humanoid Deployment Process. 2026. <https://www.agilityrobotics.com/content/agilitys-humanoid-deployment-process>
 9. Roberto Michel. Robotics as a service (RaaS) catching fire. Modern Materials Handling, 2023. <https://www.mmh.com/article/robotics_as_a_service_raas_catching_fire>
+10. BMW Group. Successful test of humanoid robots at BMW Group Plant Spartanburg. 2024. <https://newsroom.bmwgroup.com/global/successful-test-of-humanoid-robots-at-bmw-group-plant-spartanburg>
 
 ---
 

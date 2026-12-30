@@ -70,6 +70,12 @@ NYU 的 Lerrel Pinto 和 TU Dresden / Meta 的 Roberto Calandra 这几年是 tac
 
 握力调节和滑动检测是触觉最直接的两个用处。抓鸡蛋这类易碎物时，能感知滑动，就不必靠多用力来保险。
 
+下图是一次抓取从看到图像到夹爪合拢、提起的过程，虚线标出容易失手的地方和重试的去路。
+
+![一次抓取的流程与失手的地方](figures/04-manipulation-1.svg)
+
+图 4-1　一次抓取的流程与失手的地方
+
 **触觉的代价**也得说明白。GelSight 这类传感器的反光膜不耐磨，DIGIT 论文里做过对比，早先的两种胶面磨过几轮就撕裂报废，DIGIT 自己的胶面则几乎没变。ReSkin 走磁感应路线，外部磁场和金属物体会带来多大影响，论文留给了后续研究。带宽同样是个坎：靠摄像头采触觉信号，帧率多在 30-60Hz，遇上高频滑动，反应会慢半拍。
 
 还有一件事容易忽略：**触觉数据的标注代价**。视觉数据可以雇人画框，触觉却行不通。机械臂每碰一下物体，系统就得同步记下画面、受力与关节状态，怎么标注本身就是个没解决的研究课题。Calandra 等人 2017 年公开的触觉抓取数据集有 9269 次抓取，而 OXE 这样的视觉-动作数据集有一百多万条真机轨迹，差了两个数量级。
@@ -160,6 +166,18 @@ Physical Intelligence 的 Hi Robot 就是这个路数：上层的视觉语言模
 
 ---
 
+## 案例：柏林近郊的电工材料仓库
+
+Obeta 是德国的电工材料批发商，仓库在柏林近郊的 Ludwigsfelde，自动化系统由奥地利的 KNAPP 提供。仓库每周要进几百种新货，有灯泡、插座、烟雾报警器。装着 Covariant 软件的拣货机器人 2019 年 9 月在这里投入生产，任务是从周转箱里取出商品，放进订单箱，旁边仍保留人工工位。
+
+系统的硬件很普通：一支现成的工业机械臂，一只吸盘，一套 2D 相机，从图像到吸盘之间由一个很大的神经网络连接。一次没抓起来就再试，反复几次仍抓不起来，系统才发出通知，这件商品随后拿去训练。Abbeel 对 IEEE Spectrum 说，多试一次只影响速度，要人来插手才算真正的失败。本章前面那笔 99% 的账，算的就是这种失败。
+
+成绩来自厂商自己的说法和行业报道，没有见到第三方测试。KNAPP 的副总裁 Puchwein 2020 年 1 月对《麻省理工科技评论》说，换用 Covariant 之后，机器人能拣的商品从 Obeta 品类的 10% 到 15% 升到约 95%，剩下的是玻璃制品一类易碎品，留给人拣。2021 年 2 月一家英国物流媒体介绍这套产品时，数字是另一组：运行一年多，每天最多工作 14 小时，峰值每小时 600 件，与人工工位相当，准确率 99%，处理的是可拣品类中的 70%。两处的比例为什么不同，99% 是怎样数出来的，报道都没有交代。
+
+放到这一章的问题里看，这台机器人能跟上每周几百种新货，靠的不只是网络，还有任务本身的宽松：放进箱子就算完成，失败可以重试，易碎的可以留给人。
+
+---
+
 ## 练习
 
 **重新看那段你最熟悉的抓取 demo**。把里面出现的物体一个个数出来。这些物体里有几个是刚体、几个是软的、几个会形变、几个存在姿态约束（握把手、握刀柄）？这段 demo 实际覆盖了“抓取问题”的多大一块？
@@ -182,5 +200,8 @@ Physical Intelligence 的 Hi Robot 就是这个路数：上层的视觉语言模
 8. Octo Model Team, Dibya Ghosh, Homer Walke 等. Octo: An Open-Source Generalist Robot Policy. arXiv:2405.12213, 2024. https://arxiv.org/abs/2405.12213
 9. Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti 等. OpenVLA: An Open-Source Vision-Language-Action Model. arXiv:2406.09246, 2024. https://arxiv.org/abs/2406.09246
 10. Jie Wang, Matthew Leonard, Kostas Daniilidis 等. Evaluating π0 in the Wild: Strengths, Problems, and the Future of Generalist Robot Policies. GRASP Lab, University of Pennsylvania, 2025. https://penn-pal-lab.github.io/Pi0-Experiment-in-the-Wild/
+11. Evan Ackerman. Covariant Uses Simple Robot and Gigantic Neural Net to Automate Warehouse Picking. IEEE Spectrum, 2020. https://spectrum.ieee.org/covariant-ai-gigantic-neural-network-to-automate-warehouse-picking
+12. Karen Hao. AI-powered robot warehouse pickers are now ready to go to work. MIT Technology Review, 2020. https://www.technologyreview.com/2020/01/29/276026/ai-powered-robot-warehouse-pickers-are-now-ready-to-go-to-work/
+13. KNAPP's Pick-it-Easy Robot proves a powerhouse for electrical wholesaler Obeta. Warehouse & Logistics News, 2021. https://warehousenews.co.uk/2021/02/knapps-pick-it-easy-robot-proves-a-powerhouse-for-electrical-wholesaler-obeta-2/
 
 下一章：[第 5 章 导航](05-navigation.md)

@@ -132,6 +132,18 @@ cloud 推理走的是“机器人当 thin client，决策全上云”的架构�
 
 ---
 
+## 案例：Rethink Robotics 的十年
+
+Rethink Robotics 由 Rodney Brooks（iRobot 的联合创始人）和 Ann Whittaker 在 2008 年创办，想做一种能在工人身边干活的机器人，卖给中小制造商。据 IEEE Spectrum 报道，它先后融资约 1.5 亿美元。2012 年推出双臂的 Baxter，售价 2.2 万美元，在当时的工业机器人里低得出奇；2015 年又推出精度更高的单臂 Sawyer。
+
+2018 年 10 月 3 日，公司关门。它给 TechCrunch 的声明说，产品很有新意，但进入市场太早，没有取得预期的商业成功，一桩计划中的收购又在最后一刻告吹。首席执行官 Scott Eckert 也证实，买方退出了。
+
+2019 年 ASME 的一篇回顾写得更具体。Rethink 的机器人用了串联弹性执行器，碰到人比较安全，定位却不如常规方案准。早期投资人、董事 Paul Maeder 说，补偿它的软件很贵；客户真正想要的是便宜、简单、快、重复精度好的机器人，公司花大钱开发的东西，他们并不那么在意。董事会没有再往里投钱，而是去找买家；据 Maeder 说，后来退出的那一家是中国公司，担心过不了美国的外资审查。2018 年 10 月底之前，德国 HAHN 集团买下了专利、商标、Intera 5 软件平台和 Sawyer，报道说没有提到 Baxter 是否继续生产。
+
+前面说的三种死法，它一种也不完全符合：有产品，有客户，价格也不高，却没有卖到撑得起公司的数量。融资和名气换来了十年时间，替代不了对客户到底要什么的判断；等到要靠出售才能维持，公司的去留就不由自己决定了。
+
+---
+
 ## 练习
 
 **找一家你最关心的具身公司**（现在的东家、竞争对手、想去的目标团队都行），把对方过去三年所有公开的融资额加总，按这一章给出的成本开支结构推算它手头剩余的 runway。算出来的结果跟你直觉里这家公司“还能撑多久”相差多少？要是差了半年以上，就值得顺着账目继续往下追问。
@@ -155,6 +167,11 @@ cloud 推理走的是“机器人当 thin client，决策全上云”的架构�
 7. Will Gornall, Ilya A. Strebulaev. Squaring Venture Capital Valuations with Reality. Journal of Financial Economics, 135(1): 120-143, 2020. <https://www.gsb.stanford.edu/faculty-research/publications/squaring-venture-capital-valuations-reality>
 8. Figure. Helix: A Vision-Language-Action Model for Generalist Humanoid Control. 2025. <https://www.figure.ai/news/helix>
 9. International Federation of Robotics. FCC Restrictions on Foreign-Produced Advanced Robotic Devices. 2026. <https://ifr.org/ifr-press-releases/news/fcc-restrictions-on-foreign-produced-advanced-robotic-devices>
+10. Erico Guizzo, Evan Ackerman. Rethink Robotics, Pioneer of Collaborative Robots, Shuts Down. IEEE Spectrum, 2018. <https://spectrum.ieee.org/rethink-robotics-pioneer-of-collaborative-robots-shuts-down>
+11. Brian Heater. Rethink Robotics closes after acquisition plans fall through. TechCrunch, 2018. <https://techcrunch.com/2018/10/04/rethink-robotics-closes-after-acquisition-plans-fall-through>
+12. Carol Lawrence. Rise and Fall of Rethink Robotics. ASME, 2019. <https://www.asme.org/topics-resources/content/rise-fall-of-rethink-robotics>
+13. Devin Jones. Rethink Robotics IP snapped up by German HAHN Group. Design Engineering, 2018. <https://www.design-engineering.com/rethink-robotics-ip-snapped-up-by-german-hahn-group-1004031964/>
+14. Assembly Magazine. Rethink Robotics Shuts Down. 2018. <https://assemblymag.com/articles/94524-rethink-robotics-shuts-down>
 
 ---
 

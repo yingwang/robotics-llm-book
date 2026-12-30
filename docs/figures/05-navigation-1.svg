@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="964" viewBox="0 0 720 964" role="img">
+  <title>经典导航栈与叠在上面的语义层</title>
+  <rect width="720" height="964" fill="white" />
+  <g>
+    <rect x="24" y="24" width="672" height="222" fill="#F1F1F1" />
+    <rect x="24" y="270" width="672" height="670" fill="#F1F1F1" />
+  </g>
+  <g>
+    <rect x="55.0" y="64.0" width="202" height="72" rx="36.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="346.0" y="64.0" width="280" height="72" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M357.0 77.0 V123.0" stroke="#006663" stroke-width="4" />
+    <rect x="346.0" y="175.0" width="280" height="54" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <path d="M78.0 322.0 H290.0 l10 10 V388.0 l-10 10 H78.0 l-10 -10 V332.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+    <rect x="68.0" y="436.0" width="232" height="58" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="68.0" y="529.0" width="232" height="72" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="68.0" y="648.0" width="232" height="72" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="68.0" y="759.0" width="232" height="72" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <path d="M78.0 862.0 H290.0 l10 10 V910.0 l-10 10 H78.0 l-10 -10 V872.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+  </g>
+  <g>
+    <polyline points="257.0,100.0 337.0,100.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M346.0 100.0 l-10.0 -4.8 l-0.0 9.6 Z" fill="#000000" />
+    <polyline points="486.0,136.0 486.0,166.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M486.0 175.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="184.0,398.0 184.0,427.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M184.0 436.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="184.0,494.0 184.0,520.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M184.0 529.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="184.0,601.0 184.0,639.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M184.0 648.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="184.0,720.0 184.0,750.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M184.0 759.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="184.0,831.0 184.0,851.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M184.0 862.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="376.0,229.0 376,360 300.0,360.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <polyline points="486.0,229.0 486,565 300.0,565.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <polyline points="596.0,229.0 596,795 309.0,795.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M300.0 795.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#000000" />
+  </g>
+  <g font-family="'Source Han Sans SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
+    <text x="65.5" y="50.95" font-size="17" font-weight="700" fill="#000000">语义层</text>
+    <text x="65.5" y="296.95" font-size="17" font-weight="700" fill="#000000">经典栈</text>
+    <text x="156" y="94.45" font-size="17" font-weight="700" fill="#000000">自然语言指令</text>
+    <text x="156" y="117.1" font-size="16" font-weight="400" fill="#353535">'去厨房'</text>
+    <text x="486" y="105.95" font-size="17" font-weight="700" fill="#000000">LLM / VLM</text>
+    <text x="486" y="207.95" font-size="17" font-weight="700" fill="#000000">语义地图</text>
+    <text x="516" y="160.25" font-size="15" font-weight="400" fill="#353535">查询</text>
+    <text x="184" y="354.45" font-size="17" font-weight="700" fill="#000000">LIDAR、相机</text>
+    <text x="184" y="377.1" font-size="16" font-weight="400" fill="#353535">IMU、轮速计</text>
+    <text x="184" y="470.95" font-size="17" font-weight="700" fill="#000000">ICP / scan matching</text>
+    <text x="184" y="559.45" font-size="17" font-weight="700" fill="#000000">loop closure</text>
+    <text x="184" y="582.1" font-size="16" font-weight="400" fill="#353535">与图优化</text>
+    <text x="184" y="678.45" font-size="17" font-weight="700" fill="#000000">占据栅格</text>
+    <text x="184" y="701.1" font-size="16" font-weight="400" fill="#353535">与 costmap</text>
+    <text x="184" y="789.45" font-size="17" font-weight="700" fill="#000000">规划与控制</text>
+    <text x="184" y="812.1" font-size="16" font-weight="400" fill="#353535">Nav2</text>
+    <text x="184" y="896.95" font-size="17" font-weight="700" fill="#000000">底盘</text>
+    <text x="215" y="630.25" font-size="15" font-weight="400" fill="#353535">位姿</text>
+    <text x="431" y="325.25" font-size="15" font-weight="400" fill="#353535">取图像与深度</text>
+    <text x="525" y="480.25" font-size="15" font-weight="400" fill="#353535">取位姿</text>
+    <text x="639" y="693.25" font-size="15" font-weight="400" fill="#353535">目标位置</text>
+  </g>
+</svg>

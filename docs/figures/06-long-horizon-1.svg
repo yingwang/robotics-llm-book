@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="624" viewBox="0 0 720 624" role="img">
+  <title>LLM 规划器的技能派发与执行反馈</title>
+  <rect width="720" height="624" fill="white" />
+  <g>
+    <rect x="231.0" y="24.0" width="258" height="60" rx="30.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="28.0" y="126.0" width="664" height="66" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M39.0 139.0 V179.0" stroke="#006663" stroke-width="4" />
+    <rect x="28.0" y="438.0" width="664" height="76" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <path d="M265.0 544.0 H455.0 l10 10 V590.0 l-10 10 H265.0 l-10 -10 V554.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+    <rect x="29.0" y="312.0" width="210" height="80" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M40.0 325.0 V379.0" stroke="#006663" stroke-width="4" />
+    <rect x="255.0" y="312.0" width="210" height="80" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M266.0 325.0 V379.0" stroke="#006663" stroke-width="4" />
+    <rect x="481.0" y="312.0" width="210" height="80" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M492.0 325.0 V379.0" stroke="#006663" stroke-width="4" />
+  </g>
+  <g>
+    <polyline points="360.0,84.0 360.0,117.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M360.0 126.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="52.0,192.0 52.0,301.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M52.0 312.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="216.0,312.0 216.0,201.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M216.0 192.0 l-4.8 10.0 l9.6 0.0 Z" fill="#353535" />
+    <polyline points="134.0,392.0 134.0,427.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M134.0 438.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="278.0,192.0 278.0,301.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M278.0 312.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="442.0,312.0 442.0,201.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M442.0 192.0 l-4.8 10.0 l9.6 0.0 Z" fill="#353535" />
+    <polyline points="360.0,392.0 360.0,427.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M360.0 438.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="504.0,192.0 504.0,301.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M504.0 312.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="668.0,312.0 668.0,201.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M668.0 192.0 l-4.8 10.0 l9.6 0.0 Z" fill="#353535" />
+    <polyline points="586.0,392.0 586.0,427.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M586.0 438.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="360.0,514.0 360.0,533.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M360.0 544.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+  </g>
+  <g font-family="'Source Han Sans SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
+    <text x="360" y="59.95" font-size="17" font-weight="700" fill="#000000">任务: 收拾厨房</text>
+    <text x="360" y="164.95" font-size="17" font-weight="700" fill="#000000">LLM planner</text>
+    <text x="360" y="470.45" font-size="17" font-weight="700" fill="#000000">安全层</text>
+    <text x="360" y="493.1" font-size="16" font-weight="400" fill="#353535">力矩限幅 / e-stop</text>
+    <text x="360" y="577.95" font-size="17" font-weight="700" fill="#000000">电机</text>
+    <text x="134" y="346.45" font-size="17" font-weight="700" fill="#000000">VLA skill 1</text>
+    <text x="134" y="369.1" font-size="16" font-weight="400" fill="#353535">60s 以内</text>
+    <text x="120" y="224.9" font-size="14" font-weight="400" fill="#353535">pick(red_bowl)</text>
+    <text x="159" y="263.4" font-size="14" font-weight="400" fill="#353535">success /</text>
+    <text x="159" y="284.4" font-size="14" font-weight="400" fill="#353535">fail / stuck</text>
+    <text x="360" y="346.45" font-size="17" font-weight="700" fill="#000000">VLA skill 2</text>
+    <text x="360" y="369.1" font-size="16" font-weight="400" fill="#353535">60s 以内</text>
+    <text x="334" y="224.9" font-size="14" font-weight="400" fill="#353535">place(sink)</text>
+    <text x="385" y="263.4" font-size="14" font-weight="400" fill="#353535">success /</text>
+    <text x="385" y="284.4" font-size="14" font-weight="400" fill="#353535">fail / stuck</text>
+    <text x="586" y="346.45" font-size="17" font-weight="700" fill="#000000">VLA skill 3</text>
+    <text x="586" y="369.1" font-size="16" font-weight="400" fill="#353535">60s 以内</text>
+    <text x="560" y="224.9" font-size="14" font-weight="400" fill="#353535">wipe(table)</text>
+    <text x="611" y="263.4" font-size="14" font-weight="400" fill="#353535">success /</text>
+    <text x="611" y="284.4" font-size="14" font-weight="400" fill="#353535">fail / stuck</text>
+  </g>
+</svg>
