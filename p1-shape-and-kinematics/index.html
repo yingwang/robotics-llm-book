@@ -55,6 +55,8 @@
       
     
     
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -619,7 +621,7 @@
   <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        核心直觉提炼
+        机器人构型与控制难度
       
     </span>
   </a>
@@ -1532,7 +1534,7 @@
   <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        核心直觉提炼
+        机器人构型与控制难度
       
     </span>
   </a>
@@ -1761,57 +1763,67 @@
 <p>对刚接触机器人的软件工程师来说，装好软件包只是部署的第一步。一个完整的物理交互项目必须经历底层固件配置、硬件总线驱动适配、多传感器刚性手眼标定与 URDF 运动学对齐，逐一核对代码里的关节零点、旋转正方向是否与真机一致。其工程链路比大语言模型的文本交互长得多。LeRobot 等现代框架正试图用 PyTorch 将这套流程统一封装起来，支持的硬件也从桌面机械臂扩展到了移动底盘与人形，但重心仍在操作策略的学习上。</p>
 <hr />
 <h2 id="ml">ML 技术栈与机器人技术栈对照<a class="headerlink" href="#ml" title="Permanent link">&para;</a></h2>
-<p>为了便于机器学习从业者把这套机器人软件生态放回熟悉的参照系里建立认知映射，下表梳理了两大工程体系的核心工具对照矩阵：</p>
+<p>下表按项目阶段列出两套技术栈中常用的工具和数据格式。同一行列出的是这一阶段各自需要处理的工作，工具的功能未必相同。</p>
 <table>
 <thead>
 <tr>
+<th>项目阶段</th>
 <th>机器学习栈 (ML Stack)</th>
 <th>机器人系统栈 (Robotics Stack)</th>
-<th>核心本质差异</th>
+<th>工作重点</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>搭建计算与控制框架</td>
 <td>PyTorch / JAX</td>
 <td>ROS2 + ros2_control</td>
 <td>前者为自动微分与张量计算框架，后者为高频消息总线与实时闭环硬件接口</td>
 </tr>
 <tr>
+<td>安装依赖</td>
 <td>pip / Conda</td>
 <td>rosdep + apt</td>
 <td>机器人系统重度依赖底层 C++ 系统库与实时 Linux 内核，环境版本耦合度极高</td>
 </tr>
 <tr>
+<td>配置运行参数</td>
 <td>Hydra / OmegaConf</td>
 <td>ROS2 launch.py + 节点参数 YAML</td>
 <td>机器人启动配置涉及多进程节点依赖图与参数热加载</td>
 </tr>
 <tr>
+<td>交互调试</td>
 <td>Jupyter / VSCode Interactive</td>
 <td>RViz2 / Foxglove Studio</td>
 <td>可视化对象为 3D 空间点云、坐标系变换树与高频连续时序流，而非静态表格</td>
 </tr>
 <tr>
+<td>监测运行状态</td>
 <td>TensorBoard / W&amp;B</td>
 <td>Foxglove / PlotJuggler / rqt_plot</td>
 <td>关注的是高频控制回路的跟踪误差、接触力矩波形，而非离线 Epoch 统计量</td>
 </tr>
 <tr>
+<td>汇集数据</td>
 <td>HuggingFace Hub</td>
 <td>LeRobot Hub / Open X-Embodiment</td>
 <td>汇集多模态传感流与异构机器人运动演示数据，数据格式正处于收敛期</td>
 </tr>
 <tr>
+<td>记录数据</td>
 <td>Dataset (Parquet / JSONL)</td>
 <td>ROSBag (.mcap / .db3)</td>
 <td>带纳秒时间戳的多路消息录制格式，本身不负责时间同步</td>
 </tr>
 <tr>
-<td><code>model.eval()</code> 模式</td>
-<td>实时安全限制器 + 硬件急停回路 (E-Stop)</td>
-<td>物理推理必须施加动力学边界防护，软件失效由硬件级力矩截断兜底</td>
+<td>上线前检查</td>
+<td>调用 <code>model.eval()</code></td>
+<td>检查实时安全限制器与硬件急停回路 (E-Stop)</td>
+<td><code>model.eval()</code> 只切换模型的运行模式。真机还需独立限制动作，并在软件失效时通过硬件急停切断驱动。</td>
 </tr>
 <tr>
+<td>部署与调度</td>
 <td>Slurm / Ray 分布式集群</td>
 <td>ROS Launch + 嵌入式 Systemd 服务</td>
 <td>机器端以高并发边缘异构计算（如 Jetson, x86 工业主机）为主，强调确定性延迟</td>
@@ -1833,7 +1845,7 @@
 </ol>
 <p>亲自完成这些步骤，有助于建立工程直觉。日后研读 RT 系列或扩散策略的文献时，也就更容易判断算法在物理世界中的实际表现与局限。</p>
 <hr />
-<h2 id="_8">核心直觉提炼<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h2 id="_8">机器人构型与控制难度<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <p>在物理与数学层面，自由度是控制空间的维度度量：单臂占 6–7 DoF，双足人形不计双手多在 19–31 DoF，配上一双五指灵巧手还要再添 12–48 DoF，控制复杂度随自由度增长呈现超线性攀升。在这片空间里，运动学关注纯粹几何映射，由正运动学映射位姿、逆运动学反解关节；至于接触时的稳定性，则取决于处理力与运动因果关联的<strong>动力学</strong>闭环。基座是否固定也会影响控制难度。对于浮动基座的足式机器人，还要考虑足端接触切换与摩擦约束。</p>
 <p>在软件与工程落地层面，ROS、URDF 与 MoveIt 共同构成了机器人工程软件基础设施的立足支柱。对机器学习背景的工程师来说，除了拟合网络，尤其需要解决端到端物理链路的确定性与时延控制问题。</p>
 <hr />

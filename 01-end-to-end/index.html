@@ -55,6 +55,8 @@
       
     
     
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1451,7 +1453,7 @@
 
 <h1 id="1">第 1 章 端到端与分层<a class="headerlink" href="#1" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p>具身智能的系统设计里，始终绕不开一个根本取舍：究竟由单个神经网络从原始像素一路算到电机指令，还是把控制链条拆解为层层解耦的流水线。比较这两种架构时，需要同时考虑端到端学习带来的收益和工程代价。</p>
+<p>具身智能的系统设计里，始终绕不开一个根本取舍：究竟由单个神经网络从原始像素一路算到电机指令，还是把控制链条拆解为层层解耦的流水线。本章所说的端到端，指由同一个网络从原始观测和任务指令直接学得动作。动作可以是电机指令，也可以是交给经典控制器跟踪的末端位姿增量。因此，分层系统也可以在中间一层采用端到端策略。比较这两种架构时，需要同时考虑端到端学习带来的收益和工程代价。</p>
 </blockquote>
 <hr />
 <p>2010 年代经典的机器人软件栈，层次分得清清楚楚。传感器原始数据流进系统后，第一层做感知，负责目标检测、实例分割与 <strong>6-DoF 位姿</strong>估计。这里的 6-DoF 指三维空间里的六个自由度，包含三个位置坐标与三个旋转角度，用来确定刚体放在哪里、朝向哪边。第二层做规划，根据物体的位置与朝向算出抓取位姿，再求解运动轨迹并做避障优化。</p>

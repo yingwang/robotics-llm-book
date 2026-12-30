@@ -55,6 +55,8 @@
       
     
     
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -715,6 +717,83 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        动作空间的选择
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        动作的离散编码与连续表示
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        任务对动作指令频率的要求
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        机器人动作模型的演进
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        扩散与流匹配如何生成动作
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        动作分块与滚动执行
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        中间表示与分层控制
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#act" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -726,7 +805,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
         练习
@@ -737,7 +816,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
         参考文献
@@ -1309,6 +1388,83 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        动作空间的选择
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        动作的离散编码与连续表示
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        任务对动作指令频率的要求
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        机器人动作模型的演进
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        扩散与流匹配如何生成动作
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        动作分块与滚动执行
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        中间表示与分层控制
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#act" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1320,7 +1476,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
         练习
@@ -1331,7 +1487,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
         参考文献
@@ -1371,18 +1527,21 @@
 <p>幅度上的离散化又添了一重跳变。假设这一版模型输出的是动作的离散 token，把每个关节的活动范围各划出 256 个 bin（数值区间），指令便只能落在固定格点上。要是按 360 度满量程均分，相邻 bin 就差了 1.4 度。假设夹爪末端到某个关节转轴的垂直距离为 50 厘米，其余关节保持不动。这个关节转过 1 个 bin，夹爪末端划过的弧长约为 1.2 厘米。若只靠这个关节调整目标位置，就很难把衣角移动几毫米。</p>
 <p>这类情况并非个例。从 RT-1 这一路线延续下来，凡是逐维、逐时间步把动作切成 256 格的做法，走到高频的精细操作面前普遍表现不佳。问题不在于模型主干的能力够不够强，动作输出层的频率与表示方式，很大程度上决定了这台机器能接下哪类任务。2023 年的 ACT 与 Diffusion Policy 已经在研究这一层的设计，到 2024 年下半年 π0 问世，它才成了 VLA 绕不开的话题。</p>
 <hr />
+<h2 id="_1">动作空间的选择<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>选定动作空间，实质是定下输出数字代表什么物理量，把运动学（关节角度与末端三维位置、朝向的几何换算）留给网络还是下游。最直接的做法是输出<strong>关节角</strong>（joint position），即每个关节的目标角度。关节角与底层控制器的接口最直接，算出的角度可以直接送进 PD 控制器，无须转换坐标。控制器的比例项取决于位置误差，微分项取决于位置误差的变化率，也就是速度误差。难处在于网络得自己学会整台机器人的运动学。要把手伸到杯子前，网络得根据相机画面确定 7 个关节各自的目标角度。这种非线性映射较复杂，通常需要较多训练数据。</p>
 <p>想卸掉网络的运动学负担，可以改用<strong>末端位姿</strong>（end-effector pose，机械臂最末端工具的位置加朝向），由模型输出 6-DoF（三个平移加三个旋转）末端位置与姿态，交由下游 IK（逆运动学）求解器换算为关节角。它的优点是天生同视觉空间对齐，“杯子在那里”与“末端移到那里”处在同一坐标系里；缺点则转移到下游，IK 求解常遇上奇异点与多解问题。当机械臂的雅可比矩阵降秩时，机械臂就处在奇异位形，末端会失去某些方向的瞬时运动能力。例如平面二连杆手臂完全伸直时，末端无法沿手臂方向产生瞬时速度。接近奇异位形时，要维持某些方向的末端速度，关节可能需要转得很快。另一方面，同一末端位姿可能对应多组关节角。例如，七自由度手臂有时可以在保持末端位姿的同时改变肘部高度。若相邻两步选出的关节角相差很大，手臂就可能大幅摆动。此外，机械臂自身的物理构型也会反过来限制动作。</p>
 <p>在末端空间里，模型也可以不输出绝对坐标，只输出从当前帧到下一帧的末端位姿微小增量（<strong>Delta</strong>）。无论 T 恤摆在桌面哪一侧，“往衣领再靠近一点”对应的都是零附近的局部修正，网络需要拟合的数据分布收得更窄，RT-1、RT-2 与 OpenVLA 等模型走的都是这条路。它的缺点是误差可能层层累积：一段 30 秒的动作按 20Hz 算共有 600 帧 delta，要是开环执行（执行期间不再看新画面，只把增量一步步累加），每帧都朝同一方向偏差 1mm，累计偏差就达到 60cm。闭环执行时，策略根据新画面修正后续动作，大部分误差可以得到纠正。</p>
 <p>位置层之外，网络还能直接输出关节速度或力矩，即 dq/dt（关节角变化率）或 tau（关节驱动力矩）。DROID 上训练的 π0-FAST 就采用了关节速度方案。直接输出力矩的方案则少见，一个原因是遥操作（teleop，即人通过控制设备操纵机器人）采到的大多是位置数据。例如，用逆动力学估算关节力矩时，需要从位置序列估计速度与加速度，并考虑惯性、重力、摩擦和外部接触力等因素。两次求导会放大高频测量噪声，因此估算结果的精度和稳定性都难以保证。Diffusion Policy 那篇 paper 比过位置与速度两种控制，结论是前者更好。</p>
 <p>到了实际部署阶段，动作空间多半随遥操作方式而定。OpenVLA、Octo 默认输出 6 维末端位姿增量和 1 维夹爪开合度，这种表示与 SpaceMouse、VR 手柄等遥操作设备的输出相匹配。ALOHA 这类主从双臂平台记录的是关节角，π0 的动作也以关节角加夹爪开度为主。这些默认配置大多由现成工具链定下，未必是充分实验检验过的最优解。</p>
 <hr />
+<h2 id="_2">动作的离散编码与连续表示<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>定了动作空间，还要选择编码形式，即把连续动作数值表示成什么样的格式交给网络预测，这正是 RT-1 与 π0 分歧最具体的地方。RT-1（Brohan 等，Google，2022 年底）选了离散 token 这条路：把每一维动作切成 256 个 bin，整步 action 组合成 11 个 token（手臂 7 维、底盘 3 维、模式切换 1 维），交给 transformer 像做分类一样预测编号。这种做法的吸引力在于，动作和语言可以共用同一种离散序列表示。RT-1 当时还没有让预训练语言模型生成动作。到 RT-2，研究者才直接微调 PaLI-X 与 PaLM-E，借用或覆写词表里已有的 token 来表示动作，从而把图文预训练的成果用于动作生成。</p>
 <p>这么做的代价，是原本平滑的连续控制被切成了离散碎片。256 个 bin 放在低频的粗放移动里尚能应付，一碰上高频的精细操作就很难奏效。主要原因不是格子太粗，而是高频数据里相邻时间步的动作高度相关，模型只要照抄上一个 token 就能把 loss 压得很低，学不到多少规律。假设折 T 恤时某个关节匀速转动，1 秒内转过 25 个 bin。以 3Hz 采样，平均每步跨过约 8 个 bin。若从初始位置起以 50Hz 采样，接下来的 50 步中有 25 步的编号与上一步相同。工程上往往把 chunk（一次推理生成一段动作）与插值结合起来，在稀疏的目标点之间补出过渡点，让动作更平滑。</p>
 <p>π0（Physical Intelligence，2024 年 10 月）直接在连续动作空间里做 <strong>flow matching</strong>（流匹配），学习将噪声分布逐步变换为动作分布的向量场。推理时模型从高斯噪声出发沿向量场迭代几步，输出的不再是零散 token，而是一整段连续的 action chunk（50 步实数动作，在 50Hz 的机器上每步 20 毫秒，对应 1 秒），直接在连续空间完成采样。扩散模型可以通过多步去噪生成动作轨迹。与之相比，flow matching 的训练和采样都可以更快。与直接回归相比，它又能表示多模态分布。在那篇 paper 里，移动双臂机器人从烘干机里取出衣物，送到桌边再一件件折好。</p>
 <p>离散路线也没有停步。2025 年初，π0-FAST（PI）借助<strong>频域离散化</strong>改进编码：先用离散余弦变换（DCT）表示动作序列。平滑轨迹的能量往往集中在少数低频系数上，许多高频系数接近零。将系数量化为离散符号后，再用类似语言中子词合并的 BPE 压缩反复出现的符号组合。这样，同样长度的动作 chunk 可以用更少的 token 表示，成绩与 π0 相当，训练所需的 GPU 时间却只要五分之一左右。代价落在推理阶段：它要逐个 token 自回归解码，在 RTX 4090 上预测 1 秒的动作约需 750 毫秒，而 π0 只需 100 毫秒以内。假设系统每 500 毫秒重算一次，π0-FAST 的解码时间就比重算周期长约 250 毫秒。</p>
 <p>站在 2026 年初来看这场争论，局面已不是二选一：连续一侧有 flow / diffusion（π0、Diffusion Policy 系），离散一侧有频域压缩（π0-FAST 系），两边还在合流，π0.5 就先用 FAST token 做预训练，再由 flow matching 输出连续动作。至于 RT-2 当年最原始的 256-bin token 路线，在高频精细操作上已不占优势。</p>
 <hr />
+<h2 id="_3">任务对动作指令频率的要求<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>推理耗时直接牵动控制频率。讨论时需要分清三个频率。模型重算频率指每秒根据新观测做多少次推理，动作指令频率指每秒向下游发送多少个目标点，底层伺服频率则指电机控制器每秒做多少次闭环修正。如果每次单步预测的结果都恰好下发一次，重算频率就等于指令频率。输出多步 chunk 时，指令频率可以高于重算频率。顺着指令频率由低往高看，各档适配的接触特征不同。</p>
 <p>最低一档是 1 到 5Hz（每步间隔 200 毫秒到 1 秒），RT-1 是 3Hz，RT-2 的 55B 版是 1 到 3Hz，5B 版约 5Hz；这一档频率能完成抓取刚性物体、按按钮、拉开抽屉、打开微波炉门等操作。这些动作同物体的接触发生在一瞬间，其余大半时间机械臂都在跑大幅度空载位移，配上下游平滑滤波就足够应付；一旦遇上像折 T 恤这样持续接触、物体形变或对力反馈敏感的操作便难以应对。</p>
 <p>在 10 到 30Hz 这一档，相邻指令间隔约为 33 到 100 毫秒。Diffusion Policy 在真机上以 10Hz 发出指令，再插值到更高频率执行。OpenVLA 与 Octo 的实验频率在 5 到 15Hz 之间，π0 在 UR5e 单臂上是 20Hz。就 10 到 30Hz 这一档而言，指令可用于叠衣服、收拾餐桌与双臂协同作业。模型自身的单次推理速度要另算：单步输出的 7B 版 OpenVLA 在桌面显卡 RTX 4090 上约 6Hz（约 167 毫秒算一步），放到机载计算平台 Jetson AGX Orin 上只剩约 1.2Hz，即约 0.83 秒才算出一步。假设夹爪以每秒 10 厘米的速度匀速伸向衣服边缘，在相邻两次推理之间的 0.83 秒里，夹爪就会移动约 8.3 厘米。模型要到下一次推理时才能根据新画面修正动作。</p>
@@ -1391,6 +1550,7 @@
 <p>至于 1kHz（每 1 毫秒一步）仍是传统力控、阻抗控制与抑振的领地。数十亿参数的 VLA 现阶段不直接输出这一层的控制量，只能在上层通过 setpoint 间接影响底层控制。参数量较小的网络则是另一回事：在 Figure 于 2026 年 1 月公布的 Helix 02 中，system 0 是一个 10M 参数、以 1kHz 运行的神经网络，专门负责平衡与接触控制。</p>
 <p>选择指令频率时，先看任务允许机器人在接触发生后用多长时间做出反应。拉开抽屉是秒级，叠整毛巾是百毫秒级，磕破鸡蛋则是十毫秒级。任务本身的接触特征划定了控制频率的下限，控制频率又反过来限定了动作输出层的设计。这条从任务接触特征到控制频率、再到动作输出层设计的推理链，在演示视频里看不出来，选型时却应当先梳理清楚。</p>
 <hr />
+<h2 id="_4">机器人动作模型的演进<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>顺着时间与技术分支，可以把 2022 到 2026 年的 VLA 谱系串起来。起点是 RT-1（Google，Brohan 等，2022 年底），它用 130k 条 teleop 演示训练出 3Hz 的离散 token 策略，确立了基本范式。次年的 RT-2（Google，2023 年中）分 PaLI-X（5B、55B）与 PaLM-E（12B）两支做 fine-tune，把互联网海量图文沉淀的常识引进 action prediction，面对演示里没出现过的物体也能做出合理动作。</p>
 <p>随后学界补上了几套开放底座。Octo（Berkeley、Stanford、CMU 与 Google DeepMind，2024 年 5 月）用 transformer 主干加 diffusion action head，分 93M 与 27M 两版，代码开源且易于 fine-tune，后来常被拿来做对照。随后的 OpenVLA（Stanford、Berkeley 等，2024 年中）有 7B 参数，体量约为 Octo 大版的 75 倍，基于 Llama-2 + DINOv2 + SigLIP 在 Open X-Embodiment 数据集上训练，权重、代码与数据一并开放，成了不少工作 fine-tune 的起步底座。</p>
 <p>π0（Physical Intelligence，2024 年 10 月）主打连续动作与 flow matching，代表任务包括叠衣服和收拾餐桌。模型共有 3.3B 参数，其中动作专家约有 300M 参数，不到总量的十分之一。随后的 π0-FAST（PI，2025 年初）改用频域离散编码，训练速度加快，推理耗时则有所增加。与 π0 同期的 RDT-1B（清华，2024 年 10 月）是 1.2B 参数的双臂 diffusion 策略，先用多种机器人数据预训练，再用自采的 6000 多条双臂轨迹 fine-tune，双手协同表现可圈可点。</p>
@@ -1399,13 +1559,16 @@
 <p><img alt="机器人动作模型的演进" src="../figures/03-action-1.svg" /></p>
 <p>图 3-1　机器人动作模型的演进</p>
 <hr />
+<h2 id="_5">扩散与流匹配如何生成动作<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>扩散和 flow matching 为什么在动作生成上行得通，又为什么同语言模型分了岔，原因在于数据本身的性质。语言模型用 cross-entropy loss（交叉熵损失）预测下一个 token，实质是在离散分布上做 MLE（最大似然估计）。这套做法在语言上行得通，因为语言 token 是离散的，词表也是有限的。例如，一句话有两种通顺的接法时，网络可以给两个候选 token 都分配较高的概率，采样时选出其中一个。</p>
 <p>连续动作则是另一回事，它没有有限词表可打分，而且同一个状态摆在眼前，正确的动作通常不止一个。机械臂要绕过桌上的水瓶去拿后面的杯子，既可以从左边绕，也可以从右边绕，两条轨迹都可行。假设以水瓶中心为横向坐标 0 厘米，演示里一半轨迹从左侧 -10 厘米处绕过，另一半从右侧 10 厘米处绕过。在经过水瓶的位置，如果两类演示对应的观测相同，最小化均方误差（MSE）得到的最优横向预测就是两者的均值，恰好落在瓶心的 0 厘米处。例如，折 T 恤时若演示员有时先折左袖、有时先折右袖，对两种起始动作取平均，也可能使两只手臂都只移动了折袖所需距离的一部分。这是 behavior cloning（行为克隆，把人类演示当作监督样本来拟合）里长期存在的问题，不是 VLA 出现之后才有的。</p>
 <p>扩散和 flow matching 天生就能在连续空间建模<strong>多模态分布</strong>。给它一个状态，它输出的是一整个概率分布，推理时从随机噪声出发沿着去噪方向或向量场采样出一条具体的轨迹；以绕开水瓶为例，理想的采样结果是一条完整的绕行轨迹，经过水瓶时从左侧或右侧相距瓶心 10 厘米的位置通过。这就是 Diffusion Policy 那篇 paper 的贡献所在：它证明了扩散模型能把这个多模态问题处理好，15 个任务平均比此前的方法提升 46.9%。不过回归也没有就此出局，OpenVLA-OFT 用简单的 L1 回归配合动作分块，成绩与扩散版相当。</p>
 <hr />
+<h2 id="_6">动作分块与滚动执行<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <p>分块与滚动执行常成对出现，后面几章还会用到，它们分别决定一次推理往后算多远、实际执行几步之后再重新观察画面。<strong>动作 chunking</strong>（动作分块）指一次推理直接输出未来多步动作，不再只给单步。RT-1 一次走 1 步，π0 一次给 50 步。动作分块经由 ALOHA / ACT 那篇 paper（Stanford / Tony Zhao，2023）推广开来。chunking 的主要价值在于减轻 behavior cloning 的复合误差，节省推理算力只是次要考虑。单步预测时，上一步的微小偏差可能把机械臂带到演示中少见的状态，使下一步的偏差进一步放大。例如，折 T 恤时若模型在相邻两步反复改变先折哪一侧的决定，手臂就可能来回摆动。一次规划 50 步，模型只需在 chunk 起点做一次“接下来往哪走”的决断，后面的步子沿着 chunk 走下去，不至于因为每一步都重做决策而逐渐偏离目标轨迹。</p>
 <p>要是等整段 chunk 全部执行完再看新画面，中途衣服滑偏也来不及修正，因此给 chunking 配套的一种执行策略是 <strong>Receding horizon control</strong>（滚动时域控制，预测一段、只走一段、再重预测）：每次预测一整段，真正执行只走前面的 K 步，随后读取新画面重新预测。Diffusion Policy 在多数任务上执行 8 步最合适。假设按前文真机的 10Hz 指令频率连续执行这 8 步，就需要 0.8 秒。π0 在 50Hz 平台上预测 50 步，执行前 25 步，每 0.5 秒重算一次。这种执行策略沿用了模型预测控制（MPC）的滚动时域思路，既保住 chunk 的稳定性，也能按新观测修正后续动作。许多 VLA 已将动作分块与滚动执行结合使用，也有例外，OpenVLA 原版就是单步输出。</p>
 <hr />
+<h2 id="_7">中间表示与分层控制<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <p>2023 年底到 2024 年还有一条“动作之上加层”的小分支，尝试在输入与底层控制量之间显式插入中间表示。偏几何的 RT-Trajectory（Google，2023 年 11 月）想让策略做出训练任务之外的新动作，以一张粗略的 2D <strong>轨迹草图</strong>作为条件引导执行；草图可以手画，也可以取自人的视频或由模型生成。这样一来，动作生成就分为绘制轨迹草图和依照草图执行两层，与经典控制栈中的轨迹规划和轨迹跟踪相通。</p>
 <p>偏语义的 RT-H（Google，2024）在具体动作之上加了一层语言描述的“运动概要”（move arm forward, close gripper），先预测短语再据此输出控制量。这层文字让人在调试时能看明白模型当前准备做什么，也能在执行途中用一句话纠正它，这些纠正还能用来做 fine-tune。</p>
 <p>把这两个工作放在一起看，能看出一种倾向：端到端模型要应付更复杂的任务，往往会重新引入中间表示，只是它采用什么形式还没形成定论。RT-Trajectory 走的是几何中间层，RT-H 走的是语言中间层，π0 那一线用的则是隐式的 chunk 中间层。三条路目前都还在继续演进。</p>
@@ -1414,7 +1577,8 @@
 <p>按分层由浅入深看，纯离散 token 配 5Hz 以下输出，相当于在动作输出层完全不分层，把控制责任全部交给单个网络，更适合大幅度、低接触、容错高的任务。改用 flow matching 加 chunking 输出几十赫兹指令，动作内部就有了隐式分层，chunk 起点负责高层方向决策，chunk 内的 50 步负责底层轨迹展开，π0 走的就是这条路。</p>
 <p>在真机系统中，一种常见的显式分层方式是让上层 VLA 以几十赫兹输出 setpoint，由底层 200Hz 或 1kHz 的经典控制器负责力控。至于像 RT-H 那样由 VLA 出语言级动作描述、下层小策略执行，是在动作语义上分层，目前还在实验阶段。</p>
 <p>没有一种动作输出方案能够适应所有任务。面对大幅度的粗放搬运，单个网络低频直接输出动作也许就够用；遇到柔性物体与双臂协同，隐式分层的连续分块更合适；遇上要控制接触力的装配，还得靠显式分层把力控留给底层。这件事跟“端到端 vs 分层”的判断一样：先看任务，再选层数，再定每一层具体的做法。</p>
-<p>回到本章开头设想的折 T 恤场景，可以把动作头从 RT-1 风格的离散 token 换成 Diffusion Policy 那样的连续 chunk 输出，去掉逐关节量化造成的格点跳变。再把动作指令从 5Hz 提到 30Hz 以上，演示数据也按同样的频率采集。以 30Hz 为例，指令更新间隔从 200 毫秒缩短到约 33 毫秒，可以减少电机到位后等待下一条指令的时间。下游再接上 200Hz 以上的 admittance 控制器，每隔至多 5 毫秒更新一次控制量，使机械臂能顺应牵拉布料时的接触力。机器人还是同一台，那种一顿一停的抖动，主要的来源已经去掉了。问题不在于模型主干的能力够不够强，而在于动作输出层的设计有没有同任务匹配。</p>
+<p>回到本章开头设想的折 T 恤场景，可以把动作头从 RT-1 风格的离散 token 换成 Diffusion Policy 那样的连续 chunk 输出，去掉逐关节量化造成的格点跳变。再把动作指令从 5Hz 提到 30Hz 以上，演示数据也按同样的频率采集。以 30Hz 为例，指令更新间隔从 200 毫秒缩短到约 33 毫秒，可以减少电机到位后等待下一条指令的时间。下游再接上 200Hz 以上的 admittance 控制器，每隔至多 5 毫秒更新一次控制量，使机械臂能顺应牵拉布料时的接触力。</p>
+<p>这个例子讲的是排查抖动的思路：先检查动作量化的步长，再对照指令更新间隔、零阶保持期间的到位时间和接触时的控制响应。若同时更换动作头和控制器，并提高采集频率与指令频率，即使抖动减轻，也无法据此确定各项改动的作用。</p>
 <hr />
 <h2 id="act">案例：ACT 怎样用五十次演示学会装电池<a class="headerlink" href="#act" title="Permanent link">&para;</a></h2>
 <p>ALOHA 是 Stanford 等机构在 2023 年发表的双臂平台，整套硬件不到 2 万美元，由人牵着主臂带动从臂，图像与关节角都以 50Hz 记录。论文选了六项真机任务，如给遥控器装电池、拉开密封袋、打开调料杯的盖子。每项录 50 次演示，只有穿魔术贴扎带录了 100 次；每次 8 到 14 秒，一项任务的数据只有 10 到 20 分钟。</p>
@@ -1422,12 +1586,12 @@
 <p>以下成绩由作者自己报告，每项任务试 25 次：装电池成功率 96%，穿鞋 92%，拉开密封袋 88%，开杯盖 84%，贴胶带 64%，穿扎带只有 20%。穿扎带的第一阶段还有 92%，此后每过一个阶段约减半；作者的解释是，黑色扎带与背景对比太低，在画面里又只占一小块，很难看准位置。消融实验在仿真里做，取两项任务、两种演示来源的平均：关掉时间集成，每次只预测 1 步，成功率是 1%，预测 100 步时升到 44%，再加长又略有下降。时间集成给 ACT 带来的提升只有 3.3%，用在不带参数的 VINN 上反而变差。</p>
 <p>这组消融实验也回应了前面讨论的误差累积问题。分块对成功率的影响更大，时间集成主要让动作连贯。穿扎带的例子还说明，动作头很难弥补视觉定位的偏差。</p>
 <hr />
-<h2 id="_1">练习<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_8">练习<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <p>找一段你看过的 VLA demo 视频，盯着机械臂运动的速度曲线看 30 秒。留意哪一段动作出现了明显的不连续：究竟是在夹爪闭合的瞬间，还是在运动轨迹的某个中间点？再去对照这个不连续点究竟对应着动作头的 chunk 边界，还是某个具体的 token 跳变。</p>
 <p>找 RT-1 和 π0 各一篇 paper，单读 action representation 这一节。RT-1 用的是 256-bin tokenization，π0 用的是 flow matching。把两者在折毛巾这类任务上的优劣写下来，列出三条以内。说明每条判断的依据，尤其要考虑折毛巾时的接触特征。</p>
 <p>把 Diffusion Policy 那篇 paper 翻出来，只看 figure 3 那张 multimodal behavior 的图。接着找一篇 2018 年之前的 behavior cloning 老 paper，看它当年怎么处理多模态。最后用一句话总结两种处理方式最核心的差距。</p>
 <p><strong>在你自己的项目里</strong>（如果你正在做 VLA 或者打算做），列出你的动作空间、频率、chunk 长度、下游控制器频率这四个数字，看看彼此能不能对得上。一种典型的失配，是让 VLA 以 30Hz 输出长度 1 秒的 chunk，下游却只接了一个 5Hz 的 IK 求解器。在这样的组合下，chunk 里约 83% 的动作步都会被白白丢掉。</p>
-<h2 id="_2">参考文献<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_9">参考文献<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Anthony Brohan, Noah Brown, Justice Carbajal 等. RT-1: Robotics Transformer for Real-World Control at Scale. arXiv:2212.06817, 2022. https://arxiv.org/abs/2212.06817</li>
 <li>Anthony Brohan, Noah Brown, Justice Carbajal 等. RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control. arXiv:2307.15818, 2023. https://arxiv.org/abs/2307.15818</li>
