@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="890" viewBox="0 0 720 890" role="img">
+  <title>从传感器到位姿与地图</title>
+  <rect width="720" height="890" fill="white" />
+  <g>
+    <rect x="24" y="24" width="672" height="118" fill="#F1F1F1" />
+    <rect x="24" y="176" width="462" height="247" fill="#F1F1F1" />
+    <rect x="24" y="458" width="672" height="291" fill="#F1F1F1" />
+  </g>
+  <g>
+    <path d="M62.0 68.0 H226.0 l10 10 V114.0 l-10 10 H62.0 l-10 -10 V78.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+    <path d="M284.0 68.0 H448.0 l10 10 V114.0 l-10 10 H284.0 l-10 -10 V78.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+    <path d="M506.0 68.0 H670.0 l10 10 V114.0 l-10 10 H506.0 l-10 -10 V78.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+    <rect x="52.0" y="221.0" width="184" height="76" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="274.0" y="221.0" width="184" height="76" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="105.0" y="329.0" width="300" height="76" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="54.0" y="506.0" width="202" height="58" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="311.0" y="498.0" width="202" height="74" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="311.0" y="602.0" width="202" height="54" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="54.0" y="659.0" width="202" height="66" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="54.0" y="798.0" width="202" height="66" rx="33.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="311.0" y="798.0" width="202" height="66" rx="33.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+  </g>
+  <g>
+    <polyline points="144.0,124.0 144.0,212.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M144.0 221.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="366.0,124.0 366.0,212.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M366.0 221.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="144.0,297.0 144.0,320.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M144.0 329.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="366.0,297.0 366.0,320.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M366.0 329.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="155.0,405.0 155.0,497.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M155.0 506.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="256.0,535.0 302.0,535.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M311.0 535.0 l-10.0 -4.8 l-0.0 9.6 Z" fill="#000000" />
+    <polyline points="412.0,572.0 412.0,593.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M412.0 602.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="155.0,564.0 155.0,650.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M155.0 659.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="412.0,656.0 412,692 265.0,692.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M256.0 692.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#000000" />
+    <polyline points="588.0,124.0 588,711 265.0,711.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M256.0 711.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#000000" />
+    <polyline points="110.0,725.0 110,781 155,781 155.0,789.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M155.0 798.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="200.0,725.0 200,781 412,781 412.0,789.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M412.0 798.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+  </g>
+  <g font-family="'Source Han Sans SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
+    <text x="65.5" y="50.95" font-size="17" font-weight="700" fill="#000000">传感器</text>
+    <text x="82.5" y="202.95" font-size="17" font-weight="700" fill="#000000">前端里程计</text>
+    <text x="57.0" y="484.95" font-size="17" font-weight="700" fill="#000000">后端</text>
+    <text x="144" y="101.95" font-size="17" font-weight="700" fill="#000000">相机</text>
+    <text x="366" y="101.95" font-size="17" font-weight="700" fill="#000000">激光雷达</text>
+    <text x="588" y="101.95" font-size="17" font-weight="700" fill="#000000">IMU</text>
+    <text x="144" y="253.45" font-size="17" font-weight="700" fill="#000000">视觉特征匹配</text>
+    <text x="144" y="276.1" font-size="16" font-weight="400" fill="#353535">ORB / KLT 光流</text>
+    <text x="366" y="253.45" font-size="17" font-weight="700" fill="#000000">点云配准</text>
+    <text x="366" y="276.1" font-size="16" font-weight="400" fill="#353535">ICP / NDT</text>
+    <text x="255" y="361.45" font-size="17" font-weight="700" fill="#000000">相对运动增量</text>
+    <text x="255" y="384.1" font-size="16" font-weight="400" fill="#353535">漂移逐步累积</text>
+    <text x="155" y="540.95" font-size="17" font-weight="700" fill="#000000">全局关键帧图</text>
+    <text x="412" y="529.45" font-size="17" font-weight="700" fill="#000000">回环检测</text>
+    <text x="412" y="552.1" font-size="16" font-weight="400" fill="#353535">认出旧关键帧</text>
+    <text x="412" y="634.95" font-size="17" font-weight="700" fill="#000000">剔除错误回环</text>
+    <text x="155" y="697.95" font-size="17" font-weight="700" fill="#000000">图优化与束调整</text>
+    <text x="155" y="836.95" font-size="17" font-weight="700" fill="#000000">机器人位姿</text>
+    <text x="412" y="836.95" font-size="17" font-weight="700" fill="#000000">环境地图</text>
+    <text x="334" y="678.25" font-size="15" font-weight="400" fill="#353535">加一条约束边</text>
+    <text x="639" y="362.75" font-size="15" font-weight="400" fill="#353535">积分作</text>
+    <text x="639" y="383.75" font-size="15" font-weight="400" fill="#353535">高频先验</text>
+  </g>
+</svg>

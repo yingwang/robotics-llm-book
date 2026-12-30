@@ -687,6 +687,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#amazon-robin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        案例：Amazon 的 Robin 怎样从失手中学习
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1298,6 +1309,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#amazon-robin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        案例：Amazon 的 Robin 怎样从失手中学习
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1347,13 +1369,8 @@
 <p>不妨设想一个仓储分拣的例子。现场的任务，是把流水线传送带上送来的快递盒分类分拣到三个滑槽里；那些盒子姿态随机，此前从未见过。盒面上贴着各家公司的标签：DHL、顺丰、FedEx、中通、UPS，偶尔还有手写的私人地址。前一代系统用 YOLOv8 配上深度相机和一个力闭环抓手，抓稳盒子不成问题，可究竟该送进哪个滑槽，全指望着条码扫描；一旦扫不到码，包裹就只能滑进兜底滑槽等人力二次分拣。条码破损或者被压在底面的件一多，兜底滑槽就成了瓶颈。</p>
 <p>到了 2024 年，又多出一条新的路子：直接把摄像头的 RGB 帧交给多模态大模型（例如当时的 GPT-4V），问它“这个盒子应该走哪条线”。模型往往能直接读出盒面上的中文地址、英文公司名与手写邮编，给出一个滑槽建议，需要人工处理的件也就随之减少。可代价是一次调用通常以秒计。传送带不能停，工程上只得对大模型做调用节流，前一段经典视觉给不出答案时才允许它触发。整条流水线自此变成一个三层栈：YOLOv8 在图像上框出盒子、由深度相机算出抓取位姿，条码解码器读码、经典 OCR 认印刷字，多模态大模型则专门处理“这究竟是什么”的尾部 case。</p>
 <p>这是 2024 之后模块化机器人感知栈的一种常见形状：经典感知做主干，VLM 处理尾部，谁也没能替代谁。看清这件事，是读懂这一章的核心判断。</p>
-<pre class="mermaid"><code>flowchart LR
-  IMG[RGB-D 帧] --&gt; Y[YOLOv8&lt;br/&gt;二维框]
-  Y --&gt;|框加深度| G[抓取位姿]
-  Y --&gt;|框内图像| O[条码解码器&lt;br/&gt;加经典 OCR]
-  O --&gt;|读到| OUT[滑槽决策]
-  O --&gt;|读不到| V[多模态大模型&lt;br/&gt;以秒计]
-  V --&gt; OUT</code></pre>
+<p><img alt="抓取位姿与滑槽的确定过程" src="../figures/02-perception-1.svg" /></p>
+<p>图 2-1　抓取位姿与滑槽的确定过程</p>
 <hr />
 <p>先把 2010 年代的经典感知栈快速过上一遍，后面的讨论还会反复用到它。</p>
 <p>经典感知栈处理的核心问题，主要就是这么几个：</p>
@@ -1391,6 +1408,9 @@
 <p><strong>异构噪声</strong>。视觉噪声来自光照变化与运动模糊，触觉噪声来自硅胶老化与温度漂移，本体感觉的误差则主要来自减速器间隙、标定偏差和速度差分噪声。这几路信号的噪声分布天差地别，不宜塞进同一个 normalization 层。更稳妥的设计，是让每一路信号先在自己的 encoder 里完成归一化，再谈后续的融合。</p>
 <p>常见的融合方案大致有三条路线。第一条是 Per-modality encoder + cross-attention：各路信号各走各的 encoder，再用 cross-attention 相互读取，例如 GR00T N1 用 MLP 编码机器人状态，动作网络再读取视觉与语言的 token。第二条是 Tokenize everything：把各路输入都变成 token，排成一个序列送进共享的 transformer，Octo 便是这种做法，RT-2 则把输出的动作也写成了文本 token。第三条是 Late fusion：各路信号各自算出一套动作分布，直到最后一层才做加权合并；这种结构简单，但难以学到各路信号之间的关联。</p>
 <p>具体选哪一种，取决于下游任务究竟对哪一路信号最敏感。但有一条原则大体通用：先做 per-modality 归一化，然后再做融合。</p>
+<p>把前面几节的部件按这条原则接起来，下图是一种接法：检测、分割与深度先合力求出物体位姿，再同触觉、本体感觉各自归一化，最后才融合成动作。</p>
+<p><img alt="各路感知信号在动作之前的汇合" src="../figures/02-perception-2.svg" /></p>
+<p>图 2-2　各路感知信号在动作之前的汇合</p>
 <hr />
 <p>接下来正面回答这一章最实操的问题：把 VLM 当作感知模块，背后到底要付出怎样的代价。</p>
 <p><strong>延迟</strong>。走云端 API 调用一次多模态大模型，通常以秒计：2024 年 1 月就有开发者反映，给 GPT-4V 一张图和一句短提示、要它回答三十来个词，大约要等 4 秒。具体数字随模型、图片大小、输出长度和网络而变，选型时应当自己实测。开源模型可以放在本地，有论文在一块 A40 上测得 Qwen2-VL-7B 做一次前向推理平均约 0.28 秒，生成整句回答还要更久。只要任务循环要求 10Hz 的闭环（也就是一帧只有 100ms），这些数字就都不够用。这样调用的 VLM 适合做低频查询，担不起实时的闭环反馈。</p>
@@ -1535,6 +1555,12 @@
 <p>不妨回头看看本章开头那个设想的仓储分拣。三层的分工很分明：YOLOv8 负责圈出“盒子在哪”（经典 detector 主力），解码器和 OCR 负责“条码是什么、印刷字写了什么”（经典栈），多模态大模型则接手“这件包裹是做什么的、手写的地址是哪里”（VLM 处理 long-tail 语义）。这样分层的理由也很朴素：便宜、快、可预期的部件放在前面，慢而贵、但懂语义的部件只在前面答不上来时才出场。</p>
 <p>从下一章开始，讨论的重心将从感知转向动作。面对的依然是同一把判断尺：哪些控制指令交给端到端 VLA，哪些动作交给经典控制器，哪些长程决策交给 LLM 充当 high-level planner。感知与动作的分工有着根本的不同：在感知领域，VLM 处理 long-tail 是实在的新增能力；但在动作控制里，LLM 处理 long-tail 还远谈不上稳妥。这中间的曲折与代价，留到下一章细讲。</p>
 <hr />
+<h2 id="amazon-robin">案例：Amazon 的 Robin 怎样从失手中学习<a class="headerlink" href="#amazon-robin" title="Permanent link">&para;</a></h2>
+<p>Robin 是 Amazon 仓库里的分拣机械臂，要从传送带上杂乱的一堆包裹中一次取出一件，放到移动机器人上。它的末端有八个吸盘，每次用几个要临时决定：按 Amazon 的说法，用多了可能带起旁边的包裹，用少了又可能掉件。</p>
+<p>动手之前，感知系统先用分割网络把画面拆成一件件包裹，并给出类别与置信度。遇到置信度低的画面，例如看得出是包裹，却拿不准是哪一种，系统会自动送去人工标注，再并入训练集，关键部分每周自动重训两次。Amazon 的文章也写到出错的样子：2021 年 10 月的模型漏掉了两件黑色包裹和一件被遮挡的包裹。文章还举例说，工程师回看时可能发现机器人把两件看成一件、一起抓了起来，或者因为深度信号噪声大，一件也没抓到。其应用科学高级经理在 2022 年称，半年里感知系统抓不了的包裹减少了一半，感知错误降到原来的十分之一，但文章没有给出基数。</p>
+<p>分割对了，也不等于抓得起来。Amazon 的团队在 2023 年的论文里另外训练了一个模型，用 39 万多次真实抓取的成败记录，学着预测每个候选抓法的成功率，机器人按预测从高到低排序，执行第一个通得过碰撞与可达检查的。论文报告的机队对照中，原先按遮挡次序和高度排序的人工规则抓了约 116 万次，成功率 92.28%；改用学出来的排序，也抓了约 116 万次，成功率 93.73%，仍有约 6% 失败。</p>
+<p>对本章能不能信感知的问题，这个案例给的是一种用法：置信度拿来挑出该补标的画面，抓不抓得起来则当成另一个问题，用真实抓取的成败去学；即便如此，失败也只是变少，没有消失。</p>
+<hr />
 <h2 id="_1">练习<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>把 SAM 的论文（Kirillov 等，2023）找出来再读一遍，但这回专门看讨论部分写局限（Limitations）的那一段。看看 Meta 自己究竟列出了几类失败模式，而这几类缺陷在你见过的机器人演示里有没有露过破绽。假如有，当时的系统又是用什么手段把问题绕过去的。</p>
 <p>找一段你最近看过的家庭机器人演示视频，把画面里每一个清晰的感知动作逐一拆解出来，记录机器人具体识别了什么、定位了什么、做出了怎样的判断。试着给每一个步骤贴上对应的标签：经典 detector、开放词表、SAM、VLM、6-DoF pose，还是“不知道”。那些你只能标上“不知道”的步骤，往往正是演示视频没有交代清楚的部分。</p>
@@ -1552,6 +1578,8 @@
 <li>Kevin Black, Noah Brown, Danny Driess 等. π0: A Vision-Language-Action Flow Model for General Robot Control. arXiv:2410.24164, 2024. https://arxiv.org/abs/2410.24164</li>
 <li>Nazia Tasnim, Keanu Nichols, Yuting Yan 等. Seeing Isn't Orienting: A Cognitively Informed Hierarchical Benchmark for Object Orientation in MLLMs. arXiv:2505.21649, 2025. https://arxiv.org/abs/2505.21649</li>
 <li>Chuan Guo, Geoff Pleiss, Yu Sun 等. On Calibration of Modern Neural Networks. arXiv:1706.04599, 2017. https://arxiv.org/abs/1706.04599</li>
+<li>Alan S. Brown. “Robin deals with a world where things are changing all around it”. Amazon Science, 2022. https://www.amazon.science/latest-news/robin-deals-with-a-world-where-things-are-changing-all-around-it</li>
+<li>Shuai Li, Azarakhsh Keipour, Kevin Jamieson 等. Demonstrating Large-Scale Package Manipulation via Learned Metrics of Pick Success. arXiv:2305.10272, 2023. https://arxiv.org/abs/2305.10272</li>
 </ol>
 <p>下一章：<a href="../03-action/">第 3 章 动作</a></p>
 

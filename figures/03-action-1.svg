@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="812" viewBox="0 0 720 812" role="img">
+  <title>动作模型的演进与 Diffusion Policy 的影响</title>
+  <rect width="720" height="812" fill="white" />
+  <g>
+    <rect x="30.0" y="24.0" width="364" height="140" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M41.0 37.0 V151.0" stroke="#006663" stroke-width="4" />
+    <path d="M155 37.0 V151.0" stroke="#919191" stroke-width="1.2" />
+    <rect x="30.0" y="208.0" width="364" height="116" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M41.0 221.0 V311.0" stroke="#006663" stroke-width="4" />
+    <path d="M155 221.0 V311.0" stroke="#919191" stroke-width="1.2" />
+    <rect x="30.0" y="368.0" width="364" height="96" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M41.0 381.0 V451.0" stroke="#006663" stroke-width="4" />
+    <path d="M155 381.0 V451.0" stroke="#919191" stroke-width="1.2" />
+    <rect x="30.0" y="508.0" width="364" height="116" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M41.0 521.0 V611.0" stroke="#006663" stroke-width="4" />
+    <path d="M155 521.0 V611.0" stroke="#919191" stroke-width="1.2" />
+    <rect x="30.0" y="668.0" width="364" height="116" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M41.0 681.0 V771.0" stroke="#006663" stroke-width="4" />
+    <path d="M155 681.0 V771.0" stroke="#919191" stroke-width="1.2" />
+    <rect x="426.0" y="368.0" width="268" height="96" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M437.0 381.0 V451.0" stroke="#006663" stroke-width="4" />
+  </g>
+  <g>
+    <polyline points="212.0,164.0 212.0,199.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M212.0 208.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="212.0,324.0 212.0,359.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M212.0 368.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="212.0,464.0 212.0,499.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M212.0 508.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="212.0,624.0 212.0,659.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M212.0 668.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="560.0,464.0 560,566 403.0,566.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M394.0 566.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#353535" />
+  </g>
+  <g font-family="'Source Han Sans SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
+    <text x="92.5" y="99.95" font-size="17" font-weight="700" fill="#000000">2022 末</text>
+    <text x="274.5" y="65.1" font-size="16" font-weight="400" fill="#353535">RT-1</text>
+    <text x="274.5" y="88.1" font-size="16" font-weight="400" fill="#353535">Google</text>
+    <text x="274.5" y="111.1" font-size="16" font-weight="400" fill="#353535">130k 演示</text>
+    <text x="274.5" y="134.1" font-size="16" font-weight="400" fill="#353535">3Hz 离散 token</text>
+    <text x="92.5" y="271.95" font-size="17" font-weight="700" fill="#000000">2023 中</text>
+    <text x="274.5" y="248.6" font-size="16" font-weight="400" fill="#353535">RT-2</text>
+    <text x="274.5" y="271.6" font-size="16" font-weight="400" fill="#353535">PaLI-X / PaLM-E</text>
+    <text x="274.5" y="294.6" font-size="16" font-weight="400" fill="#353535">互联网常识迁移</text>
+    <text x="92.5" y="421.95" font-size="17" font-weight="700" fill="#000000">2024 上</text>
+    <text x="274.5" y="410.1" font-size="16" font-weight="400" fill="#353535">Octo (Berkeley)</text>
+    <text x="274.5" y="433.1" font-size="16" font-weight="400" fill="#353535">OpenVLA 7B (Stanford)</text>
+    <text x="92.5" y="571.95" font-size="17" font-weight="700" fill="#000000">2024 末</text>
+    <text x="274.5" y="548.6" font-size="16" font-weight="400" fill="#353535">π0 (PI)</text>
+    <text x="274.5" y="571.6" font-size="16" font-weight="400" fill="#353535">flow matching</text>
+    <text x="274.5" y="594.6" font-size="16" font-weight="400" fill="#353535">RDT-1B (清华)</text>
+    <text x="92.5" y="731.95" font-size="17" font-weight="700" fill="#000000">2025+</text>
+    <text x="274.5" y="708.6" font-size="16" font-weight="400" fill="#353535">π0-FAST (PI)</text>
+    <text x="274.5" y="731.6" font-size="16" font-weight="400" fill="#353535">GR00T N1 (NVIDIA)</text>
+    <text x="274.5" y="754.6" font-size="16" font-weight="400" fill="#353535">Helix (Figure)</text>
+    <text x="560" y="398.95" font-size="17" font-weight="700" fill="#000000">Diffusion Policy</text>
+    <text x="560" y="421.6" font-size="16" font-weight="400" fill="#353535">(Cheng Chi 等,</text>
+    <text x="560" y="444.6" font-size="16" font-weight="400" fill="#353535">哥大 / TRI 2023)</text>
+    <text x="477" y="547.25" font-size="15" font-weight="400" fill="#353535">多模态动作分布</text>
+  </g>
+</svg>

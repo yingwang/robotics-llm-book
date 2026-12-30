@@ -840,6 +840,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#ok-robot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        案例：OK-Robot 进了十户人家
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1298,6 +1309,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#ok-robot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        案例：OK-Robot 进了十户人家
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1418,6 +1440,9 @@
 <p>市面上有些公司的营销话术常常宣称：“我们直接用 foundation model 做 navigation，不需要 SLAM。”遇到这种说法，先要看它的演示条件：地面是否平整，光照是否恒定，有没有长期定位的需求。一旦把真机放到真实环境里长时间运行，跨过几个房间，碾过地毯与门槛，底座那套 SLAM 该怎么算依然得怎么算。</p>
 <p>翻阅 OK-Robot 的论文，它要先用 iPhone 上的 Record3D 把屋子扫一遍，得到带位姿的 RGB-D 图像，几何定位这一步交给了手机。ConceptGraphs 的真机实验里，位姿来自 RTAB-Map，Jackal 小车上的底图则由 VLP-16 激光雷达加 Open3D SLAM 建成。VLMaps 也是先用 RTAB-Map 估出相机位姿，再把特征投到地图上。</p>
 <p>新一波所谓的语义地图，是叠在传统 SLAM 之上的一层表征（representation）。LLM 与 VLM 进场之后，真正改变的只是给系统套上了一层交互 interface，让你得以用自然语言去 query 这张地图。但在地图底层，从 ICP、scan matching 到 loop closure、bundle adjustment 与 factor graph，经典的几何与优化算法一个都没少。</p>
+<p>下图是经典栈和叠在它上面的语义层，虚线是语义层向下取用的东西。</p>
+<p><img alt="经典导航栈与叠在上面的语义层" src="../figures/05-navigation-1.svg" /></p>
+<p>图 5-1　经典导航栈与叠在上面的语义层</p>
 <p>这件事情的影响，会落在技术选型与团队招聘上。假设一个团队听信了“SLAM 已经过时”的说法，招来的都是做 VLM 的算法工程师，却没有一个人懂得调试 g2o；等到真机部署在客户家中，运行一段时间后位姿漂了几十厘米，就很难有人说得清误差从哪里来。能够沉下心调试 SLAM 系统的工程师依然不可缺少，值得好好珍惜。</p>
 <hr />
 <p>行人和动态障碍物，是导航领域另一个长期悬而未决的难题。</p>
@@ -1443,6 +1468,12 @@
 <p>每一层架构各自应对一类 query：运动规划器去查 metric 坐标，VLM 去调取 dense 几何，LLM planner 在 scene graph 上做关系推理，最终用户则用自然语言检索 text。这四层并行不悖，谁也取代不了谁。</p>
 <p>团队招人时，真正要找的是能在这四层架构里都说得上话的人。只守着最底层的工程师在 2026 年依然有用武之地，但很难参与上层的设计；只懂最顶层的工程师能搭出漂亮的 demo，系统一旦实机部署，遇到定位出错就难以排查。夹在当中的那两层，最容易没有人负责。</p>
 <p>看到论文标题里的“end-to-end navigation”，不要急着按字面理解。前面说过，Waymo 的主干换成了基础模型，外面仍有一层独立校验。NoMaD 这样的端到端策略，走长距离时也要配一张拓扑图；真要落地部署，外层还应当包上一层避障 safety controller、一层 recovery behavior 加上一层 mission supervisor。把第 1 章那张端到端 vs 分层的判断表挪到导航场景下，大部分 row 都会倒向分层。导航面对的物理现实跟抓取不同：耗时长、误差不断累积、失败代价高度不对称（撞人撞物远比单纯走错路严重），这几项特征都把选择推向分层体系。</p>
+<hr />
+<h2 id="ok-robot">案例：OK-Robot 进了十户人家<a class="headerlink" href="#ok-robot" title="Permanent link">&para;</a></h2>
+<p>前面几次提到的 OK-Robot 出自纽约大学和 Meta，任务是在没去过的房间里，按一句“拿起甲，放到乙那里”完成取放。机器人是 Hello Robot 的 Stretch，用的模型都是现成的，没有为这个任务再训练。手机扫一遍房间不到一分钟，处理成地图不到五分钟：OWL-ViT 逐帧找出物体，对应的 CLIP 特征存进 5 厘米的体素。收到指令后，系统从体素里查出物体的位置，在 10 厘米见方的障碍栅格上规划路径。走到跟前，AnyGrasp 给出一批抓取位姿，LangSam 筛出落在目标物体上的。各步按固定顺序衔接，没有检错和补救。</p>
+<p>论文报告，在十个家庭做了 171 次取放，全程做成的占 58.5%。导航这一步的失败率是 15%，抓取是 25%。去掉有歧义和明显不好抓的物体，把周围的杂物清开，再做两轮，前者降到 4%，后者降到 13%，成功率升到 82.4%。</p>
+<p>作者又把三轮合起来细分，排在前三的原因是：没有从语义地图里查出要找的物体（9.3%），抓取模型给的姿态难以执行（8.0%），机器人硬件的限制（7.5%）。同一件东西换个说法，查询就可能失败；书和巧克力这类扁平的东西，两指夹爪很难从台面上夹起来；手臂完全伸出时只能承重 1 公斤。误差还会相乘，各模块单独都有八成以上，合起来仍可能不到六成。</p>
+<p>对这一章来说，这个案例说明语义层是加上去的一层，也添了一处会错的地方：避障和路径仍靠几何栅格，而排在首位的失败原因，是地图没有查对用户要的东西。</p>
 <hr />
 <h2 id="_1">练习<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p><strong>重看一遍 OK-Robot 的 paper（Liu 等，2024）</strong>。这次只看它用了哪些现成的部件，跳过实验结果。找一找相机位姿从哪里来、路径用什么算法规划，数一数它底下到底有哪些“经典”组件，然后回到这一章问问自己：那些看似前沿的“新”工作，究竟有几个其实只是在老栈上面薄薄叠了一层？</p>

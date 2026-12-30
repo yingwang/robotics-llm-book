@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="896" viewBox="0 0 720 896" role="img">
+  <title>各路感知信号在动作之前的汇合</title>
+  <rect width="720" height="896" fill="white" />
+  <g>
+    <rect x="24" y="24" width="672" height="136" fill="#F1F1F1" />
+    <rect x="24" y="188" width="356" height="353" fill="#F1F1F1" />
+    <rect x="24" y="568" width="672" height="138" fill="#F1F1F1" />
+  </g>
+  <g>
+    <rect x="75.0" y="69.0" width="134" height="74" rx="37.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="238.0" y="69.0" width="134" height="74" rx="37.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="391.0" y="69.0" width="134" height="74" rx="37.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="544.0" y="69.0" width="134" height="74" rx="37.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="47.0" y="234.0" width="190" height="72" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="47.0" y="348.0" width="190" height="72" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="47.0" y="455.0" width="190" height="72" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="72.0" y="611.0" width="140" height="76" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M83.0 624.0 V674.0" stroke="#006663" stroke-width="4" />
+    <rect x="388.0" y="611.0" width="140" height="76" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M399.0 624.0 V674.0" stroke="#006663" stroke-width="4" />
+    <rect x="541.0" y="611.0" width="140" height="76" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M552.0 624.0 V674.0" stroke="#006663" stroke-width="4" />
+    <rect x="88.0" y="741.0" width="544" height="62" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M99.0 754.0 V790.0" stroke="#006663" stroke-width="4" />
+    <rect x="278.0" y="818.0" width="164" height="54" rx="27.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+  </g>
+  <g>
+    <polyline points="142.0,143.0 142.0,225.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M142.0 234.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="142.0,306.0 142.0,339.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M142.0 348.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="142.0,420.0 142.0,446.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M142.0 455.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="305.0,143.0 305,491 246.0,491.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M237.0 491.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#000000" />
+    <polyline points="142.0,527.0 142.0,602.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M142.0 611.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="142.0,687.0 142.0,732.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M142.0 741.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="458.0,143.0 458.0,602.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M458.0 611.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="458.0,687.0 458.0,732.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M458.0 741.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="611.0,143.0 611.0,602.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M611.0 611.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="611.0,687.0 611.0,732.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M611.0 741.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="360.0,803.0 360.0,807.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M360.0 818.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+  </g>
+  <g font-family="'Source Han Sans SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
+    <text x="82.5" y="50.95" font-size="17" font-weight="700" fill="#000000">传感器信号</text>
+    <text x="74.0" y="214.95" font-size="17" font-weight="700" fill="#000000">几何解算</text>
+    <text x="276.4" y="594.95" font-size="17" font-weight="700" fill="#000000">各路 encoder</text>
+    <text x="142" y="100.45" font-size="17" font-weight="700" fill="#000000">RGB 图像</text>
+    <text x="142" y="123.1" font-size="16" font-weight="400" fill="#353535">30Hz</text>
+    <text x="305" y="100.45" font-size="17" font-weight="700" fill="#000000">深度图</text>
+    <text x="305" y="123.1" font-size="16" font-weight="400" fill="#353535">30Hz</text>
+    <text x="458" y="100.45" font-size="17" font-weight="700" fill="#000000">触觉</text>
+    <text x="458" y="123.1" font-size="16" font-weight="400" fill="#353535">100Hz</text>
+    <text x="611" y="100.45" font-size="17" font-weight="700" fill="#000000">本体感觉</text>
+    <text x="611" y="123.1" font-size="16" font-weight="400" fill="#353535">1kHz</text>
+    <text x="142" y="264.45" font-size="17" font-weight="700" fill="#000000">Detection</text>
+    <text x="142" y="287.1" font-size="16" font-weight="400" fill="#353535">目标框</text>
+    <text x="142" y="378.45" font-size="17" font-weight="700" fill="#000000">Segmentation</text>
+    <text x="142" y="401.1" font-size="16" font-weight="400" fill="#353535">mask</text>
+    <text x="142" y="485.45" font-size="17" font-weight="700" fill="#000000">Pose estimation</text>
+    <text x="142" y="508.1" font-size="16" font-weight="400" fill="#353535">6-DoF 位姿</text>
+    <text x="142" y="643.45" font-size="17" font-weight="700" fill="#000000">位姿编码</text>
+    <text x="142" y="666.1" font-size="16" font-weight="400" fill="#353535">单独归一化</text>
+    <text x="458" y="643.45" font-size="17" font-weight="700" fill="#000000">触觉编码</text>
+    <text x="458" y="666.1" font-size="16" font-weight="400" fill="#353535">单独归一化</text>
+    <text x="611" y="643.45" font-size="17" font-weight="700" fill="#000000">本体编码</text>
+    <text x="611" y="666.1" font-size="16" font-weight="400" fill="#353535">单独归一化</text>
+    <text x="360" y="777.95" font-size="17" font-weight="700" fill="#000000">多模态融合</text>
+    <text x="360" y="850.95" font-size="17" font-weight="700" fill="#000000">动作</text>
+    <text x="164" y="332.25" font-size="15" font-weight="400" fill="#353535">框</text>
+    <text x="174" y="442.25" font-size="15" font-weight="400" fill="#353535">mask</text>
+    <text x="335" y="392.25" font-size="15" font-weight="400" fill="#353535">距离</text>
+  </g>
+</svg>

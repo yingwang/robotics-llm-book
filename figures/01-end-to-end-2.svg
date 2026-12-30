@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="690" viewBox="0 0 720 690" role="img">
+  <title>从语言指令到电机执行的分层控制</title>
+  <rect width="720" height="690" fill="white" />
+  <g>
+    <rect x="159.0" y="24.0" width="282" height="76" rx="38.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="58.0" y="148.0" width="484" height="84" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M69.0 161.0 V219.0" stroke="#006663" stroke-width="4" />
+    <rect x="58.0" y="364.0" width="484" height="84" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M69.0 377.0 V435.0" stroke="#006663" stroke-width="4" />
+    <rect x="58.0" y="513.0" width="484" height="80" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <path d="M198.0 610.0 H402.0 l10 10 V656.0 l-10 10 H198.0 l-10 -10 V620.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+  </g>
+  <g>
+    <polyline points="300.0,100.0 300.0,139.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M300.0 148.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="90.0,232.0 90.0,353.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M90.0 364.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="280.0,232.0 280.0,353.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M280.0 364.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="424.0,232.0 424.0,353.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M424.0 364.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="542.0,406.0 687,406 687,190 551.0,190.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M542.0 190.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#353535" />
+    <polyline points="300.0,448.0 300.0,502.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M300.0 513.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+    <polyline points="300.0,593.0 300.0,599.0" fill="none" stroke="#006663" stroke-width="3" stroke-linejoin="round" />
+    <path d="M300.0 610.0 l5.76 -12.0 l-11.52 0.0 Z" fill="#006663" />
+  </g>
+  <g font-family="'Source Han Sans SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
+    <text x="300" y="56.45" font-size="17" font-weight="700" fill="#000000">语言指令</text>
+    <text x="300" y="79.1" font-size="16" font-weight="400" fill="#353535">'整理厨房台面'</text>
+    <text x="300" y="184.45" font-size="17" font-weight="700" fill="#000000">LLM Planner</text>
+    <text x="300" y="207.1" font-size="16" font-weight="400" fill="#353535">分解因果与子任务时序</text>
+    <text x="300" y="400.45" font-size="17" font-weight="700" fill="#000000">VLA Skill Executor</text>
+    <text x="300" y="423.1" font-size="16" font-weight="400" fill="#353535">RT-2 / π0 / Helix</text>
+    <text x="300" y="547.45" font-size="17" font-weight="700" fill="#000000">经典安全与阻抗控制层</text>
+    <text x="300" y="570.1" font-size="16" font-weight="400" fill="#353535">力矩硬限幅 / 笛卡尔顺应 / 碰撞截断</text>
+    <text x="300" y="643.95" font-size="17" font-weight="700" fill="#000000">电机执行器</text>
+    <text x="157" y="292.75" font-size="15" font-weight="400" fill="#353535">子任务 1</text>
+    <text x="157" y="313.75" font-size="15" font-weight="400" fill="#353535">短时程局部策略</text>
+    <text x="326" y="303.25" font-size="15" font-weight="400" fill="#353535">子任务 2</text>
+    <text x="470" y="303.25" font-size="15" font-weight="400" fill="#353535">子任务 N</text>
+    <text x="615" y="292.75" font-size="15" font-weight="400" fill="#353535">执行进度 /</text>
+    <text x="615" y="313.75" font-size="15" font-weight="400" fill="#353535">异常阻断反馈</text>
+    <text x="353" y="485.25" font-size="15" font-weight="400" fill="#353535">动作控制量</text>
+  </g>
+</svg>

@@ -1277,6 +1277,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#figure-02-spartanburg-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        案例：Figure 02 在宝马 Spartanburg 工厂的 11 个月
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1496,6 +1507,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#figure-02-spartanburg-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        案例：Figure 02 在宝马 Spartanburg 工厂的 11 个月
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1552,11 +1574,8 @@
 <hr />
 <h2 id="lab-pilot-paid-customer">lab 到 pilot 到 paid customer 是三段不同的路<a class="headerlink" href="#lab-pilot-paid-customer" title="Permanent link">&para;</a></h2>
 <p>在不少创始人的设想中，这是一条笔直的线性曲线：lab 数据多了 → pilot 部署一点 → 客户付钱。这种想法是错的。摆在面前的，是三段斜率完全不同的曲线。下图里的百分比与时长是经验估计，没有公开统计可以对照；成功率指的是同一场地、同一组固定任务上的完成率。</p>
-<pre class="mermaid"><code>flowchart LR
-  L["Lab&lt;br/&gt;0% → 90%&lt;br/&gt;3-12 个月&lt;br/&gt;斜率最陡"] --&gt;|进客户场地| P["Pilot&lt;br/&gt;90% → 95%&lt;br/&gt;6-12 个月/家&lt;br/&gt;斜率突然变平"]
-  P --&gt;|签合同收钱| C["Paid customer&lt;br/&gt;95% → 99%+&lt;br/&gt;1-3 年&lt;br/&gt;追低方差和 SLA"]
-  C --&gt; S[规模化]
-  P -.-&gt;|烧完没爬上来| DEAD((不少公司&lt;br/&gt;停在这一步))</code></pre>
+<p><img alt="从实验室到规模化部署的三个阶段" src="../figures/12-deployment-1.svg" /></p>
+<p>图 12-1　从实验室到规模化部署的三个阶段</p>
 <p><strong>lab 阶段</strong>的斜率最陡。从零做到 90% 的 task success，靠端到端 + teleop 数据 + sim 兜底，一年之内拿下来是做得到的。2024 到 2025 年，OpenVLA、π0、GR00T N1 相继放出权重，又把这一段的门槛压低了一截，简单的任务几个月就可能交出一个 milestone。</p>
 <p><strong>pilot 阶段</strong>的斜率会突然变平。离开 lab 之后，想从 90% 提到 95%，在现场可能要花上 6 到 12 个月。每进一个新场地，最初一段时间都在填补这个环境特有的分布。Agility 的 Digit 2023 年底在 GXO 的仓库做概念验证，2024 年 6 月双方签下多年期的 RaaS（Robot-as-a-Service：客户按期付费使用机器人，不买断）协议。Agility 在 2026 年公开过自己的部署流程，分成三步：先在自家场地复现客户的工况，验证用例；再到客户现场隔出一块区域，由部署工程师接入机器人、建图、分配流程；最后考核在线时间、吞吐量与可靠性，用 90 天的运行数据算投资回报。</p>
 <p><strong>paid customer 阶段</strong>的斜率迎来了第三次转向。客户一旦真金白银掏了钱，你在乎的便不再是更高的 success rate，而是更低的方差和更容易兜底的 SLA（Service Level Agreement：服务质量合同，比如“每小时至少完成 X 个任务，否则扣费”）。一个平时能做到 95% 却有 1% 概率失手把碗摔了的机器人，往往比一个每天稳定 88% 从不出意外的机器更难卖。客户买的是确定性，不是均值。仓储行业的合同已经有这个样子：Vecna Robotics 的人 2023 年谈 RaaS 时说过，协议里常常写进具体的吞吐目标，比如每小时要放下多少托盘。</p>
@@ -1571,7 +1590,7 @@
 <h2 id="pilot">Pilot 案例的真东西<a class="headerlink" href="#pilot" title="Permanent link">&para;</a></h2>
 <p>不妨挑选五个公开了信息的 pilot 案例来看一看。在每个例子底下，只挑出一两件 marketing 宣传里不太会强调的实情。</p>
 <p><strong>Agility Robotics Digit at GXO</strong>（2024 起）。Digit 在 GXO 的 Spanx 仓库搬运 tote，算得上眼下最接近真正商用的人形 pilot。到 2025 年 11 月，它在这个仓库搬过的 tote 超过 10 万个。它采用 RaaS 模式，双方没有公布实付价格。投资回报则要看 GXO 自己的说法：首席执行官 Patrick Kelleher 在 2026 年 8 月的二季度财报会上说，公司已经做过 45 个人形试点，还没有取得投资回报，大约还要两年。Digit 在仓库里能跑起来，靠的是预先建好的地图、明确分配的流程与用围挡隔开的工位。别拿“人形已经在仓库工作”当成通用具身已成的证据，它只是在一个高度受控的子集上运转。</p>
-<p><strong>Figure 02 at BMW</strong>（2024 起）。Figure 02 在 BMW Spartanburg 工厂做的是把 sheet metal 零件放进夹具。2024 年 8 月 BMW 公布试验结果时，口径很克制：厂里眼下没有 Figure 的机器人，也没有引入的时间表。到 2025 年 11 月，Figure 宣布 Figure 02 已在运行中的产线上按工作日排班，累计 1250 多小时，装载零件 9 万多件，参与了 3 万多辆 X3 的生产，随后退役；2026 年 6 月，Figure 03 又到这家工厂演示排序任务。这些数字都出自 Figure 一方。它还公布了考核目标，每班放置成功率高于 99%、人工介入为零，却没有写实际做到了多少。“上了产线”和“在产线上担责任”是两回事，差别就在这几个数上。</p>
+<p><strong>Figure 02 at BMW</strong>（2024 起）。Figure 02 在 BMW Spartanburg 工厂做的是把 sheet metal 零件放进夹具，2025 年 11 月随整代机器退役；2026 年 6 月，Figure 03 又到这家工厂演示排序任务。公布出来的数字都出自 Figure 一方，做到了什么、又有哪些没有写，留到本章末尾的案例里细看。</p>
 <p><strong>1X NEO</strong>（2025 年 10 月开放预订）。NEO Beta 在 2024 年 8 月亮相，是面向家庭环境的原型；2025 年 10 月 NEO 开放预订，计划 2026 年先在美国交付，到这一年年底还没有看到客户公开收货的消息。1X 自己讲得很坦白：CEO Bernt Børnich 2025 年 3 月对 TechCrunch 说，进家庭要靠远程操作员来起步；产品页也写着，遇到不会的任务，主人可以预约一位 1X 的专家来引导。这是聪明的部署策略：拿真实家庭当数据采集源，同时用远程的人工保障服务质量。</p>
 <p><strong>Apptronik Apollo at Mercedes-Benz</strong>（2024 起，柏林 Marienfelde 与匈牙利 Kecskemét）。Apollo 在 Mercedes 做的是把零件和模块送到产线，2025 年 3 月两处合计还不到十台。2026 年 11 月的报道里，试用扩到了 Sindelfingen，换上的 Apollo 2 在概念验证中拣放零件的成功率是 96%，速度快了 20% 到 30%。报道没有写试验做了多少次，也没有写人工介入了几次。</p>
 <p><strong>Sanctuary AI Phoenix</strong>（加拿大，泛工业 pilot）。Sanctuary 2023 年对外讲的路线，是先由人远程操作机器人把活干成，再在上面一层一层加自主能力。这条路线的好处在于不假装“全自动”，而是直接把人留在系统里兜底。难处在硬件：2026 年 6 月，Sanctuary 宣布不再等人形硬件成熟，先把自己的软件部署到现成的商用工业机器人上。先松动的不是人留在系统里的思路，而是“一定要用人形”这个前提。</p>
@@ -1579,7 +1598,7 @@
 <hr />
 <h2 id="demo">部署时该看的指标，不是 demo 里那几个<a class="headerlink" href="#demo" title="Permanent link">&para;</a></h2>
 <p>Demo 是演给外人看的，台上亮一个 task success rate 就够了；真到了 pilot 部署阶段，工程团队自己得看另一套账。</p>
-<p><strong>Intervention rate</strong>：每小时究竟需要人工接管几次。它的倒数是平均介入间隔，也就是两次接管之间机器能自己干多久。如果只能看一个指标，应当看它。至于降到多少才算能用，还没有公开的统一门槛，前面 Figure 给 BMW 项目定的目标是每班零介入，可以当作工厂一侧的参照；家里没有值守的工程师，要求只会更高。</p>
+<p><strong>Intervention rate</strong>：每小时究竟需要人工接管几次。它的倒数是平均介入间隔，也就是两次接管之间机器能自己干多久。如果只能看一个指标，应当看它。至于降到多少才算能用，还没有公开的统一门槛，Figure 给 BMW 项目定的目标是每班零介入（见本章末尾的案例），可以当作工厂一侧的参照；家里没有值守的工程师，要求只会更高。</p>
 <p><strong>MTBF (Mean Time Between Failures)</strong>。这里的 failure 指需要停机修理的故障：关节过热损坏、线缆断裂、控制器死机。机械臂卡住、wifi 断开后没能自动连回去，这类由人恢复一下就能接着跑的意外，计入上面的介入率。两个数要分开记。</p>
 <p><strong>Tasks per hour</strong>。光盯 success rate 说明不了问题，真正要紧的是单小时的吞吐量。一台成功率 95% 但做一件事要耗上 10 分钟的机器人，每小时只能做成不到 6 件，另一台成功率 88% 却只要 3 分钟的机器能做成 17 件以上，约为前者的三倍。</p>
 <p><strong>Coverage</strong>：也就是机器人在客户现场究竟能接手期望任务的百分之几。如果前期向客户许下了家里的 50 件事，落地后却只能做 12 件，对方买不买单，并不取决于这 12 件事干得多漂亮，而是剩下的 38 件事你手里到底有没有清晰的 roadmap。</p>
@@ -1623,6 +1642,12 @@
 <p><strong>垂直场景</strong>意味着一系列确定的边界：固定的客户类型、固定的任务子集、固定的环境复杂度、固定的 SLA 模板、固定的合同模板，还有固定的 deploy 流程。每一个“固定”，都在替工程团队削掉一层复杂度。Locus 只做仓库。Diligent 的 Moxi 只在医院里送药、送样本、送物资。Boston Dynamics 的 Spot 能做的演示很多，官网着重写的用途是工业巡检。对早期公司来说，做得窄比做得大重要得多。</p>
 <p>通用平台不是不能做，但那是 D 轮以后的事，不是 A 轮的事。Locus 十多年没有离开仓库，第三方机构 Sacra 估计它 2026 年年中的 ARR 约 1.8 亿美元。Boston Dynamics 的技术名声大得多，Spot 靠巡检这类用途已有 1500 多台交到客户手里，公司整体却仍在亏损，据 Hyundai Glovis 披露，2025 年亏了 5284 亿韩元。窄不保证赚钱，但至少让人看得清钱花在哪里、客户为什么付费。具身大模型把上限抬高了，却没把垂直要窄这条规律拿掉。我的判断是，这一代机器人公司里最先做到一千万美金 ARR 的，多半会从一个非常窄的场景里走出来。</p>
 <hr />
+<h2 id="figure-02-spartanburg-11">案例：Figure 02 在宝马 Spartanburg 工厂的 11 个月<a class="headerlink" href="#figure-02-spartanburg-11" title="Permanent link">&para;</a></h2>
+<p>这件活是给焊接工位上料：从料架或料箱里取出钣金零件，每轮三块，放进焊接夹具，再由六轴工业机器人焊接。零件要在 2 秒左右放到位，误差不超过 5 mm。2024 年 8 月，BMW 公布了几周试验的结果，口径很克制：厂里眼下没有 Figure 的机器人，也没有引入的时间表。</p>
+<p>后来的情况出自 Figure 2025 年 11 月的总结。Figure 02 造出来之后 6 个月内进厂测试，10 个月内在运行中的产线上全面部署，周一到周五每天一班 10 小时。前后 11 个月，累计运行 1250 多小时，装载零件 9 万多件，参与了 3 万多辆 X3 的生产，随后退役。</p>
+<p>总结里也写了要求：一轮 84 秒，其中上料 37 秒；每班放置成功率高于 99%；每班人工介入为零。这三项都是目标，实际做到多少没有写。拿两个累计数粗算，平均每小时装 72 件，约合 150 秒一轮，比要求的 84 秒慢；不过 1250 小时里有没有算进等料的时间，报告也没有说明。硬件上最常出故障的是前臂，那里空间紧、散热难，还要塞进三个自由度，Figure 03 为此重做了腕部电子，去掉了分线板和活动线缆。故障出过几次，同样没有公布。</p>
+<p>“上了产线”和“在产线上担责任”是两回事，差别就在没有公布的介入率、成功率和故障次数上，客户签合同时要问的也正是这几个数。</p>
+<hr />
 <h2 id="_3">练习<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p><strong>找一段最近的人形机器人 demo video</strong>（Figure、1X、Apptronik、Sanctuary、Agility 任选）。对照这一章讲过的指标重新看一遍：你能从画面里推测出它的 intervention rate 吗？画面剪辑里有没有提示远程协助留下的痕迹（语音延迟、镜头切回、外部控制台）？看完之后，再去读这家公司同一时期的官方 blog 或访谈，拿你的推测和官方说法比对一番。</p>
 <p><strong>挑一家已经有上百台付费部署的公司</strong>（比如 Locus Robotics，或 Boston Dynamics 的 Spot 业务），找找它的 RaaS 合同模板或 case study。把它的 SLA 条款抄下来，逐条去问：具身大模型时代的人形公司能不能照搬这一条？为什么不能？</p>
@@ -1640,6 +1665,7 @@
 <li>Figure. F.02 Contributed to the Production of 30,000 Cars at BMW. 2025. <a href="https://www.figure.ai/news/production-at-bmw">https://www.figure.ai/news/production-at-bmw</a></li>
 <li>Agility Robotics. Agility's Humanoid Deployment Process. 2026. <a href="https://www.agilityrobotics.com/content/agilitys-humanoid-deployment-process">https://www.agilityrobotics.com/content/agilitys-humanoid-deployment-process</a></li>
 <li>Roberto Michel. Robotics as a service (RaaS) catching fire. Modern Materials Handling, 2023. <a href="https://www.mmh.com/article/robotics_as_a_service_raas_catching_fire">https://www.mmh.com/article/robotics_as_a_service_raas_catching_fire</a></li>
+<li>BMW Group. Successful test of humanoid robots at BMW Group Plant Spartanburg. 2024. <a href="https://newsroom.bmwgroup.com/global/successful-test-of-humanoid-robots-at-bmw-group-plant-spartanburg">https://newsroom.bmwgroup.com/global/successful-test-of-humanoid-robots-at-bmw-group-plant-spartanburg</a></li>
 </ol>
 <hr />
 <p>下一章：<a href="../13-team-and-capital/">第 13 章 团队与资本</a></p>

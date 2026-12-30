@@ -815,7 +815,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        练习
+        案例：柏林近郊的电工材料仓库
       
     </span>
   </a>
@@ -824,6 +824,17 @@
       
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        练习
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         参考文献
@@ -1301,7 +1312,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        练习
+        案例：柏林近郊的电工材料仓库
       
     </span>
   </a>
@@ -1310,6 +1321,17 @@
       
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        练习
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         参考文献
@@ -1377,6 +1399,9 @@
 <p>触觉真正的价值不在抓之前，在<strong>抓之中和之后</strong>。一旦闭合了夹爪你要回答三个问题：物体在不在我手里、它有没有在滑、我有没有捏太紧捏变形了。这三个问题视觉答不了，本体感觉答不全，触觉给的信号最直接。</p>
 <p>NYU 的 Lerrel Pinto 和 TU Dresden / Meta 的 Roberto Calandra 这几年是 tactile-augmented manipulation 的两大推力。Pinto 组把触觉用到 contact-rich 任务里：T-Dex 先用两个半小时随意摆弄的数据预训练触觉表征，再去学拧瓶盖；ViSk 把触觉读数当作额外的 token 接进 transformer 策略，去插 USB。Calandra 早年的工作更基础，让网络从视觉和触觉预测一次抓取能不能成功。</p>
 <p>握力调节和滑动检测是触觉最直接的两个用处。抓鸡蛋这类易碎物时，能感知滑动，就不必靠多用力来保险。</p>
+<p>下图是一次抓取从看到图像到夹爪合拢、提起的过程，虚线标出容易失手的地方和重试的去路。</p>
+<p><img alt="一次抓取的流程与失手的地方" src="../figures/04-manipulation-1.svg" /></p>
+<p>图 4-1　一次抓取的流程与失手的地方</p>
 <p><strong>触觉的代价</strong>也得说明白。GelSight 这类传感器的反光膜不耐磨，DIGIT 论文里做过对比，早先的两种胶面磨过几轮就撕裂报废，DIGIT 自己的胶面则几乎没变。ReSkin 走磁感应路线，外部磁场和金属物体会带来多大影响，论文留给了后续研究。带宽同样是个坎：靠摄像头采触觉信号，帧率多在 30-60Hz，遇上高频滑动，反应会慢半拍。</p>
 <p>还有一件事容易忽略：<strong>触觉数据的标注代价</strong>。视觉数据可以雇人画框，触觉却行不通。机械臂每碰一下物体，系统就得同步记下画面、受力与关节状态，怎么标注本身就是个没解决的研究课题。Calandra 等人 2017 年公开的触觉抓取数据集有 9269 次抓取，而 OXE 这样的视觉-动作数据集有一百多万条真机轨迹，差了两个数量级。</p>
 <hr />
@@ -1422,12 +1447,18 @@
 <p>别指望让 VLA 独自想明白“为什么要抓这个杯子”，也别拿经典 grasp planner 去处理装水的杯子。前者是越权，后者是越能力。</p>
 <p>再补一条工程信号，对正在做家庭或服务机器人的团队尤其管用：如果你的抓取成功率长期卡在一半上下，继续补同一类 teleop 数据，往往收效有限。真正能让你跨过去的，更可能是三件事里的一件：上触觉、把任务拆出 LLM-planner 这一层，或者干脆收窄目标物体清单，接受这就是这一代产品的边界。这三条听着都像退让，但在 2026 年，退一步离上线更近。</p>
 <hr />
-<h2 id="_1">练习<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_1">案例：柏林近郊的电工材料仓库<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Obeta 是德国的电工材料批发商，仓库在柏林近郊的 Ludwigsfelde，自动化系统由奥地利的 KNAPP 提供。仓库每周要进几百种新货，有灯泡、插座、烟雾报警器。装着 Covariant 软件的拣货机器人 2019 年 9 月在这里投入生产，任务是从周转箱里取出商品，放进订单箱，旁边仍保留人工工位。</p>
+<p>系统的硬件很普通：一支现成的工业机械臂，一只吸盘，一套 2D 相机，从图像到吸盘之间由一个很大的神经网络连接。一次没抓起来就再试，反复几次仍抓不起来，系统才发出通知，这件商品随后拿去训练。Abbeel 对 IEEE Spectrum 说，多试一次只影响速度，要人来插手才算真正的失败。本章前面那笔 99% 的账，算的就是这种失败。</p>
+<p>成绩来自厂商自己的说法和行业报道，没有见到第三方测试。KNAPP 的副总裁 Puchwein 2020 年 1 月对《麻省理工科技评论》说，换用 Covariant 之后，机器人能拣的商品从 Obeta 品类的 10% 到 15% 升到约 95%，剩下的是玻璃制品一类易碎品，留给人拣。2021 年 2 月一家英国物流媒体介绍这套产品时，数字是另一组：运行一年多，每天最多工作 14 小时，峰值每小时 600 件，与人工工位相当，准确率 99%，处理的是可拣品类中的 70%。两处的比例为什么不同，99% 是怎样数出来的，报道都没有交代。</p>
+<p>放到这一章的问题里看，这台机器人能跟上每周几百种新货，靠的不只是网络，还有任务本身的宽松：放进箱子就算完成，失败可以重试，易碎的可以留给人。</p>
+<hr />
+<h2 id="_2">练习<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p><strong>重新看那段你最熟悉的抓取 demo</strong>。把里面出现的物体一个个数出来。这些物体里有几个是刚体、几个是软的、几个会形变、几个存在姿态约束（握把手、握刀柄）？这段 demo 实际覆盖了“抓取问题”的多大一块？</p>
 <p><strong>找一段公司发的高成功率抓取数据</strong>（比如 Covariant 在德国仓库里的 99% 识别准确率、Figure 的 95% 条码朝向正确率）。这个数字描述的究竟是哪一类物体、什么样的 setup？把它背后的边界条件写下三条。要是出了这三条边界，数据还成立吗？</p>
 <p><strong>把厨房抓取拆一遍</strong>。在你家厨房挑出 20 个物体（盘子、勺、生鸡蛋、剥了一半的洋葱、一袋面粉、一个装着汤的碗、剪刀、保鲜膜……）。针对每一个物体，写一句“它的抓取难点是什么”。看一看哪些是现有 grasp planner 就能处理的、哪些必须靠触觉、哪些离不开任务上下文、又有哪几样连人类动手前都得想一下？</p>
 <p><strong>对比触觉传感器</strong>。读一读 GelSight、DIGIT、ReSkin 三篇主要 paper 的 limitations 节。看看它们各自承认的失败模式是什么？这三种传感器，又分别更适合解决前面 20 个物体里的哪几个？</p>
-<h2 id="_2">参考文献<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_3">参考文献<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Jeffrey Mahler, Jacky Liang, Sherdil Niyaz 等. Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics. arXiv:1703.09312, 2017. https://arxiv.org/abs/1703.09312</li>
 <li>Kevin M. Lynch, Frank C. Park. Modern Robotics: Mechanics, Planning, and Control. Cambridge University Press, 2017. https://hades.mech.northwestern.edu/index.php/Modern_Robotics</li>
@@ -1439,6 +1470,9 @@
 <li>Octo Model Team, Dibya Ghosh, Homer Walke 等. Octo: An Open-Source Generalist Robot Policy. arXiv:2405.12213, 2024. https://arxiv.org/abs/2405.12213</li>
 <li>Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti 等. OpenVLA: An Open-Source Vision-Language-Action Model. arXiv:2406.09246, 2024. https://arxiv.org/abs/2406.09246</li>
 <li>Jie Wang, Matthew Leonard, Kostas Daniilidis 等. Evaluating π0 in the Wild: Strengths, Problems, and the Future of Generalist Robot Policies. GRASP Lab, University of Pennsylvania, 2025. https://penn-pal-lab.github.io/Pi0-Experiment-in-the-Wild/</li>
+<li>Evan Ackerman. Covariant Uses Simple Robot and Gigantic Neural Net to Automate Warehouse Picking. IEEE Spectrum, 2020. https://spectrum.ieee.org/covariant-ai-gigantic-neural-network-to-automate-warehouse-picking</li>
+<li>Karen Hao. AI-powered robot warehouse pickers are now ready to go to work. MIT Technology Review, 2020. https://www.technologyreview.com/2020/01/29/276026/ai-powered-robot-warehouse-pickers-are-now-ready-to-go-to-work/</li>
+<li>KNAPP's Pick-it-Easy Robot proves a powerhouse for electrical wholesaler Obeta. Warehouse &amp; Logistics News, 2021. https://warehousenews.co.uk/2021/02/knapps-pick-it-easy-robot-proves-a-powerhouse-for-electrical-wholesaler-obeta-2/</li>
 </ol>
 <p>下一章：<a href="../05-navigation/">第 5 章 导航</a></p>
 

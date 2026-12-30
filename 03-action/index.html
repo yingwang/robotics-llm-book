@@ -715,6 +715,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#act" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        案例：ACT 怎样用五十次演示学会装电池
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1298,6 +1309,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#act" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        案例：ACT 怎样用五十次演示学会装电池
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1382,12 +1404,8 @@
 <p><strong>GR00T N1（NVIDIA，2025 年）</strong>：走 humanoid 通用基础模型路线，提供一份开放的预训练权重，换到具体的机器人上再做 fine-tune。系统设计上是 system 1 + system 2 双层结构。</p>
 <p><strong>Helix（Figure，2025 年 2 月）</strong>：宣称是第一个能以高频连续控制整个人形上半身的 VLA。这篇技术博客的行文带着宣传色彩，但结构讲得清楚：system 1 与 system 2 各按各的频率运行，却是端到端联合训练，梯度从 system 1 一路传回 system 2。</p>
 <p><strong>Diffusion Policy（Cheng Chi 等，哥伦比亚大学、Toyota Research Institute 与 MIT 等，2023）</strong>：严格说来，它其实算不上 VLA，里头没有 language。但它立在动作输出层最要紧的位置上：用扩散模型生成 action chunk。动作分布多模态、回归均值容易出错，本是模仿学习的老问题，此前的 IBC 与 BeT 都处理过，它把这件事做得更稳。这条思路后来在 π0 那里延续成了 flow matching 的动作头。</p>
-<pre class="mermaid"><code>flowchart LR
-  RT1["2022 末&lt;br/&gt;RT-1&lt;br/&gt;Google&lt;br/&gt;130k 演示&lt;br/&gt;3Hz 离散 token"] --&gt; RT2["2023 中&lt;br/&gt;RT-2&lt;br/&gt;PaLI-X / PaLM-E&lt;br/&gt;互联网常识迁移"]
-  RT2 --&gt; OCT["2024 上&lt;br/&gt;Octo (Berkeley)&lt;br/&gt;OpenVLA 7B (Stanford)"]
-  OCT --&gt; P0["2024 末&lt;br/&gt;π0 (PI)&lt;br/&gt;flow matching&lt;br/&gt;RDT-1B (清华)"]
-  P0 --&gt; NEW["2025+&lt;br/&gt;π0-FAST (PI)&lt;br/&gt;GR00T N1 (NVIDIA)&lt;br/&gt;Helix (Figure)"]
-  DP["Diffusion Policy&lt;br/&gt;(Cheng Chi 等, 哥大 / TRI 2023)"] -.-&gt;|多模态动作分布| P0</code></pre>
+<p><img alt="机器人动作模型的演进" src="../figures/03-action-1.svg" /></p>
+<p>图 3-1　机器人动作模型的演进</p>
 <hr />
 <p>扩散和 flow matching 为什么在动作上走得通，又为什么同语言模型分了岔，道理全在数据本身的性质上。</p>
 <p>语言模型用 cross-entropy loss 预测下一个 token，底子里是在离散分布上做 MLE。这套做法在语言上行得通，因为语言 token 天生就是离散的，词表也是有限的。</p>
@@ -1414,6 +1432,12 @@
 <p>没有一种动作输出方案是能够包打一切的。大幅度的粗放搬运，第一种也许就够；柔性物体与双臂协同，第二种更合适；要控制接触力的装配，就得靠第三种。这件事跟“端到端 vs 分层”的判断一样：先看任务，再选层数，再定每一层具体的做法。</p>
 <p>回过头看本章开头设想的那个折 T 恤场景，改法也就清楚了：把动作头从 RT-1 风格的离散 token 换成 Diffusion Policy 那样的 chunk 输出，动作指令从 5Hz 提到 30Hz 以上，演示数据也按同样的频率采集，下游再接上 200Hz 以上的 admittance 控制器去吃掉接触力。机器人还是同一台，那种一顿一停的抖动，主要的来源已经去掉了。</p>
 <p>这不是网络聪不聪明的问题，而是动作输出层上一道工程问题。</p>
+<hr />
+<h2 id="act">案例：ACT 怎样用五十次演示学会装电池<a class="headerlink" href="#act" title="Permanent link">&para;</a></h2>
+<p>ALOHA 是 Stanford 等机构在 2023 年发表的双臂平台，整套硬件不到 2 万美元，由人牵着主臂带动从臂，图像与关节角都以 50Hz 记录。论文选了六项真机任务，如给遥控器装电池、拉开密封袋、打开调料杯的盖子。每项录 50 次演示，只有穿魔术贴扎带录了 100 次；每次 8 到 14 秒，一项任务的数据只有 10 到 20 分钟。</p>
+<p>以 50Hz 逐步预测，每一步的小偏差都会改变下一步看到的画面，越积越多。配套的 ACT 因此一次预测 100 步，合 2 秒。可要是走完一段再换下一段，新画面每隔一段才突然接进来，动作会发顿。ACT 于是每一步都重新预测一整段，让前后各段重叠，再对同一时刻的几个预测做加权平均，论文称为时间集成。</p>
+<p>以下成绩由作者自己报告，每项任务试 25 次：装电池成功率 96%，穿鞋 92%，拉开密封袋 88%，开杯盖 84%，贴胶带 64%，穿扎带只有 20%。穿扎带的第一阶段还有 92%，此后每过一个阶段约减半；作者的解释是，黑色扎带与背景对比太低，在画面里又只占一小块，很难看准位置。消融实验在仿真里做，取两项任务、两种演示来源的平均：关掉时间集成，每次只预测 1 步，成功率是 1%，预测 100 步时升到 44%，再加长又略有下降。时间集成给 ACT 带来的提升只有 3.3%，用在不带参数的 VINN 上反而变差。</p>
+<p>对动作输出层来说，这组数字把两个办法的分量分清了：压住误差累积主要靠分块，时间集成负责让动作连贯，对成功率帮助不大；而穿扎带的失败提醒我们，看不准的地方，改动作头补不回来。</p>
 <hr />
 <h2 id="_1">练习<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>找一段你看过的 VLA demo 视频，盯着机械臂运动的速度曲线看 30 秒。留意哪一段动作出现了明显的不连续：究竟是在夹爪闭合的瞬间，还是在运动轨迹的某个中间点？再去对照这个不连续点究竟对应着动作头的 chunk 边界，还是某个具体的 token 跳变。</p>

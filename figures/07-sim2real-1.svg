@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="842" viewBox="0 0 720 842" role="img">
+  <title>从仿真到真机，再从真机回到仿真</title>
+  <rect width="720" height="842" fill="white" />
+  <g>
+    <rect x="24" y="24" width="672" height="413" fill="#F1F1F1" />
+    <rect x="24" y="475" width="672" height="343" fill="#F1F1F1" />
+  </g>
+  <g>
+    <rect x="240.0" y="67.0" width="240" height="76" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="240.0" y="204.0" width="240" height="76" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M251.0 217.0 V267.0" stroke="#006663" stroke-width="4" />
+    <rect x="240.0" y="341.0" width="240" height="76" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M251.0 354.0 V404.0" stroke="#006663" stroke-width="4" />
+    <path d="M250.0 502.0 H470.0 l10 10 V568.0 l-10 10 H250.0 l-10 -10 V512.0 Z" fill="white" stroke="#000000" stroke-width="2.8" />
+    <rect x="91.0" y="620.0" width="240" height="76" rx="0" fill="white" stroke="#000000" stroke-width="1.6" />
+    <rect x="389.0" y="620.0" width="240" height="76" rx="38.0" fill="#F1F1F1" stroke="#000000" stroke-width="1.5" />
+    <rect x="389.0" y="722.0" width="240" height="76" rx="12" fill="#F1F1F1" stroke="#000000" stroke-width="2" />
+    <path d="M400.0 735.0 V785.0" stroke="#006663" stroke-width="4" />
+  </g>
+  <g>
+    <polyline points="360.0,143.0 360.0,195.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M360.0 204.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="360.0,280.0 360.0,332.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M360.0 341.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="270.0,143.0 270,164 127,164 127,379 231.0,379.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M240.0 379.0 l-10.0 -4.8 l-0.0 9.6 Z" fill="#000000" />
+    <polyline points="360.0,417.0 360.0,493.0" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M360.0 502.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#000000" />
+    <polyline points="286.0,578.0 286,599 211,599 211.0,611.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M211.0 620.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#353535" />
+    <polyline points="434.0,578.0 434,599 509,599 509.0,611.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M509.0 620.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#353535" />
+    <polyline points="509.0,696.0 509.0,713.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M509.0 722.0 l4.8 -10.0 l-9.6 0.0 Z" fill="#353535" />
+    <polyline points="91.0,658.0 49,658 49,105 231.0,105.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M240.0 105.0 l-10.0 -4.8 l-0.0 9.6 Z" fill="#353535" />
+    <polyline points="629.0,760.0 669,760 669,105 489.0,105.0" fill="none" stroke="#353535" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 5" />
+    <path d="M480.0 105.0 l10.0 4.8 l-0.0 -9.6 Z" fill="#353535" />
+  </g>
+  <g font-family="'Source Han Sans SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
+    <text x="93.0" y="50.95" font-size="17" font-weight="700" fill="#000000">仿真</text>
+    <text x="93.0" y="501.95" font-size="17" font-weight="700" fill="#000000">真机</text>
+    <text x="360" y="99.45" font-size="17" font-weight="700" fill="#000000">仿真环境</text>
+    <text x="360" y="122.1" font-size="16" font-weight="400" fill="#353535">训练时做 DR</text>
+    <text x="360" y="236.45" font-size="17" font-weight="700" fill="#000000">teacher policy</text>
+    <text x="360" y="259.1" font-size="16" font-weight="400" fill="#353535">用 PPO 或 SAC 训练</text>
+    <text x="360" y="373.45" font-size="17" font-weight="700" fill="#000000">student policy</text>
+    <text x="360" y="396.1" font-size="16" font-weight="400" fill="#353535">模仿 teacher 的动作</text>
+    <text x="360" y="534.45" font-size="17" font-weight="700" fill="#000000">真机运行</text>
+    <text x="360" y="557.1" font-size="16" font-weight="400" fill="#353535">IMU、编码器、视觉</text>
+    <text x="211" y="652.45" font-size="17" font-weight="700" fill="#000000">system identification</text>
+    <text x="211" y="675.1" font-size="16" font-weight="400" fill="#353535">测量真机参数</text>
+    <text x="509" y="663.95" font-size="17" font-weight="700" fill="#000000">采集真机数据</text>
+    <text x="509" y="754.45" font-size="17" font-weight="700" fill="#000000">残差动作模型</text>
+    <text x="509" y="777.1" font-size="16" font-weight="400" fill="#353535">ASAP 的做法</text>
+    <text x="402" y="178.25" font-size="15" font-weight="400" fill="#353535">特权观测</text>
+    <text x="420" y="315.25" font-size="15" font-weight="400" fill="#353535">distillation</text>
+    <text x="183" y="247.25" font-size="15" font-weight="400" fill="#353535">传感器读数</text>
+    <text x="405" y="461.25" font-size="15" font-weight="400" fill="#353535">搬上真机</text>
+    <text x="95" y="412.25" font-size="15" font-weight="400" fill="#353535">校准参数</text>
+    <text x="581" y="315.25" font-size="15" font-weight="400" fill="#353535">放回仿真，微调策略</text>
+  </g>
+</svg>

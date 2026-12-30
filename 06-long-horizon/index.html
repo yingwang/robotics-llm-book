@@ -868,6 +868,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#saycan-101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        案例：SayCan 在厨房里做 101 条指令
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1298,6 +1309,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#saycan-101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        案例：SayCan 在厨房里做 101 条指令
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1367,18 +1389,8 @@
 <p>ProgPrompt（Singh 等，NVIDIA，2022 年）把类似的思路放进家务任务，用程序形式的 prompt 让 LLM 生成计划，在 VirtualHome 模拟环境和真实机械臂上都做了验证。Inner Monologue（Huang 等，Google，2022 年中）做了另一件事：让 LLM 在执行过程中听得到反馈。视觉模型说“我看到红色方块倒了”，LLM 就要据此调整后续步骤。这是较早把 LLM 用成闭环而不是开环 planner 的工作。</p>
 <p>2023 年这条路线开始分叉。VoxPoser（Wenlong Huang 在 Stanford，2023 年 7 月）走的是用 LLM 生成 3D value map，再让轨迹优化器在 map 上跑出动作。这是个聪明的折中方案：LLM 不直接指挥动作，而是标出“哪些区域吸引、哪些区域排斥”，把语义与几何拼在了一起。SayPlan（Rana 等，2023 年）走的是 LLM + scene graph 的路线，ViLa（Hu 等，2023 年）让 GPT-4V 直接看图做规划，TidyBot（Wu 等）则用 LLM 从几个例子里归纳主人的收纳习惯。同年 Google 的 PaLM-E（Driess 等）把视觉直接拼进语言模型的 token 序列里，让模型看着图写出文字步骤，动作仍交给低层策略去执行。后来 RT-2 选用的两个骨干模型之一就是 PaLM-E。</p>
 <p>2024 年以后，LLM-as-planner 逐渐成了常见做法之一，用法大同小异：把高层指令拆成若干个子任务，每个子任务对应一个已知的 skill API，派发下去执行，再根据返回值决定下一步。另一条路线是把高低两层都做进学出来的网络，上层直接给下层传子任务或 latent，前面说的 π0.5 和 Figure 的 Helix 02 都属于这一类。走 LLM-as-planner 这条路，首先要回答的是 <strong>skill API</strong> 到底长什么样。</p>
-<pre class="mermaid"><code>flowchart TB
-  T[任务: 收拾厨房] --&gt; L[LLM planner]
-  L --&gt;|"pick(red_bowl)"| S1[VLA skill 1&lt;br/&gt;60s 以内]
-  L --&gt;|"place(sink)"| S2[VLA skill 2&lt;br/&gt;60s 以内]
-  L --&gt;|"wipe(table)"| S3[VLA skill 3&lt;br/&gt;60s 以内]
-  S1 --&gt; SF[安全层&lt;br/&gt;力矩限幅 / e-stop]
-  S2 --&gt; SF
-  S3 --&gt; SF
-  SF --&gt; M[电机]
-  S1 -.-&gt;|success / fail / stuck| L
-  S2 -.-&gt;|success / fail / stuck| L
-  S3 -.-&gt;|success / fail / stuck| L</code></pre>
+<p><img alt="语言模型的技能派发与执行反馈" src="../figures/06-long-horizon-1.svg" /></p>
+<p>图 6-1　语言模型的技能派发与执行反馈</p>
 <hr />
 <p>skill API 是这一层成败的全部。子任务接口划得好，整套系统就站得稳；划得不好，上层的 LLM 规划得再漂亮，底下的 VLA 也接不住。</p>
 <p>坏的 skill 就像 <strong><code>clean_kitchen()</code></strong>。这个粒度太大，上层中途既看不到进度，也没有机会 replan，把接口写成这样，其实只是把死循环延后到了下一层。</p>
@@ -1426,6 +1438,12 @@
 <p><strong>第四步</strong>，把 LLM planner 接上来。给 skill API 写的 docstring 得让大模型一眼读懂，每个 skill 执行后都要返回明确的 success/failure 信号。遇到失败先 retry 一次，再失败就让 planner 重新 replan，要是依然走不通，最后由人来接手 ask。</p>
 <p><strong>第五步</strong>，加上任务进度 tracker。最简单的做法，莫过于在每次调用 skill 的前后，都让能看图的模型扫一眼当前画面，回答“上一步成功了吗、下一步该做什么”。光是这么一个 hack，就能挡掉不少死循环。</p>
 <p>整套流程走下来，原先拿一万条 demo 训不动的长任务，就有了跑通的可能。这并不是因为喂了更多数据，而是因为问题被拆开了。</p>
+<hr />
+<h2 id="saycan-101">案例：SayCan 在厨房里做 101 条指令<a class="headerlink" href="#saycan-101" title="Permanent link">&para;</a></h2>
+<p>SayCan 怎样用两个分数相乘来选下一步，前面已经讲过，这里看它的实验。场地是 Google 的一间办公室厨房，和一间照着它搭的训练厨房，机器人是 Everyday Robots 的移动底盘加单臂。每个技能配一句短描述，PaLM 给这句话打分，看它接在指令和已做的步骤后面是否合适。另一个分数估计技能此刻能不能做成，来源并不统一：拿取用的是强化学习训出来的价值函数，眼前没有苹果，“拿起苹果”的分就低；走到某处按距离算；放下则一律算作可行。选中的一步做完，写回提示里再选下一步，直到选出“完成”。</p>
+<p>论文用了 101 条指令，计划和执行分开评，三个人里有两个认可才算成功。在训练厨房里，计划成功率 84%，执行成功率 74%；换到真厨房，是 81% 和 60%。去掉第二个分数，只听语言模型的，计划成功率从 84% 降到 67%。</p>
+<p>计划出错的那些，65% 怪语言模型，35% 怪第二个分数，比如台面上有两包薯片，却都被判成拿不了。作者认为最难的是长任务，执行成功率在两间厨房都是 47%，失败多数是因为语言模型过早宣布完成，该拿两样只拿了一样。作者也承认，一个技能得分很高却没做成时，系统不容易作出反应。</p>
+<p>这个案例说明，分层之后能看清错在哪一层：换了厨房，计划只降 3 个百分点，执行降了 14 个。它也说明拆成步骤还不够，做到第几步、这一步成没成，仍要有人或有模块来管。</p>
 <hr />
 <h2 id="_1">练习<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p><strong>找一段你看过的最长的 VLA demo video</strong>（无论是 π0 折衣服、Helix 操作 demo，还是 1X NEO 的家庭片段）。拿秒表卡一下时间，看它从动作开始，到第一次出现明显走样、停顿卡死或是姿态变怪，总共撑了多久。再看看这段任务有没有拆成子任务，跟本章前面说的“任务越长越容易失败”能不能对得上？</p>
