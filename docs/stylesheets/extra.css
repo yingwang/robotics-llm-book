@@ -1,0 +1,9 @@
+/* 手机上让插图占满屏宽，图里的小字大一些。 */
+@media screen and (max-width: 600px) {
+  .md-typeset img[src*="figures/"] {
+    width: 100vw;
+    max-width: none;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+}

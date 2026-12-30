@@ -132,19 +132,19 @@ ROS 生态中常用的运动规划框架 **MoveIt** 把逆运动学解算、连�
 
 ## ML 技术栈与机器人技术栈对照
 
-为了便于机器学习从业者把这套机器人软件生态放回熟悉的参照系里建立认知映射，下表梳理了两大工程体系的核心工具对照矩阵：
+下表按项目阶段列出两套技术栈中常用的工具和数据格式。同一行列出的是这一阶段各自需要处理的工作，工具的功能未必相同。
 
-| 机器学习栈 (ML Stack) | 机器人系统栈 (Robotics Stack) | 核心本质差异 |
-|---|---|---|
-| PyTorch / JAX | ROS2 + ros2_control | 前者为自动微分与张量计算框架，后者为高频消息总线与实时闭环硬件接口 |
-| pip / Conda | rosdep + apt | 机器人系统重度依赖底层 C++ 系统库与实时 Linux 内核，环境版本耦合度极高 |
-| Hydra / OmegaConf | ROS2 launch.py + 节点参数 YAML | 机器人启动配置涉及多进程节点依赖图与参数热加载 |
-| Jupyter / VSCode Interactive | RViz2 / Foxglove Studio | 可视化对象为 3D 空间点云、坐标系变换树与高频连续时序流，而非静态表格 |
-| TensorBoard / W&B | Foxglove / PlotJuggler / rqt_plot | 关注的是高频控制回路的跟踪误差、接触力矩波形，而非离线 Epoch 统计量 |
-| HuggingFace Hub | LeRobot Hub / Open X-Embodiment | 汇集多模态传感流与异构机器人运动演示数据，数据格式正处于收敛期 |
-| Dataset (Parquet / JSONL) | ROSBag (.mcap / .db3) | 带纳秒时间戳的多路消息录制格式，本身不负责时间同步 |
-| `model.eval()` 模式 | 实时安全限制器 + 硬件急停回路 (E-Stop) | 物理推理必须施加动力学边界防护，软件失效由硬件级力矩截断兜底 |
-| Slurm / Ray 分布式集群 | ROS Launch + 嵌入式 Systemd 服务 | 机器端以高并发边缘异构计算（如 Jetson, x86 工业主机）为主，强调确定性延迟 |
+| 项目阶段 | 机器学习栈 (ML Stack) | 机器人系统栈 (Robotics Stack) | 工作重点 |
+|---|---|---|---|
+| 搭建计算与控制框架 | PyTorch / JAX | ROS2 + ros2_control | 前者为自动微分与张量计算框架，后者为高频消息总线与实时闭环硬件接口 |
+| 安装依赖 | pip / Conda | rosdep + apt | 机器人系统重度依赖底层 C++ 系统库与实时 Linux 内核，环境版本耦合度极高 |
+| 配置运行参数 | Hydra / OmegaConf | ROS2 launch.py + 节点参数 YAML | 机器人启动配置涉及多进程节点依赖图与参数热加载 |
+| 交互调试 | Jupyter / VSCode Interactive | RViz2 / Foxglove Studio | 可视化对象为 3D 空间点云、坐标系变换树与高频连续时序流，而非静态表格 |
+| 监测运行状态 | TensorBoard / W&B | Foxglove / PlotJuggler / rqt_plot | 关注的是高频控制回路的跟踪误差、接触力矩波形，而非离线 Epoch 统计量 |
+| 汇集数据 | HuggingFace Hub | LeRobot Hub / Open X-Embodiment | 汇集多模态传感流与异构机器人运动演示数据，数据格式正处于收敛期 |
+| 记录数据 | Dataset (Parquet / JSONL) | ROSBag (.mcap / .db3) | 带纳秒时间戳的多路消息录制格式，本身不负责时间同步 |
+| 上线前检查 | 调用 `model.eval()` | 检查实时安全限制器与硬件急停回路 (E-Stop) | `model.eval()` 只切换模型的运行模式。真机还需独立限制动作，并在软件失效时通过硬件急停切断驱动。 |
+| 部署与调度 | Slurm / Ray 分布式集群 | ROS Launch + 嵌入式 Systemd 服务 | 机器端以高并发边缘异构计算（如 Jetson, x86 工业主机）为主，强调确定性延迟 |
 
 **LeRobot** 框架在两大体系之间搭建了一座轻量级桥梁：它在 PyTorch 之上定义了结构化的数据集规范（LeRobotDataset）、策略训练循环、标准化的遥操作接入协议与基线模型库（如 ACT 与 Diffusion Policy），支持将模型部署至 SO-101、Koch 机械臂、LeKiwi 移动底盘与 Unitree G1 人形等硬件。然而它的能力边界依旧清晰：并不提供全域 SLAM 导航，其中 SLAM 指同时定位与建图，导航还涉及路径规划和运动控制。走出仿真与受控台面后，工程师往往还要回到底层的 ROS 控制栈。
 
@@ -168,7 +168,7 @@ ROS 生态中常用的运动规划框架 **MoveIt** 把逆运动学解算、连�
 
 ---
 
-## 核心直觉提炼
+## 机器人构型与控制难度
 
 在物理与数学层面，自由度是控制空间的维度度量：单臂占 6–7 DoF，双足人形不计双手多在 19–31 DoF，配上一双五指灵巧手还要再添 12–48 DoF，控制复杂度随自由度增长呈现超线性攀升。在这片空间里，运动学关注纯粹几何映射，由正运动学映射位姿、逆运动学反解关节；至于接触时的稳定性，则取决于处理力与运动因果关联的**动力学**闭环。基座是否固定也会影响控制难度。对于浮动基座的足式机器人，还要考虑足端接触切换与摩擦约束。
 
